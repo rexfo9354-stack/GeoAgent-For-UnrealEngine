@@ -1,0 +1,7 @@
+[out:xml][timeout:60];
+(
+  way["highway"~"^(motorway|trunk|primary|secondary|tertiary)$"](31.78,117.20,31.84,117.30);
+  way["waterway"~"^(river|canal)$"](31.78,117.20,31.84,117.30);
+  way["natural"="water"](31.78,117.20,31.84,117.30);
+);
+out geom;

@@ -1,0 +1,3 @@
+[submodule "Plugins/CesiumVegetation"]
+	path = Plugins/CesiumVegetation
+	url = https://github.com/rexfo9354-stack/FoliageBrush.git

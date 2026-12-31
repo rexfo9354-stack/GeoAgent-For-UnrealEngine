@@ -1,0 +1,21 @@
+{
+  "line": {
+    "color": {
+      "conditions": [
+        ["${fclass} === 'motorway'", "color('#ff7043')"],
+        ["${fclass} === 'trunk'", "color('#ff9800')"],
+        ["${fclass} === 'primary'", "color('#ffc107')"],
+        ["${fclass} === 'secondary'", "color('#8bc34a')"],
+        ["true", "color('#90a4ae')"]
+      ]
+    },
+    "width": {
+      "conditions": [
+        ["${fclass} === 'motorway'", "5"],
+        ["${fclass} === 'trunk'", "4"],
+        ["${fclass} === 'primary'", "3"],
+        ["true", "2"]
+      ]
+    }
+  }
+}

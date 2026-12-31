@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "aiue-bridge": {
+      "command": "python",
+      "args": ["C:/Users/Administrator/Desktop/AIUEBridge/mcp_server/server.py"],
+      "env": {
+        "UE_BRIDGE_URL": "http://127.0.0.1:8765"
+      }
+    }
+  }
+}

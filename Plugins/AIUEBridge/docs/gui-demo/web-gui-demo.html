@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AIUEBridge — Web GUI 预览（web_app.py）</title>
+  <link rel="stylesheet" href="web-gui-demo.css" />
+</head>
+<body>
+  <div class="demo-banner">
+    <span class="demo-badge">WEB GUI DEMO</span>
+    本页模拟 <code>mcp_server/web_app.py</code> 正式界面（:8080）— 纯前端预览，不连接真实 UE / Ollama。双击打开即可查看。
+    <button class="demo-banner-btn" id="btn-replay">重播演示</button>
+  </div>
+
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">UE</div>
+        <div>
+          <h1>AIUEBridge</h1>
+          <p>Unreal Engine AI 控制台</p>
+        </div>
+      </div>
+
+      <section class="panel">
+        <h2>连接状态</h2>
+        <div class="status-list">
+          <div class="status-item ok" id="status-ue">
+            <span class="dot"></span>
+            <span class="label">UE 插件</span>
+            <span class="value">已连接</span>
+          </div>
+          <div class="status-item ok" id="status-ollama">
+            <span class="dot"></span>
+            <span class="label">Ollama</span>
+            <span class="value">已连接</span>
+          </div>
+        </div>
+        <button class="btn secondary" id="btn-refresh-status">刷新状态</button>
+      </section>
+
+      <section class="panel">
+        <h2>配置</h2>
+        <dl class="config-list">
+          <div><dt>UE 地址</dt><dd id="cfg-ue">http://127.0.0.1:8765</dd></div>
+          <div><dt>Ollama</dt><dd id="cfg-ollama">http://127.0.0.1:11434</dd></div>
+          <div><dt>模型</dt><dd id="cfg-model">qwen2.5:7b</dd></div>
+        </dl>
+        <p class="hint">正式环境在 <code>mcp_server/.env</code> 配置，修改后重启 <code>python web_app.py</code></p>
+      </section>
+
+      <section class="panel">
+        <h2>数据流</h2>
+        <div class="flow-note">
+          <strong>浏览器</strong> → <code>/api/chat</code> → <strong>Ollama</strong> 解析 Tool → <strong>UE 插件 :8765</strong> 执行创建/读取
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>快捷指令</h2>
+        <div class="quick-actions">
+          <button class="chip" data-prompt="列出 /Game 目录下所有蓝图资产">列出蓝图</button>
+          <button class="chip" data-prompt="在 /Game/Test 下创建一个名为 BP_Demo 的 Actor 蓝图">创建蓝图</button>
+          <button class="chip" data-prompt="读取 /Game/Input/IMC_Default 的按键绑定">读取 IMC</button>
+          <button class="chip accent" data-prompt="在 /Game/Input 创建 DragAction(Axis2D) 和 IMC_Default 并绑定 LeftMouseButton">创建 Input</button>
+          <button class="chip" data-prompt="搜索名称包含 Player 的资产">搜索 Player</button>
+        </div>
+      </section>
+
+      <button class="btn ghost" id="btn-clear">清空对话</button>
+    </aside>
+
+    <main class="chat-area">
+      <header class="chat-header">
+        <h2>自然语言控制台</h2>
+        <span class="session-id" id="session-label">Session: b7e2a4f1...</span>
+      </header>
+
+      <div class="messages" id="messages"></div>
+
+      <div class="tool-log" id="tool-log">
+        <div class="tool-log-header">
+          <span>工具执行日志</span>
+          <button class="btn-icon" id="btn-close-log" title="关闭">×</button>
+        </div>
+        <pre id="tool-log-content"></pre>
+      </div>
+
+      <form class="input-bar" id="chat-form">
+        <textarea
+          id="chat-input"
+          rows="1"
+          placeholder="输入指令，例如：读取 /Game/BP_Pawn 蓝图结构..."
+        ></textarea>
+        <button type="submit" class="btn primary" id="btn-send">
+          <span class="send-text">发送</span>
+          <span class="spinner" hidden></span>
+        </button>
+      </form>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+  <script src="web-gui-demo.js"></script>
+</body>
+</html>

@@ -1,0 +1,1696 @@
+﻿{
+  "Tool": "MegaplantsDiagnostic",
+  "UAssetAPIVersion": "1.1.0.0",
+  "GeneratedAtUtc": "2026-12-02T07:24:34.6236004Z",
+  "InputDirectory": "D:\\UrealEngie\\maggeo\\Content\\Megaplant_Library",
+  "FileCount": 32,
+  "ParseSuccessCount": 32,
+  "ParseFailureCount": 0,
+  "ShaIntegrityOk": true,
+  "Assets": [
+    {
+      "FileName": "BrSapling_needleTwin01_0.uasset",
+      "RelativePath": "Tree_Baltic_Pine/Instances/BrSapling_needleTwin01_0.uasset",
+      "FullPath": "D:\\UrealEngie\\maggeo\\Content\\Megaplant_Library\\Tree_Baltic_Pine\\Instances\\BrSapling_needleTwin01_0.uasset",
+      "FileSize": 76033,
+      "Sha256": "c61591598bed38b64d36ac6f84790a32ba814f3842d89594e0b5af5190496b27",
+      "Sha256After": "c61591598bed38b64d36ac6f84790a32ba814f3842d89594e0b5af5190496b27",
+      "Sha256Unchanged": true,
+      "PackageName": "/Game/Megaplant_Library/Tree_Baltic_Pine/Instances/BrSapling_needleTwin01_0",
+      "RecordedEngineVersion": "5.7.2\u002B49658320 (\u002B\u002BUE5\u002BRelease-5.7)",
+      "RecordedCompatibleWithEngineVersion": "5.7.0\u002B47537391 (\u002B\u002BUE5\u002BRelease-5.7)",
+      "EstimatedEngineVersion": "VER_UE5_8",
+      "ObjectVersion": "VER_UE4_CORRECT_LICENSEE_FLAG",
+      "ObjectVersionUE5": "IMPORT_TYPE_HIERARCHIES",
+      "LegacyFileVersion": -9,
+      "IsUnversioned": false,
+      "UseSeparateBulkDataFiles": false,
+      "ExportCount": 6,
+      "ImportCount": 12,
+      "PrimaryAssetType": "StaticMesh",
+      "ExportTypes": [
+        {
+          "Type": "StaticMesh",
+          "RawClassName": "StaticMeshDescriptionBulkData",
+          "Count": 2
+        },
+        {
+          "Type": "StaticMesh",
+          "RawClassName": "StaticMesh",
+          "Count": 1
+        },
+        {
+          "Type": "Other:BodySetup",
+          "RawClassName": "BodySetup",
+          "Count": 1
+        },
+        {
+          "Type": "Other:InterchangeAssetImportData",
+          "RawClassName": "InterchangeAssetImportData",
+          "Count": 1
+        },
+        {
+          "Type": "Other:NavCollision",
+          "RawClassName": "NavCollision",
+          "Count": 1
+        }
+      ],
+      "ExternalPackageReferences": [
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Materials/MI_Baltic_Pine_01_Foliage",
+        "/Script/Engine",
+        "/Script/InterchangeEngine",
+        "/Script/NavigationSystem"
+      ],
+      "MissingExternalPackageReferences": [],
+      "HasUnresolvedSerializationHints": false,
+      "UsedSkipLoadingExports": false,
+      "ParseSuccess": true
+    },
+    {
+      "FileName": "BrSapling_needleTwin02_0.uasset",
+      "RelativePath": "Tree_Baltic_Pine/Instances/BrSapling_needleTwin02_0.uasset",
+      "FullPath": "D:\\UrealEngie\\maggeo\\Content\\Megaplant_Library\\Tree_Baltic_Pine\\Instances\\BrSapling_needleTwin02_0.uasset",
+      "FileSize": 76023,
+      "Sha256": "5cc2e0c35a15dbcbda0f7c326319eecf05a4c95766bb0784aab7f4af26d07ed3",
+      "Sha256After": "5cc2e0c35a15dbcbda0f7c326319eecf05a4c95766bb0784aab7f4af26d07ed3",
+      "Sha256Unchanged": true,
+      "PackageName": "/Game/Megaplant_Library/Tree_Baltic_Pine/Instances/BrSapling_needleTwin02_0",
+      "RecordedEngineVersion": "5.7.2\u002B49658320 (\u002B\u002BUE5\u002BRelease-5.7)",
+      "RecordedCompatibleWithEngineVersion": "5.7.0\u002B47537391 (\u002B\u002BUE5\u002BRelease-5.7)",
+      "EstimatedEngineVersion": "VER_UE5_8",
+      "ObjectVersion": "VER_UE4_CORRECT_LICENSEE_FLAG",
+      "ObjectVersionUE5": "IMPORT_TYPE_HIERARCHIES",
+      "LegacyFileVersion": -9,
+      "IsUnversioned": false,
+      "UseSeparateBulkDataFiles": false,
+      "ExportCount": 6,
+      "ImportCount": 12,
+      "PrimaryAssetType": "StaticMesh",
+      "ExportTypes": [
+        {
+          "Type": "StaticMesh",
+          "RawClassName": "StaticMeshDescriptionBulkData",
+          "Count": 2
+        },
+        {
+          "Type": "StaticMesh",
+          "RawClassName": "StaticMesh",
+          "Count": 1
+        },
+        {
+          "Type": "Other:BodySetup",
+          "RawClassName": "BodySetup",
+          "Count": 1
+        },
+        {
+          "Type": "Other:InterchangeAssetImportData",
+          "RawClassName": "InterchangeAssetImportData",
+          "Count": 1
+        },
+        {
+          "Type": "Other:NavCollision",
+          "RawClassName": "NavCollision",
+          "Count": 1
+        }
+      ],
+      "ExternalPackageReferences": [
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Materials/MI_Baltic_Pine_01_Foliage",
+        "/Script/Engine",
+        "/Script/InterchangeEngine",
+        "/Script/NavigationSystem"
+      ],
+      "MissingExternalPackageReferences": [],
+      "HasUnresolvedSerializationHints": false,
+      "UsedSkipLoadingExports": false,
+      "ParseSuccess": true
+    },
+    {
+      "FileName": "SKM_BrSapling_needleTwin01_0.uasset",
+      "RelativePath": "Tree_Baltic_Pine/Instances/SKM_BrSapling_needleTwin01_0.uasset",
+      "FullPath": "D:\\UrealEngie\\maggeo\\Content\\Megaplant_Library\\Tree_Baltic_Pine\\Instances\\SKM_BrSapling_needleTwin01_0.uasset",
+      "FileSize": 36571,
+      "Sha256": "7e93b8b6cf1b143131b53363d0287be7b9e145bd3aaeac709a0ef29d276dd55f",
+      "Sha256After": "7e93b8b6cf1b143131b53363d0287be7b9e145bd3aaeac709a0ef29d276dd55f",
+      "Sha256Unchanged": true,
+      "PackageName": "/Game/Megaplant_Library/Tree_Baltic_Pine/Instances/SKM_BrSapling_needleTwin01_0",
+      "RecordedEngineVersion": "5.7.2\u002B49658320 (\u002B\u002BUE5\u002BRelease-5.7)",
+      "RecordedCompatibleWithEngineVersion": "5.7.0\u002B47537391 (\u002B\u002BUE5\u002BRelease-5.7)",
+      "EstimatedEngineVersion": "VER_UE5_8",
+      "ObjectVersion": "VER_UE4_CORRECT_LICENSEE_FLAG",
+      "ObjectVersionUE5": "IMPORT_TYPE_HIERARCHIES",
+      "LegacyFileVersion": -9,
+      "IsUnversioned": false,
+      "UseSeparateBulkDataFiles": false,
+      "ExportCount": 3,
+      "ImportCount": 8,
+      "PrimaryAssetType": "SkeletalMesh",
+      "ExportTypes": [
+        {
+          "Type": "SkeletalMesh",
+          "RawClassName": "SkeletalMesh",
+          "Count": 1
+        },
+        {
+          "Type": "SkeletalMesh",
+          "RawClassName": "SkeletalMeshDescriptionBulkData",
+          "Count": 1
+        },
+        {
+          "Type": "Other:AssetImportData",
+          "RawClassName": "AssetImportData",
+          "Count": 1
+        }
+      ],
+      "ExternalPackageReferences": [
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Instances/SK_BrSapling_needleTwin01_0",
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Materials/MI_Baltic_Pine_01_Foliage",
+        "/Script/Engine"
+      ],
+      "MissingExternalPackageReferences": [],
+      "HasUnresolvedSerializationHints": false,
+      "UsedSkipLoadingExports": false,
+      "ParseSuccess": true
+    },
+    {
+      "FileName": "SKM_BrSapling_needleTwin02_0.uasset",
+      "RelativePath": "Tree_Baltic_Pine/Instances/SKM_BrSapling_needleTwin02_0.uasset",
+      "FullPath": "D:\\UrealEngie\\maggeo\\Content\\Megaplant_Library\\Tree_Baltic_Pine\\Instances\\SKM_BrSapling_needleTwin02_0.uasset",
+      "FileSize": 36517,
+      "Sha256": "60be7e74bb3333f5e0f13a5737813c48172fb683e0c093bcac574762730d68dd",
+      "Sha256After": "60be7e74bb3333f5e0f13a5737813c48172fb683e0c093bcac574762730d68dd",
+      "Sha256Unchanged": true,
+      "PackageName": "/Game/Megaplant_Library/Tree_Baltic_Pine/Instances/SKM_BrSapling_needleTwin02_0",
+      "RecordedEngineVersion": "5.7.2\u002B49658320 (\u002B\u002BUE5\u002BRelease-5.7)",
+      "RecordedCompatibleWithEngineVersion": "5.7.0\u002B47537391 (\u002B\u002BUE5\u002BRelease-5.7)",
+      "EstimatedEngineVersion": "VER_UE5_8",
+      "ObjectVersion": "VER_UE4_CORRECT_LICENSEE_FLAG",
+      "ObjectVersionUE5": "IMPORT_TYPE_HIERARCHIES",
+      "LegacyFileVersion": -9,
+      "IsUnversioned": false,
+      "UseSeparateBulkDataFiles": false,
+      "ExportCount": 3,
+      "ImportCount": 8,
+      "PrimaryAssetType": "SkeletalMesh",
+      "ExportTypes": [
+        {
+          "Type": "SkeletalMesh",
+          "RawClassName": "SkeletalMesh",
+          "Count": 1
+        },
+        {
+          "Type": "SkeletalMesh",
+          "RawClassName": "SkeletalMeshDescriptionBulkData",
+          "Count": 1
+        },
+        {
+          "Type": "Other:AssetImportData",
+          "RawClassName": "AssetImportData",
+          "Count": 1
+        }
+      ],
+      "ExternalPackageReferences": [
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Instances/SK_BrSapling_needleTwin02_0",
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Materials/MI_Baltic_Pine_01_Foliage",
+        "/Script/Engine"
+      ],
+      "MissingExternalPackageReferences": [],
+      "HasUnresolvedSerializationHints": false,
+      "UsedSkipLoadingExports": false,
+      "ParseSuccess": true
+    },
+    {
+      "FileName": "SKM_Tuft_01.uasset",
+      "RelativePath": "Tree_Baltic_Pine/Instances/SKM_Tuft_01.uasset",
+      "FullPath": "D:\\UrealEngie\\maggeo\\Content\\Megaplant_Library\\Tree_Baltic_Pine\\Instances\\SKM_Tuft_01.uasset",
+      "FileSize": 1770581,
+      "Sha256": "3bf2eba7429ff35127dc97471c313aaa5ff7e1ab9d7b7798d0e43da316a2f347",
+      "Sha256After": "3bf2eba7429ff35127dc97471c313aaa5ff7e1ab9d7b7798d0e43da316a2f347",
+      "Sha256Unchanged": true,
+      "PackageName": "/Game/Megaplant_Library/Tree_Baltic_Pine/Instances/SKM_Tuft_01",
+      "RecordedEngineVersion": "5.7.2\u002B49658320 (\u002B\u002BUE5\u002BRelease-5.7)",
+      "RecordedCompatibleWithEngineVersion": "5.7.0\u002B47537391 (\u002B\u002BUE5\u002BRelease-5.7)",
+      "EstimatedEngineVersion": "VER_UE5_8",
+      "ObjectVersion": "VER_UE4_CORRECT_LICENSEE_FLAG",
+      "ObjectVersionUE5": "IMPORT_TYPE_HIERARCHIES",
+      "LegacyFileVersion": -9,
+      "IsUnversioned": false,
+      "UseSeparateBulkDataFiles": false,
+      "ExportCount": 3,
+      "ImportCount": 10,
+      "PrimaryAssetType": "SkeletalMesh",
+      "ExportTypes": [
+        {
+          "Type": "SkeletalMesh",
+          "RawClassName": "SkeletalMesh",
+          "Count": 1
+        },
+        {
+          "Type": "SkeletalMesh",
+          "RawClassName": "SkeletalMeshDescriptionBulkData",
+          "Count": 1
+        },
+        {
+          "Type": "Other:AssetImportData",
+          "RawClassName": "AssetImportData",
+          "Count": 1
+        }
+      ],
+      "ExternalPackageReferences": [
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Instances/SK_Tuft_01",
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Materials/MI_Baltic_Pine_01_Foliage",
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Materials/MI_Baltic_Pine_Sapling_01_Bark",
+        "/Script/Engine"
+      ],
+      "MissingExternalPackageReferences": [],
+      "HasUnresolvedSerializationHints": false,
+      "UsedSkipLoadingExports": false,
+      "ParseSuccess": true
+    },
+    {
+      "FileName": "SKM_Tuft_02.uasset",
+      "RelativePath": "Tree_Baltic_Pine/Instances/SKM_Tuft_02.uasset",
+      "FullPath": "D:\\UrealEngie\\maggeo\\Content\\Megaplant_Library\\Tree_Baltic_Pine\\Instances\\SKM_Tuft_02.uasset",
+      "FileSize": 3039238,
+      "Sha256": "02c8953a900ec066df98a226f4ee46792cf3c47ca7a8cd39ee16a785e15a19f7",
+      "Sha256After": "02c8953a900ec066df98a226f4ee46792cf3c47ca7a8cd39ee16a785e15a19f7",
+      "Sha256Unchanged": true,
+      "PackageName": "/Game/Megaplant_Library/Tree_Baltic_Pine/Instances/SKM_Tuft_02",
+      "RecordedEngineVersion": "5.7.2\u002B49658320 (\u002B\u002BUE5\u002BRelease-5.7)",
+      "RecordedCompatibleWithEngineVersion": "5.7.0\u002B47537391 (\u002B\u002BUE5\u002BRelease-5.7)",
+      "EstimatedEngineVersion": "VER_UE5_8",
+      "ObjectVersion": "VER_UE4_CORRECT_LICENSEE_FLAG",
+      "ObjectVersionUE5": "IMPORT_TYPE_HIERARCHIES",
+      "LegacyFileVersion": -9,
+      "IsUnversioned": false,
+      "UseSeparateBulkDataFiles": false,
+      "ExportCount": 3,
+      "ImportCount": 10,
+      "PrimaryAssetType": "SkeletalMesh",
+      "ExportTypes": [
+        {
+          "Type": "SkeletalMesh",
+          "RawClassName": "SkeletalMesh",
+          "Count": 1
+        },
+        {
+          "Type": "SkeletalMesh",
+          "RawClassName": "SkeletalMeshDescriptionBulkData",
+          "Count": 1
+        },
+        {
+          "Type": "Other:AssetImportData",
+          "RawClassName": "AssetImportData",
+          "Count": 1
+        }
+      ],
+      "ExternalPackageReferences": [
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Instances/SK_Tuft_02",
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Materials/MI_Baltic_Pine_01_Foliage",
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Materials/MI_Baltic_Pine_Sapling_01_Bark",
+        "/Script/Engine"
+      ],
+      "MissingExternalPackageReferences": [],
+      "HasUnresolvedSerializationHints": false,
+      "UsedSkipLoadingExports": false,
+      "ParseSuccess": true
+    },
+    {
+      "FileName": "SKM_Tuft_03.uasset",
+      "RelativePath": "Tree_Baltic_Pine/Instances/SKM_Tuft_03.uasset",
+      "FullPath": "D:\\UrealEngie\\maggeo\\Content\\Megaplant_Library\\Tree_Baltic_Pine\\Instances\\SKM_Tuft_03.uasset",
+      "FileSize": 2307372,
+      "Sha256": "1b6090232f2cad78712caf27c811be573d9cb8628eea866c79fa6663b3b6232d",
+      "Sha256After": "1b6090232f2cad78712caf27c811be573d9cb8628eea866c79fa6663b3b6232d",
+      "Sha256Unchanged": true,
+      "PackageName": "/Game/Megaplant_Library/Tree_Baltic_Pine/Instances/SKM_Tuft_03",
+      "RecordedEngineVersion": "5.7.2\u002B49658320 (\u002B\u002BUE5\u002BRelease-5.7)",
+      "RecordedCompatibleWithEngineVersion": "5.7.0\u002B47537391 (\u002B\u002BUE5\u002BRelease-5.7)",
+      "EstimatedEngineVersion": "VER_UE5_8",
+      "ObjectVersion": "VER_UE4_CORRECT_LICENSEE_FLAG",
+      "ObjectVersionUE5": "IMPORT_TYPE_HIERARCHIES",
+      "LegacyFileVersion": -9,
+      "IsUnversioned": false,
+      "UseSeparateBulkDataFiles": false,
+      "ExportCount": 3,
+      "ImportCount": 10,
+      "PrimaryAssetType": "SkeletalMesh",
+      "ExportTypes": [
+        {
+          "Type": "SkeletalMesh",
+          "RawClassName": "SkeletalMesh",
+          "Count": 1
+        },
+        {
+          "Type": "SkeletalMesh",
+          "RawClassName": "SkeletalMeshDescriptionBulkData",
+          "Count": 1
+        },
+        {
+          "Type": "Other:AssetImportData",
+          "RawClassName": "AssetImportData",
+          "Count": 1
+        }
+      ],
+      "ExternalPackageReferences": [
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Instances/SK_Tuft_03",
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Materials/MI_Baltic_Pine_01_Foliage",
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Materials/MI_Baltic_Pine_Sapling_01_Bark",
+        "/Script/Engine"
+      ],
+      "MissingExternalPackageReferences": [],
+      "HasUnresolvedSerializationHints": false,
+      "UsedSkipLoadingExports": false,
+      "ParseSuccess": true
+    },
+    {
+      "FileName": "SK_BrSapling_needleTwin01_0.uasset",
+      "RelativePath": "Tree_Baltic_Pine/Instances/SK_BrSapling_needleTwin01_0.uasset",
+      "FullPath": "D:\\UrealEngie\\maggeo\\Content\\Megaplant_Library\\Tree_Baltic_Pine\\Instances\\SK_BrSapling_needleTwin01_0.uasset",
+      "FileSize": 5987,
+      "Sha256": "a0a717ce8aee6b2a4889f39c21e7b7b18baba3e80459155ee36ae618db755144",
+      "Sha256After": "a0a717ce8aee6b2a4889f39c21e7b7b18baba3e80459155ee36ae618db755144",
+      "Sha256Unchanged": true,
+      "PackageName": "/Game/Megaplant_Library/Tree_Baltic_Pine/Instances/SK_BrSapling_needleTwin01_0",
+      "RecordedEngineVersion": "5.7.2\u002B49658320 (\u002B\u002BUE5\u002BRelease-5.7)",
+      "RecordedCompatibleWithEngineVersion": "5.7.0\u002B47537391 (\u002B\u002BUE5\u002BRelease-5.7)",
+      "EstimatedEngineVersion": "VER_UE5_8",
+      "ObjectVersion": "VER_UE4_CORRECT_LICENSEE_FLAG",
+      "ObjectVersionUE5": "IMPORT_TYPE_HIERARCHIES",
+      "LegacyFileVersion": -9,
+      "IsUnversioned": false,
+      "UseSeparateBulkDataFiles": false,
+      "ExportCount": 2,
+      "ImportCount": 3,
+      "PrimaryAssetType": "Skeleton",
+      "ExportTypes": [
+        {
+          "Type": "Skeleton",
+          "RawClassName": "Skeleton",
+          "Count": 1
+        },
+        {
+          "Type": "Other:AnimCurveMetaData",
+          "RawClassName": "AnimCurveMetaData",
+          "Count": 1
+        }
+      ],
+      "ExternalPackageReferences": [
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Instances/SKM_BrSapling_needleTwin01_0",
+        "/Script/Engine"
+      ],
+      "MissingExternalPackageReferences": [],
+      "HasUnresolvedSerializationHints": false,
+      "UsedSkipLoadingExports": false,
+      "ParseSuccess": true
+    },
+    {
+      "FileName": "SK_BrSapling_needleTwin02_0.uasset",
+      "RelativePath": "Tree_Baltic_Pine/Instances/SK_BrSapling_needleTwin02_0.uasset",
+      "FullPath": "D:\\UrealEngie\\maggeo\\Content\\Megaplant_Library\\Tree_Baltic_Pine\\Instances\\SK_BrSapling_needleTwin02_0.uasset",
+      "FileSize": 5991,
+      "Sha256": "cf4c88d9d5daf4c63410d0b45bfaec542817d744c8302af8fc1c5c760c6b00ea",
+      "Sha256After": "cf4c88d9d5daf4c63410d0b45bfaec542817d744c8302af8fc1c5c760c6b00ea",
+      "Sha256Unchanged": true,
+      "PackageName": "/Game/Megaplant_Library/Tree_Baltic_Pine/Instances/SK_BrSapling_needleTwin02_0",
+      "RecordedEngineVersion": "5.7.2\u002B49658320 (\u002B\u002BUE5\u002BRelease-5.7)",
+      "RecordedCompatibleWithEngineVersion": "5.7.0\u002B47537391 (\u002B\u002BUE5\u002BRelease-5.7)",
+      "EstimatedEngineVersion": "VER_UE5_8",
+      "ObjectVersion": "VER_UE4_CORRECT_LICENSEE_FLAG",
+      "ObjectVersionUE5": "IMPORT_TYPE_HIERARCHIES",
+      "LegacyFileVersion": -9,
+      "IsUnversioned": false,
+      "UseSeparateBulkDataFiles": false,
+      "ExportCount": 2,
+      "ImportCount": 3,
+      "PrimaryAssetType": "Skeleton",
+      "ExportTypes": [
+        {
+          "Type": "Skeleton",
+          "RawClassName": "Skeleton",
+          "Count": 1
+        },
+        {
+          "Type": "Other:AnimCurveMetaData",
+          "RawClassName": "AnimCurveMetaData",
+          "Count": 1
+        }
+      ],
+      "ExternalPackageReferences": [
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Instances/SKM_BrSapling_needleTwin02_0",
+        "/Script/Engine"
+      ],
+      "MissingExternalPackageReferences": [],
+      "HasUnresolvedSerializationHints": false,
+      "UsedSkipLoadingExports": false,
+      "ParseSuccess": true
+    },
+    {
+      "FileName": "SK_Tuft_01.uasset",
+      "RelativePath": "Tree_Baltic_Pine/Instances/SK_Tuft_01.uasset",
+      "FullPath": "D:\\UrealEngie\\maggeo\\Content\\Megaplant_Library\\Tree_Baltic_Pine\\Instances\\SK_Tuft_01.uasset",
+      "FileSize": 7903,
+      "Sha256": "ca1c3e7839e06bf9da978aae1bcfc59ab6360b594997a042d968404d6801f90c",
+      "Sha256After": "ca1c3e7839e06bf9da978aae1bcfc59ab6360b594997a042d968404d6801f90c",
+      "Sha256Unchanged": true,
+      "PackageName": "/Game/Megaplant_Library/Tree_Baltic_Pine/Instances/SK_Tuft_01",
+      "RecordedEngineVersion": "5.7.2\u002B49658320 (\u002B\u002BUE5\u002BRelease-5.7)",
+      "RecordedCompatibleWithEngineVersion": "5.7.0\u002B47537391 (\u002B\u002BUE5\u002BRelease-5.7)",
+      "EstimatedEngineVersion": "VER_UE5_8",
+      "ObjectVersion": "VER_UE4_CORRECT_LICENSEE_FLAG",
+      "ObjectVersionUE5": "IMPORT_TYPE_HIERARCHIES",
+      "LegacyFileVersion": -9,
+      "IsUnversioned": false,
+      "UseSeparateBulkDataFiles": false,
+      "ExportCount": 1,
+      "ImportCount": 2,
+      "PrimaryAssetType": "Skeleton",
+      "ExportTypes": [
+        {
+          "Type": "Skeleton",
+          "RawClassName": "Skeleton",
+          "Count": 1
+        }
+      ],
+      "ExternalPackageReferences": [
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Instances/SKM_Tuft_01",
+        "/Script/Engine"
+      ],
+      "MissingExternalPackageReferences": [],
+      "HasUnresolvedSerializationHints": false,
+      "UsedSkipLoadingExports": false,
+      "ParseSuccess": true
+    },
+    {
+      "FileName": "SK_Tuft_02.uasset",
+      "RelativePath": "Tree_Baltic_Pine/Instances/SK_Tuft_02.uasset",
+      "FullPath": "D:\\UrealEngie\\maggeo\\Content\\Megaplant_Library\\Tree_Baltic_Pine\\Instances\\SK_Tuft_02.uasset",
+      "FileSize": 8028,
+      "Sha256": "68c17a45ee54770da24ce42ba75db6439028c83748f310702b8fca8d257c3b21",
+      "Sha256After": "68c17a45ee54770da24ce42ba75db6439028c83748f310702b8fca8d257c3b21",
+      "Sha256Unchanged": true,
+      "PackageName": "/Game/Megaplant_Library/Tree_Baltic_Pine/Instances/SK_Tuft_02",
+      "RecordedEngineVersion": "5.7.2\u002B49658320 (\u002B\u002BUE5\u002BRelease-5.7)",
+      "RecordedCompatibleWithEngineVersion": "5.7.0\u002B47537391 (\u002B\u002BUE5\u002BRelease-5.7)",
+      "EstimatedEngineVersion": "VER_UE5_8",
+      "ObjectVersion": "VER_UE4_CORRECT_LICENSEE_FLAG",
+      "ObjectVersionUE5": "IMPORT_TYPE_HIERARCHIES",
+      "LegacyFileVersion": -9,
+      "IsUnversioned": false,
+      "UseSeparateBulkDataFiles": false,
+      "ExportCount": 1,
+      "ImportCount": 2,
+      "PrimaryAssetType": "Skeleton",
+      "ExportTypes": [
+        {
+          "Type": "Skeleton",
+          "RawClassName": "Skeleton",
+          "Count": 1
+        }
+      ],
+      "ExternalPackageReferences": [
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Instances/SKM_Tuft_02",
+        "/Script/Engine"
+      ],
+      "MissingExternalPackageReferences": [],
+      "HasUnresolvedSerializationHints": false,
+      "UsedSkipLoadingExports": false,
+      "ParseSuccess": true
+    },
+    {
+      "FileName": "SK_Tuft_03.uasset",
+      "RelativePath": "Tree_Baltic_Pine/Instances/SK_Tuft_03.uasset",
+      "FullPath": "D:\\UrealEngie\\maggeo\\Content\\Megaplant_Library\\Tree_Baltic_Pine\\Instances\\SK_Tuft_03.uasset",
+      "FileSize": 7700,
+      "Sha256": "1d889985b9a96c4dbc81699832178cc2d0083f034b51fc737c16575aba684e40",
+      "Sha256After": "1d889985b9a96c4dbc81699832178cc2d0083f034b51fc737c16575aba684e40",
+      "Sha256Unchanged": true,
+      "PackageName": "/Game/Megaplant_Library/Tree_Baltic_Pine/Instances/SK_Tuft_03",
+      "RecordedEngineVersion": "5.7.2\u002B49658320 (\u002B\u002BUE5\u002BRelease-5.7)",
+      "RecordedCompatibleWithEngineVersion": "5.7.0\u002B47537391 (\u002B\u002BUE5\u002BRelease-5.7)",
+      "EstimatedEngineVersion": "VER_UE5_8",
+      "ObjectVersion": "VER_UE4_CORRECT_LICENSEE_FLAG",
+      "ObjectVersionUE5": "IMPORT_TYPE_HIERARCHIES",
+      "LegacyFileVersion": -9,
+      "IsUnversioned": false,
+      "UseSeparateBulkDataFiles": false,
+      "ExportCount": 1,
+      "ImportCount": 2,
+      "PrimaryAssetType": "Skeleton",
+      "ExportTypes": [
+        {
+          "Type": "Skeleton",
+          "RawClassName": "Skeleton",
+          "Count": 1
+        }
+      ],
+      "ExternalPackageReferences": [
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Instances/SKM_Tuft_03",
+        "/Script/Engine"
+      ],
+      "MissingExternalPackageReferences": [],
+      "HasUnresolvedSerializationHints": false,
+      "UsedSkipLoadingExports": false,
+      "ParseSuccess": true
+    },
+    {
+      "FileName": "Tuft_01.uasset",
+      "RelativePath": "Tree_Baltic_Pine/Instances/Tuft_01.uasset",
+      "FullPath": "D:\\UrealEngie\\maggeo\\Content\\Megaplant_Library\\Tree_Baltic_Pine\\Instances\\Tuft_01.uasset",
+      "FileSize": 378821,
+      "Sha256": "d29dc0419eeed0e5ca37a96e9a0065b8185735cabe4577e44ec7a5ca5f98a61f",
+      "Sha256After": "d29dc0419eeed0e5ca37a96e9a0065b8185735cabe4577e44ec7a5ca5f98a61f",
+      "Sha256Unchanged": true,
+      "PackageName": "/Game/Megaplant_Library/Tree_Baltic_Pine/Instances/Tuft_01",
+      "RecordedEngineVersion": "5.7.2\u002B49658320 (\u002B\u002BUE5\u002BRelease-5.7)",
+      "RecordedCompatibleWithEngineVersion": "5.7.0\u002B47537391 (\u002B\u002BUE5\u002BRelease-5.7)",
+      "EstimatedEngineVersion": "VER_UE5_8",
+      "ObjectVersion": "VER_UE4_CORRECT_LICENSEE_FLAG",
+      "ObjectVersionUE5": "IMPORT_TYPE_HIERARCHIES",
+      "LegacyFileVersion": -9,
+      "IsUnversioned": false,
+      "UseSeparateBulkDataFiles": false,
+      "ExportCount": 6,
+      "ImportCount": 14,
+      "PrimaryAssetType": "StaticMesh",
+      "ExportTypes": [
+        {
+          "Type": "StaticMesh",
+          "RawClassName": "StaticMeshDescriptionBulkData",
+          "Count": 2
+        },
+        {
+          "Type": "StaticMesh",
+          "RawClassName": "StaticMesh",
+          "Count": 1
+        },
+        {
+          "Type": "Other:BodySetup",
+          "RawClassName": "BodySetup",
+          "Count": 1
+        },
+        {
+          "Type": "Other:InterchangeAssetImportData",
+          "RawClassName": "InterchangeAssetImportData",
+          "Count": 1
+        },
+        {
+          "Type": "Other:NavCollision",
+          "RawClassName": "NavCollision",
+          "Count": 1
+        }
+      ],
+      "ExternalPackageReferences": [
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Materials/MI_Baltic_Pine_01_Foliage",
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Materials/MI_Baltic_Pine_Sapling_01_Bark",
+        "/Script/Engine",
+        "/Script/InterchangeEngine",
+        "/Script/NavigationSystem"
+      ],
+      "MissingExternalPackageReferences": [],
+      "HasUnresolvedSerializationHints": false,
+      "UsedSkipLoadingExports": false,
+      "ParseSuccess": true
+    },
+    {
+      "FileName": "Tuft_02.uasset",
+      "RelativePath": "Tree_Baltic_Pine/Instances/Tuft_02.uasset",
+      "FullPath": "D:\\UrealEngie\\maggeo\\Content\\Megaplant_Library\\Tree_Baltic_Pine\\Instances\\Tuft_02.uasset",
+      "FileSize": 693504,
+      "Sha256": "26837ad7c4a9b0b60e76a2618eccf9c75c7ab309c535ab206e546e4ed291916f",
+      "Sha256After": "26837ad7c4a9b0b60e76a2618eccf9c75c7ab309c535ab206e546e4ed291916f",
+      "Sha256Unchanged": true,
+      "PackageName": "/Game/Megaplant_Library/Tree_Baltic_Pine/Instances/Tuft_02",
+      "RecordedEngineVersion": "5.7.2\u002B49658320 (\u002B\u002BUE5\u002BRelease-5.7)",
+      "RecordedCompatibleWithEngineVersion": "5.7.0\u002B47537391 (\u002B\u002BUE5\u002BRelease-5.7)",
+      "EstimatedEngineVersion": "VER_UE5_8",
+      "ObjectVersion": "VER_UE4_CORRECT_LICENSEE_FLAG",
+      "ObjectVersionUE5": "IMPORT_TYPE_HIERARCHIES",
+      "LegacyFileVersion": -9,
+      "IsUnversioned": false,
+      "UseSeparateBulkDataFiles": false,
+      "ExportCount": 6,
+      "ImportCount": 14,
+      "PrimaryAssetType": "StaticMesh",
+      "ExportTypes": [
+        {
+          "Type": "StaticMesh",
+          "RawClassName": "StaticMeshDescriptionBulkData",
+          "Count": 2
+        },
+        {
+          "Type": "StaticMesh",
+          "RawClassName": "StaticMesh",
+          "Count": 1
+        },
+        {
+          "Type": "Other:BodySetup",
+          "RawClassName": "BodySetup",
+          "Count": 1
+        },
+        {
+          "Type": "Other:InterchangeAssetImportData",
+          "RawClassName": "InterchangeAssetImportData",
+          "Count": 1
+        },
+        {
+          "Type": "Other:NavCollision",
+          "RawClassName": "NavCollision",
+          "Count": 1
+        }
+      ],
+      "ExternalPackageReferences": [
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Materials/MI_Baltic_Pine_01_Foliage",
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Materials/MI_Baltic_Pine_Sapling_01_Bark",
+        "/Script/Engine",
+        "/Script/InterchangeEngine",
+        "/Script/NavigationSystem"
+      ],
+      "MissingExternalPackageReferences": [],
+      "HasUnresolvedSerializationHints": false,
+      "UsedSkipLoadingExports": false,
+      "ParseSuccess": true
+    },
+    {
+      "FileName": "Tuft_03.uasset",
+      "RelativePath": "Tree_Baltic_Pine/Instances/Tuft_03.uasset",
+      "FullPath": "D:\\UrealEngie\\maggeo\\Content\\Megaplant_Library\\Tree_Baltic_Pine\\Instances\\Tuft_03.uasset",
+      "FileSize": 520666,
+      "Sha256": "3c243dd96fc6e6b57ac50d3951becdd1fddd1cfa6ff1acd5dfb12810b9ef2509",
+      "Sha256After": "3c243dd96fc6e6b57ac50d3951becdd1fddd1cfa6ff1acd5dfb12810b9ef2509",
+      "Sha256Unchanged": true,
+      "PackageName": "/Game/Megaplant_Library/Tree_Baltic_Pine/Instances/Tuft_03",
+      "RecordedEngineVersion": "5.7.2\u002B49658320 (\u002B\u002BUE5\u002BRelease-5.7)",
+      "RecordedCompatibleWithEngineVersion": "5.7.0\u002B47537391 (\u002B\u002BUE5\u002BRelease-5.7)",
+      "EstimatedEngineVersion": "VER_UE5_8",
+      "ObjectVersion": "VER_UE4_CORRECT_LICENSEE_FLAG",
+      "ObjectVersionUE5": "IMPORT_TYPE_HIERARCHIES",
+      "LegacyFileVersion": -9,
+      "IsUnversioned": false,
+      "UseSeparateBulkDataFiles": false,
+      "ExportCount": 6,
+      "ImportCount": 14,
+      "PrimaryAssetType": "StaticMesh",
+      "ExportTypes": [
+        {
+          "Type": "StaticMesh",
+          "RawClassName": "StaticMeshDescriptionBulkData",
+          "Count": 2
+        },
+        {
+          "Type": "StaticMesh",
+          "RawClassName": "StaticMesh",
+          "Count": 1
+        },
+        {
+          "Type": "Other:BodySetup",
+          "RawClassName": "BodySetup",
+          "Count": 1
+        },
+        {
+          "Type": "Other:InterchangeAssetImportData",
+          "RawClassName": "InterchangeAssetImportData",
+          "Count": 1
+        },
+        {
+          "Type": "Other:NavCollision",
+          "RawClassName": "NavCollision",
+          "Count": 1
+        }
+      ],
+      "ExternalPackageReferences": [
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Materials/MI_Baltic_Pine_01_Foliage",
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Materials/MI_Baltic_Pine_Sapling_01_Bark",
+        "/Script/Engine",
+        "/Script/InterchangeEngine",
+        "/Script/NavigationSystem"
+      ],
+      "MissingExternalPackageReferences": [],
+      "HasUnresolvedSerializationHints": false,
+      "UsedSkipLoadingExports": false,
+      "ParseSuccess": true
+    },
+    {
+      "FileName": "MI_Baltic_Pine_01_Foliage.uasset",
+      "RelativePath": "Tree_Baltic_Pine/Materials/MI_Baltic_Pine_01_Foliage.uasset",
+      "FullPath": "D:\\UrealEngie\\maggeo\\Content\\Megaplant_Library\\Tree_Baltic_Pine\\Materials\\MI_Baltic_Pine_01_Foliage.uasset",
+      "FileSize": 29735,
+      "Sha256": "c94406aa10dfa93c3486200e00bf52ca4ae3f2858d157b574025cd7cbd317a51",
+      "Sha256After": "c94406aa10dfa93c3486200e00bf52ca4ae3f2858d157b574025cd7cbd317a51",
+      "Sha256Unchanged": true,
+      "PackageName": "/Game/Megaplant_Library/Tree_Baltic_Pine/Materials/MI_Baltic_Pine_01_Foliage",
+      "RecordedEngineVersion": "5.7.2\u002B49658320 (\u002B\u002BUE5\u002BRelease-5.7)",
+      "RecordedCompatibleWithEngineVersion": "5.7.0\u002B47537391 (\u002B\u002BUE5\u002BRelease-5.7)",
+      "EstimatedEngineVersion": "VER_UE5_8",
+      "ObjectVersion": "VER_UE4_CORRECT_LICENSEE_FLAG",
+      "ObjectVersionUE5": "IMPORT_TYPE_HIERARCHIES",
+      "LegacyFileVersion": -9,
+      "IsUnversioned": false,
+      "UseSeparateBulkDataFiles": false,
+      "ExportCount": 3,
+      "ImportCount": 11,
+      "PrimaryAssetType": "MaterialInstance",
+      "ExportTypes": [
+        {
+          "Type": "MaterialInstance",
+          "RawClassName": "MaterialInstanceConstant",
+          "Count": 1
+        },
+        {
+          "Type": "MaterialInstance",
+          "RawClassName": "MaterialInstanceEditorOnlyData",
+          "Count": 1
+        },
+        {
+          "Type": "Other:SceneThumbnailInfoWithPrimitive",
+          "RawClassName": "SceneThumbnailInfoWithPrimitive",
+          "Count": 1
+        }
+      ],
+      "ExternalPackageReferences": [
+        "/Engine/MaterialTemplates/Textures/T_Noise01",
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Textures/T_Baltic_Pine_Foliage_CA",
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Textures/T_Baltic_Pine_Foliage_NT",
+        "/ProceduralVegetationEditor/SampleAssets/Materials/MasterMaterials/MA_Foliage_Trees",
+        "/Script/Engine",
+        "/Script/UnrealEd",
+        "None"
+      ],
+      "MissingExternalPackageReferences": [
+        "/ProceduralVegetationEditor/SampleAssets/Materials/MasterMaterials/MA_Foliage_Trees",
+        "None"
+      ],
+      "HasUnresolvedSerializationHints": false,
+      "UsedSkipLoadingExports": false,
+      "ParseSuccess": true
+    },
+    {
+      "FileName": "MI_Baltic_Pine_Sapling_01_Bark.uasset",
+      "RelativePath": "Tree_Baltic_Pine/Materials/MI_Baltic_Pine_Sapling_01_Bark.uasset",
+      "FullPath": "D:\\UrealEngie\\maggeo\\Content\\Megaplant_Library\\Tree_Baltic_Pine\\Materials\\MI_Baltic_Pine_Sapling_01_Bark.uasset",
+      "FileSize": 19825,
+      "Sha256": "42c9f19144e2c62d179ed5eaba85893b150fd95ea783c5bf0801704bd5cdf8f0",
+      "Sha256After": "42c9f19144e2c62d179ed5eaba85893b150fd95ea783c5bf0801704bd5cdf8f0",
+      "Sha256Unchanged": true,
+      "PackageName": "/Game/Megaplant_Library/Tree_Baltic_Pine/Materials/MI_Baltic_Pine_Sapling_01_Bark",
+      "RecordedEngineVersion": "5.7.2\u002B49658320 (\u002B\u002BUE5\u002BRelease-5.7)",
+      "RecordedCompatibleWithEngineVersion": "5.7.0\u002B47537391 (\u002B\u002BUE5\u002BRelease-5.7)",
+      "EstimatedEngineVersion": "VER_UE5_8",
+      "ObjectVersion": "VER_UE4_CORRECT_LICENSEE_FLAG",
+      "ObjectVersionUE5": "IMPORT_TYPE_HIERARCHIES",
+      "LegacyFileVersion": -9,
+      "IsUnversioned": false,
+      "UseSeparateBulkDataFiles": false,
+      "ExportCount": 3,
+      "ImportCount": 11,
+      "PrimaryAssetType": "MaterialInstance",
+      "ExportTypes": [
+        {
+          "Type": "MaterialInstance",
+          "RawClassName": "MaterialInstanceConstant",
+          "Count": 1
+        },
+        {
+          "Type": "MaterialInstance",
+          "RawClassName": "MaterialInstanceEditorOnlyData",
+          "Count": 1
+        },
+        {
+          "Type": "Other:SceneThumbnailInfoWithPrimitive",
+          "RawClassName": "SceneThumbnailInfoWithPrimitive",
+          "Count": 1
+        }
+      ],
+      "ExternalPackageReferences": [
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Textures/T_Baltic_Pine_Sapling_Bark_C",
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Textures/T_Baltic_Pine_Sapling_Bark_NAH",
+        "/ProceduralVegetationEditor/SampleAssets/Materials/MasterMaterials/MA_Foliage_Trees",
+        "/Script/Engine",
+        "/Script/UnrealEd",
+        "None"
+      ],
+      "MissingExternalPackageReferences": [
+        "/ProceduralVegetationEditor/SampleAssets/Materials/MasterMaterials/MA_Foliage_Trees",
+        "None"
+      ],
+      "HasUnresolvedSerializationHints": false,
+      "UsedSkipLoadingExports": false,
+      "ParseSuccess": true
+    },
+    {
+      "FileName": "T_Baltic_Pine_Foliage_CA.uasset",
+      "RelativePath": "Tree_Baltic_Pine/Textures/T_Baltic_Pine_Foliage_CA.uasset",
+      "FullPath": "D:\\UrealEngie\\maggeo\\Content\\Megaplant_Library\\Tree_Baltic_Pine\\Textures\\T_Baltic_Pine_Foliage_CA.uasset",
+      "FileSize": 12346145,
+      "Sha256": "52529cb994e1bb039608734681c87f277197f747e228bd7abc1c0871ff5927e5",
+      "Sha256After": "52529cb994e1bb039608734681c87f277197f747e228bd7abc1c0871ff5927e5",
+      "Sha256Unchanged": true,
+      "PackageName": "/Game/Megaplant_Library/Tree_Baltic_Pine/Textures/T_Baltic_Pine_Foliage_CA",
+      "RecordedEngineVersion": "5.7.2\u002B49658320 (\u002B\u002BUE5\u002BRelease-5.7)",
+      "RecordedCompatibleWithEngineVersion": "5.7.0\u002B47537391 (\u002B\u002BUE5\u002BRelease-5.7)",
+      "EstimatedEngineVersion": "VER_UE5_7",
+      "ObjectVersion": "VER_UE4_CORRECT_LICENSEE_FLAG",
+      "ObjectVersionUE5": "IMPORT_TYPE_HIERARCHIES",
+      "LegacyFileVersion": -9,
+      "IsUnversioned": false,
+      "UseSeparateBulkDataFiles": false,
+      "ExportCount": 2,
+      "ImportCount": 4,
+      "PrimaryAssetType": "Texture2D",
+      "ExportTypes": [
+        {
+          "Type": "Texture2D",
+          "RawClassName": "Texture2D",
+          "Count": 1
+        },
+        {
+          "Type": "Other:InterchangeAssetImportData",
+          "RawClassName": "InterchangeAssetImportData",
+          "Count": 1
+        }
+      ],
+      "ExternalPackageReferences": [
+        "/Script/Engine",
+        "/Script/InterchangeEngine"
+      ],
+      "MissingExternalPackageReferences": [],
+      "HasUnresolvedSerializationHints": false,
+      "UsedSkipLoadingExports": false,
+      "ParseSuccess": true
+    },
+    {
+      "FileName": "T_Baltic_Pine_Foliage_NT.uasset",
+      "RelativePath": "Tree_Baltic_Pine/Textures/T_Baltic_Pine_Foliage_NT.uasset",
+      "FullPath": "D:\\UrealEngie\\maggeo\\Content\\Megaplant_Library\\Tree_Baltic_Pine\\Textures\\T_Baltic_Pine_Foliage_NT.uasset",
+      "FileSize": 10945829,
+      "Sha256": "679e46a51230434eecd982bb86015eb5ecf7e7085d63f36977e3719c189f11fe",
+      "Sha256After": "679e46a51230434eecd982bb86015eb5ecf7e7085d63f36977e3719c189f11fe",
+      "Sha256Unchanged": true,
+      "PackageName": "/Game/Megaplant_Library/Tree_Baltic_Pine/Textures/T_Baltic_Pine_Foliage_NT",
+      "RecordedEngineVersion": "5.7.2\u002B49658320 (\u002B\u002BUE5\u002BRelease-5.7)",
+      "RecordedCompatibleWithEngineVersion": "5.7.0\u002B47537391 (\u002B\u002BUE5\u002BRelease-5.7)",
+      "EstimatedEngineVersion": "VER_UE5_7",
+      "ObjectVersion": "VER_UE4_CORRECT_LICENSEE_FLAG",
+      "ObjectVersionUE5": "IMPORT_TYPE_HIERARCHIES",
+      "LegacyFileVersion": -9,
+      "IsUnversioned": false,
+      "UseSeparateBulkDataFiles": false,
+      "ExportCount": 2,
+      "ImportCount": 4,
+      "PrimaryAssetType": "Texture2D",
+      "ExportTypes": [
+        {
+          "Type": "Texture2D",
+          "RawClassName": "Texture2D",
+          "Count": 1
+        },
+        {
+          "Type": "Other:InterchangeAssetImportData",
+          "RawClassName": "InterchangeAssetImportData",
+          "Count": 1
+        }
+      ],
+      "ExternalPackageReferences": [
+        "/Script/Engine",
+        "/Script/InterchangeEngine"
+      ],
+      "MissingExternalPackageReferences": [],
+      "HasUnresolvedSerializationHints": false,
+      "UsedSkipLoadingExports": false,
+      "ParseSuccess": true
+    },
+    {
+      "FileName": "T_Baltic_Pine_Sapling_Bark_C.uasset",
+      "RelativePath": "Tree_Baltic_Pine/Textures/T_Baltic_Pine_Sapling_Bark_C.uasset",
+      "FullPath": "D:\\UrealEngie\\maggeo\\Content\\Megaplant_Library\\Tree_Baltic_Pine\\Textures\\T_Baltic_Pine_Sapling_Bark_C.uasset",
+      "FileSize": 13260409,
+      "Sha256": "58f67b125cd7c07a6b6e5bb2ed48cf0090e131012021549f565586782a62ea21",
+      "Sha256After": "58f67b125cd7c07a6b6e5bb2ed48cf0090e131012021549f565586782a62ea21",
+      "Sha256Unchanged": true,
+      "PackageName": "/Game/Megaplant_Library/Tree_Baltic_Pine/Textures/T_Baltic_Pine_Sapling_Bark_C",
+      "RecordedEngineVersion": "5.7.2\u002B49658320 (\u002B\u002BUE5\u002BRelease-5.7)",
+      "RecordedCompatibleWithEngineVersion": "5.7.0\u002B47537391 (\u002B\u002BUE5\u002BRelease-5.7)",
+      "EstimatedEngineVersion": "VER_UE5_7",
+      "ObjectVersion": "VER_UE4_CORRECT_LICENSEE_FLAG",
+      "ObjectVersionUE5": "IMPORT_TYPE_HIERARCHIES",
+      "LegacyFileVersion": -9,
+      "IsUnversioned": false,
+      "UseSeparateBulkDataFiles": false,
+      "ExportCount": 2,
+      "ImportCount": 4,
+      "PrimaryAssetType": "Texture2D",
+      "ExportTypes": [
+        {
+          "Type": "Texture2D",
+          "RawClassName": "Texture2D",
+          "Count": 1
+        },
+        {
+          "Type": "Other:InterchangeAssetImportData",
+          "RawClassName": "InterchangeAssetImportData",
+          "Count": 1
+        }
+      ],
+      "ExternalPackageReferences": [
+        "/Script/Engine",
+        "/Script/InterchangeEngine"
+      ],
+      "MissingExternalPackageReferences": [],
+      "HasUnresolvedSerializationHints": false,
+      "UsedSkipLoadingExports": false,
+      "ParseSuccess": true
+    },
+    {
+      "FileName": "T_Baltic_Pine_Sapling_Bark_NAH.uasset",
+      "RelativePath": "Tree_Baltic_Pine/Textures/T_Baltic_Pine_Sapling_Bark_NAH.uasset",
+      "FullPath": "D:\\UrealEngie\\maggeo\\Content\\Megaplant_Library\\Tree_Baltic_Pine\\Textures\\T_Baltic_Pine_Sapling_Bark_NAH.uasset",
+      "FileSize": 17716655,
+      "Sha256": "f88897ab3a624043ceec76e2adff6c2f4864a01c375325e33c1994fcd06c2cc0",
+      "Sha256After": "f88897ab3a624043ceec76e2adff6c2f4864a01c375325e33c1994fcd06c2cc0",
+      "Sha256Unchanged": true,
+      "PackageName": "/Game/Megaplant_Library/Tree_Baltic_Pine/Textures/T_Baltic_Pine_Sapling_Bark_NAH",
+      "RecordedEngineVersion": "5.7.2\u002B49658320 (\u002B\u002BUE5\u002BRelease-5.7)",
+      "RecordedCompatibleWithEngineVersion": "5.7.0\u002B47537391 (\u002B\u002BUE5\u002BRelease-5.7)",
+      "EstimatedEngineVersion": "VER_UE5_7",
+      "ObjectVersion": "VER_UE4_CORRECT_LICENSEE_FLAG",
+      "ObjectVersionUE5": "IMPORT_TYPE_HIERARCHIES",
+      "LegacyFileVersion": -9,
+      "IsUnversioned": false,
+      "UseSeparateBulkDataFiles": false,
+      "ExportCount": 2,
+      "ImportCount": 4,
+      "PrimaryAssetType": "Texture2D",
+      "ExportTypes": [
+        {
+          "Type": "Texture2D",
+          "RawClassName": "Texture2D",
+          "Count": 1
+        },
+        {
+          "Type": "Other:InterchangeAssetImportData",
+          "RawClassName": "InterchangeAssetImportData",
+          "Count": 1
+        }
+      ],
+      "ExternalPackageReferences": [
+        "/Script/Engine",
+        "/Script/InterchangeEngine"
+      ],
+      "MissingExternalPackageReferences": [],
+      "HasUnresolvedSerializationHints": false,
+      "UsedSkipLoadingExports": false,
+      "ParseSuccess": true
+    },
+    {
+      "FileName": "T_PVE_MeshDisplacement_03.uasset",
+      "RelativePath": "Tree_Baltic_Pine/Textures/T_PVE_MeshDisplacement_03.uasset",
+      "FullPath": "D:\\UrealEngie\\maggeo\\Content\\Megaplant_Library\\Tree_Baltic_Pine\\Textures\\T_PVE_MeshDisplacement_03.uasset",
+      "FileSize": 2357080,
+      "Sha256": "9c84b3f0692020394925cffdcdcba8a491cc6ccbde2e00d3ba344830395faa37",
+      "Sha256After": "9c84b3f0692020394925cffdcdcba8a491cc6ccbde2e00d3ba344830395faa37",
+      "Sha256Unchanged": true,
+      "PackageName": "/Game/Megaplant_Library/Tree_Baltic_Pine/Textures/T_PVE_MeshDisplacement_03",
+      "RecordedEngineVersion": "5.7.2\u002B49658320 (\u002B\u002BUE5\u002BRelease-5.7)",
+      "RecordedCompatibleWithEngineVersion": "5.7.0\u002B47537391 (\u002B\u002BUE5\u002BRelease-5.7)",
+      "EstimatedEngineVersion": "VER_UE5_7",
+      "ObjectVersion": "VER_UE4_CORRECT_LICENSEE_FLAG",
+      "ObjectVersionUE5": "IMPORT_TYPE_HIERARCHIES",
+      "LegacyFileVersion": -9,
+      "IsUnversioned": false,
+      "UseSeparateBulkDataFiles": false,
+      "ExportCount": 2,
+      "ImportCount": 4,
+      "PrimaryAssetType": "Texture2D",
+      "ExportTypes": [
+        {
+          "Type": "Texture2D",
+          "RawClassName": "Texture2D",
+          "Count": 1
+        },
+        {
+          "Type": "Other:InterchangeAssetImportData",
+          "RawClassName": "InterchangeAssetImportData",
+          "Count": 1
+        }
+      ],
+      "ExternalPackageReferences": [
+        "/Script/Engine",
+        "/Script/InterchangeEngine"
+      ],
+      "MissingExternalPackageReferences": [],
+      "HasUnresolvedSerializationHints": false,
+      "UsedSkipLoadingExports": false,
+      "ParseSuccess": true
+    },
+    {
+      "FileName": "PVE_Tree_Baltic_Pine_Saplings_01.uasset",
+      "RelativePath": "Tree_Baltic_Pine/Tree_Baltic_Pine_Sapling_01/PVE_Tree_Baltic_Pine_Saplings_01.uasset",
+      "FullPath": "D:\\UrealEngie\\maggeo\\Content\\Megaplant_Library\\Tree_Baltic_Pine\\Tree_Baltic_Pine_Sapling_01\\PVE_Tree_Baltic_Pine_Saplings_01.uasset",
+      "FileSize": 79692,
+      "Sha256": "99f430a1889f0e7f0597f5d0d55a5813b407a906ff74883554bb249bae1072f6",
+      "Sha256After": "99f430a1889f0e7f0597f5d0d55a5813b407a906ff74883554bb249bae1072f6",
+      "Sha256Unchanged": true,
+      "PackageName": "/Game/Megaplant_Library/Tree_Baltic_Pine/Tree_Baltic_Pine_Sapling_01/PVE_Tree_Baltic_Pine_Saplings_01",
+      "RecordedEngineVersion": "5.7.2\u002B49658320 (\u002B\u002BUE5\u002BRelease-5.7)",
+      "RecordedCompatibleWithEngineVersion": "5.7.0\u002B47537391 (\u002B\u002BUE5\u002BRelease-5.7)",
+      "EstimatedEngineVersion": "VER_UE5_8",
+      "ObjectVersion": "VER_UE4_CORRECT_LICENSEE_FLAG",
+      "ObjectVersionUE5": "IMPORT_TYPE_HIERARCHIES",
+      "LegacyFileVersion": -9,
+      "IsUnversioned": false,
+      "UseSeparateBulkDataFiles": false,
+      "ExportCount": 126,
+      "ImportCount": 35,
+      "PrimaryAssetType": "Other:ProceduralVegetation",
+      "ExportTypes": [
+        {
+          "Type": "Other:PCGPin",
+          "RawClassName": "PCGPin",
+          "Count": 52
+        },
+        {
+          "Type": "Other:PCGNode",
+          "RawClassName": "PCGNode",
+          "Count": 25
+        },
+        {
+          "Type": "Other:PCGEdge",
+          "RawClassName": "PCGEdge",
+          "Count": 22
+        },
+        {
+          "Type": "Other:PVBoneReductionSettings",
+          "RawClassName": "PVBoneReductionSettings",
+          "Count": 4
+        },
+        {
+          "Type": "Other:PVFoliageDistributorSettings",
+          "RawClassName": "PVFoliageDistributorSettings",
+          "Count": 4
+        },
+        {
+          "Type": "Other:PVFoliagePaletteSettings",
+          "RawClassName": "PVFoliagePaletteSettings",
+          "Count": 4
+        },
+        {
+          "Type": "Other:PVMeshBuilderSettings",
+          "RawClassName": "PVMeshBuilderSettings",
+          "Count": 4
+        },
+        {
+          "Type": "Other:PVOutputSettings",
+          "RawClassName": "PVOutputSettings",
+          "Count": 4
+        },
+        {
+          "Type": "Other:PCGGraphInputOutputSettings",
+          "RawClassName": "PCGGraphInputOutputSettings",
+          "Count": 2
+        },
+        {
+          "Type": "Other:PVScaleSettings",
+          "RawClassName": "PVScaleSettings",
+          "Count": 2
+        },
+        {
+          "Type": "Other:ProceduralVegetation",
+          "RawClassName": "ProceduralVegetation",
+          "Count": 1
+        },
+        {
+          "Type": "Other:ProceduralVegetationGraph",
+          "RawClassName": "ProceduralVegetationGraph",
+          "Count": 1
+        },
+        {
+          "Type": "Other:PVPresetLoaderSettings",
+          "RawClassName": "PVPresetLoaderSettings",
+          "Count": 1
+        }
+      ],
+      "ExternalPackageReferences": [
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Instances/Branch01",
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Instances/Branch02",
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Instances/Branch03",
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Instances/Branch04",
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Instances/Branch05",
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Instances/BrBranch_Nub_01_0",
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Instances/BrBranch_Nub_05_0",
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Instances/BrBranch_Nub_06_0",
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Instances/BrBranch_Nub_07_0",
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Instances/BrBranch_Nub_08_0",
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Instances/BrBranch_Nub_11_0",
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Instances/BrBranch_Nub_12_0",
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Instances/BrBranch_Nub_13_0",
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Instances/BrBranch_Nub_14_0",
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Instances/BrMini_nub2_0",
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Instances/BrMini_Nubs01_0",
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Instances/BrMini_Nubs02_0",
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Instances/BrMini_nub_0",
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Instances/BrOrange_Tip_0",
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Instances/BrPine_Needles_01_0",
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Instances/BrPine_Needles_02_0",
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Instances/BrPine_Needles_03_0",
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Instances/BrPine_Needles_04_0",
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Instances/BrPine_Needles_05_0",
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Instances/BrPine_Needles_06_0",
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Instances/BrPine_Needles_07_0",
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Instances/BrSapling_needleTwin01_0",
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Instances/BrSapling_needleTwin02_0",
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Instances/Tuft_01",
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Instances/Tuft_01_Decay",
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Instances/Tuft_02",
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Instances/Tuft_03",
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Instances/Tuft_1",
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Instances/Tuft_2",
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Instances/Tuft_3",
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Materials/MI_Baltic_Pine_Sapling_01_Bark",
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Textures/T_PVE_MeshDisplacement_03",
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Tree_Baltic_Pine_Sapling_01/PVE_Tree_Baltic_Pine_Saplings_01_Data",
+        "/ProceduralVegetationEditor/SampleAssets/WindSettings/DefaultSaplingWindSettings",
+        "/Script/PCG",
+        "/Script/ProceduralVegetation",
+        "None"
+      ],
+      "MissingExternalPackageReferences": [
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Instances/Branch01",
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Instances/Branch02",
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Instances/Branch03",
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Instances/Branch04",
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Instances/Branch05",
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Instances/BrBranch_Nub_01_0",
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Instances/BrBranch_Nub_05_0",
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Instances/BrBranch_Nub_06_0",
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Instances/BrBranch_Nub_07_0",
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Instances/BrBranch_Nub_08_0",
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Instances/BrBranch_Nub_11_0",
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Instances/BrBranch_Nub_12_0",
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Instances/BrBranch_Nub_13_0",
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Instances/BrBranch_Nub_14_0",
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Instances/BrMini_nub2_0",
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Instances/BrMini_Nubs01_0",
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Instances/BrMini_Nubs02_0",
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Instances/BrMini_nub_0",
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Instances/BrOrange_Tip_0",
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Instances/BrPine_Needles_01_0",
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Instances/BrPine_Needles_02_0",
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Instances/BrPine_Needles_03_0",
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Instances/BrPine_Needles_04_0",
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Instances/BrPine_Needles_05_0",
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Instances/BrPine_Needles_06_0",
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Instances/BrPine_Needles_07_0",
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Instances/Tuft_01_Decay",
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Instances/Tuft_1",
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Instances/Tuft_2",
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Instances/Tuft_3",
+        "/ProceduralVegetationEditor/SampleAssets/WindSettings/DefaultSaplingWindSettings",
+        "None"
+      ],
+      "HasUnresolvedSerializationHints": false,
+      "UsedSkipLoadingExports": false,
+      "ParseSuccess": true
+    },
+    {
+      "FileName": "PVE_Tree_Baltic_Pine_Saplings_01_Data.uasset",
+      "RelativePath": "Tree_Baltic_Pine/Tree_Baltic_Pine_Sapling_01/PVE_Tree_Baltic_Pine_Saplings_01_Data.uasset",
+      "FullPath": "D:\\UrealEngie\\maggeo\\Content\\Megaplant_Library\\Tree_Baltic_Pine\\Tree_Baltic_Pine_Sapling_01\\PVE_Tree_Baltic_Pine_Saplings_01_Data.uasset",
+      "FileSize": 4137675,
+      "Sha256": "a982f8294ca5e2a49ed7e1fd694a8989aad122d9d51098906c55e71c01bd4300",
+      "Sha256After": "a982f8294ca5e2a49ed7e1fd694a8989aad122d9d51098906c55e71c01bd4300",
+      "Sha256Unchanged": true,
+      "PackageName": "/Game/Megaplant_Library/Tree_Baltic_Pine/Tree_Baltic_Pine_Sapling_01/PVE_Tree_Baltic_Pine_Saplings_01_Data",
+      "RecordedEngineVersion": "5.7.2\u002B49658320 (\u002B\u002BUE5\u002BRelease-5.7)",
+      "RecordedCompatibleWithEngineVersion": "5.7.0\u002B47537391 (\u002B\u002BUE5\u002BRelease-5.7)",
+      "EstimatedEngineVersion": "VER_UE5_8",
+      "ObjectVersion": "VER_UE4_CORRECT_LICENSEE_FLAG",
+      "ObjectVersionUE5": "IMPORT_TYPE_HIERARCHIES",
+      "LegacyFileVersion": -9,
+      "IsUnversioned": false,
+      "UseSeparateBulkDataFiles": false,
+      "ExportCount": 1,
+      "ImportCount": 2,
+      "PrimaryAssetType": "Other:ProceduralVegetationPreset",
+      "ExportTypes": [
+        {
+          "Type": "Other:ProceduralVegetationPreset",
+          "RawClassName": "ProceduralVegetationPreset",
+          "Count": 1
+        }
+      ],
+      "ExternalPackageReferences": [
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Instances/BrSapling_needleTwin01_0",
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Instances/BrSapling_needleTwin02_0",
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Instances/Tuft_01",
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Instances/Tuft_02",
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Instances/Tuft_03",
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Materials/MI_Baltic_Pine_Sapling_01_Bark",
+        "/Script/ProceduralVegetation"
+      ],
+      "MissingExternalPackageReferences": [],
+      "HasUnresolvedSerializationHints": false,
+      "UsedSkipLoadingExports": false,
+      "ParseSuccess": true
+    },
+    {
+      "FileName": "Tree_Baltic_Pine_Sapling_01_A.uasset",
+      "RelativePath": "Tree_Baltic_Pine/Tree_Baltic_Pine_Sapling_01/Tree_Baltic_Pine_Sapling_01_A.uasset",
+      "FullPath": "D:\\UrealEngie\\maggeo\\Content\\Megaplant_Library\\Tree_Baltic_Pine\\Tree_Baltic_Pine_Sapling_01\\Tree_Baltic_Pine_Sapling_01_A.uasset",
+      "FileSize": 2836061,
+      "Sha256": "7bb3afeba94e0ce20eee5482ef1d8d86d993861b8941c69990f92296945f4a4d",
+      "Sha256After": "7bb3afeba94e0ce20eee5482ef1d8d86d993861b8941c69990f92296945f4a4d",
+      "Sha256Unchanged": true,
+      "PackageName": "/Game/Megaplant_Library/Tree_Baltic_Pine/Tree_Baltic_Pine_Sapling_01/Tree_Baltic_Pine_Sapling_01_A",
+      "RecordedEngineVersion": "5.7.2\u002B49658320 (\u002B\u002BUE5\u002BRelease-5.7)",
+      "RecordedCompatibleWithEngineVersion": "5.7.0\u002B47537391 (\u002B\u002BUE5\u002BRelease-5.7)",
+      "EstimatedEngineVersion": "VER_UE5_8",
+      "ObjectVersion": "VER_UE4_CORRECT_LICENSEE_FLAG",
+      "ObjectVersionUE5": "IMPORT_TYPE_HIERARCHIES",
+      "LegacyFileVersion": -9,
+      "IsUnversioned": false,
+      "UseSeparateBulkDataFiles": false,
+      "ExportCount": 6,
+      "ImportCount": 17,
+      "PrimaryAssetType": "SkeletalMesh",
+      "ExportTypes": [
+        {
+          "Type": "SkeletalMesh",
+          "RawClassName": "SkeletalMesh",
+          "Count": 1
+        },
+        {
+          "Type": "SkeletalMesh",
+          "RawClassName": "SkeletalMeshDescriptionBulkData",
+          "Count": 1
+        },
+        {
+          "Type": "Other:AnimCurveMetaData",
+          "RawClassName": "AnimCurveMetaData",
+          "Count": 1
+        },
+        {
+          "Type": "Other:AssetImportData",
+          "RawClassName": "AssetImportData",
+          "Count": 1
+        },
+        {
+          "Type": "Other:DynamicWindSkeletalData",
+          "RawClassName": "DynamicWindSkeletalData",
+          "Count": 1
+        },
+        {
+          "Type": "Other:ProceduralVegetationLink",
+          "RawClassName": "ProceduralVegetationLink",
+          "Count": 1
+        }
+      ],
+      "ExternalPackageReferences": [
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Instances/SKM_Tuft_01",
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Instances/SKM_Tuft_02",
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Materials/MI_Baltic_Pine_01_Foliage",
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Materials/MI_Baltic_Pine_Sapling_01_Bark",
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Tree_Baltic_Pine_Sapling_01/PVE_Tree_Baltic_Pine_Saplings_01",
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Tree_Baltic_Pine_Sapling_01/Tree_Baltic_Pine_Sapling_01_A_Skeleton",
+        "/Script/DynamicWind",
+        "/Script/Engine",
+        "/Script/ProceduralVegetation"
+      ],
+      "MissingExternalPackageReferences": [],
+      "HasUnresolvedSerializationHints": false,
+      "UsedSkipLoadingExports": false,
+      "ParseSuccess": true
+    },
+    {
+      "FileName": "Tree_Baltic_Pine_Sapling_01_A_Skeleton.uasset",
+      "RelativePath": "Tree_Baltic_Pine/Tree_Baltic_Pine_Sapling_01/Tree_Baltic_Pine_Sapling_01_A_Skeleton.uasset",
+      "FullPath": "D:\\UrealEngie\\maggeo\\Content\\Megaplant_Library\\Tree_Baltic_Pine\\Tree_Baltic_Pine_Sapling_01\\Tree_Baltic_Pine_Sapling_01_A_Skeleton.uasset",
+      "FileSize": 185455,
+      "Sha256": "72690f00982a3389477667d4cb2952c3c3a82f35c98d5238798142bac1d0c14b",
+      "Sha256After": "72690f00982a3389477667d4cb2952c3c3a82f35c98d5238798142bac1d0c14b",
+      "Sha256Unchanged": true,
+      "PackageName": "/Game/Megaplant_Library/Tree_Baltic_Pine/Tree_Baltic_Pine_Sapling_01/Tree_Baltic_Pine_Sapling_01_A_Skeleton",
+      "RecordedEngineVersion": "5.7.2\u002B49658320 (\u002B\u002BUE5\u002BRelease-5.7)",
+      "RecordedCompatibleWithEngineVersion": "5.7.0\u002B47537391 (\u002B\u002BUE5\u002BRelease-5.7)",
+      "EstimatedEngineVersion": "VER_UE5_8",
+      "ObjectVersion": "VER_UE4_CORRECT_LICENSEE_FLAG",
+      "ObjectVersionUE5": "IMPORT_TYPE_HIERARCHIES",
+      "LegacyFileVersion": -9,
+      "IsUnversioned": false,
+      "UseSeparateBulkDataFiles": false,
+      "ExportCount": 2,
+      "ImportCount": 6,
+      "PrimaryAssetType": "Skeleton",
+      "ExportTypes": [
+        {
+          "Type": "Skeleton",
+          "RawClassName": "Skeleton",
+          "Count": 1
+        },
+        {
+          "Type": "Other:ProceduralVegetationLink",
+          "RawClassName": "ProceduralVegetationLink",
+          "Count": 1
+        }
+      ],
+      "ExternalPackageReferences": [
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Tree_Baltic_Pine_Sapling_01/PVE_Tree_Baltic_Pine_Saplings_01",
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Tree_Baltic_Pine_Sapling_01/Tree_Baltic_Pine_Sapling_01_A",
+        "/Script/Engine",
+        "/Script/ProceduralVegetation"
+      ],
+      "MissingExternalPackageReferences": [],
+      "HasUnresolvedSerializationHints": false,
+      "UsedSkipLoadingExports": false,
+      "ParseSuccess": true
+    },
+    {
+      "FileName": "Tree_Baltic_Pine_Sapling_01_B.uasset",
+      "RelativePath": "Tree_Baltic_Pine/Tree_Baltic_Pine_Sapling_01/Tree_Baltic_Pine_Sapling_01_B.uasset",
+      "FullPath": "D:\\UrealEngie\\maggeo\\Content\\Megaplant_Library\\Tree_Baltic_Pine\\Tree_Baltic_Pine_Sapling_01\\Tree_Baltic_Pine_Sapling_01_B.uasset",
+      "FileSize": 2268290,
+      "Sha256": "6a3c2bf0d76360fbc70c108525a2c15a027f911772a64809366f5f24020c5a73",
+      "Sha256After": "6a3c2bf0d76360fbc70c108525a2c15a027f911772a64809366f5f24020c5a73",
+      "Sha256Unchanged": true,
+      "PackageName": "/Game/Megaplant_Library/Tree_Baltic_Pine/Tree_Baltic_Pine_Sapling_01/Tree_Baltic_Pine_Sapling_01_B",
+      "RecordedEngineVersion": "5.7.2\u002B49658320 (\u002B\u002BUE5\u002BRelease-5.7)",
+      "RecordedCompatibleWithEngineVersion": "5.7.0\u002B47537391 (\u002B\u002BUE5\u002BRelease-5.7)",
+      "EstimatedEngineVersion": "VER_UE5_8",
+      "ObjectVersion": "VER_UE4_CORRECT_LICENSEE_FLAG",
+      "ObjectVersionUE5": "IMPORT_TYPE_HIERARCHIES",
+      "LegacyFileVersion": -9,
+      "IsUnversioned": false,
+      "UseSeparateBulkDataFiles": false,
+      "ExportCount": 6,
+      "ImportCount": 17,
+      "PrimaryAssetType": "SkeletalMesh",
+      "ExportTypes": [
+        {
+          "Type": "SkeletalMesh",
+          "RawClassName": "SkeletalMesh",
+          "Count": 1
+        },
+        {
+          "Type": "SkeletalMesh",
+          "RawClassName": "SkeletalMeshDescriptionBulkData",
+          "Count": 1
+        },
+        {
+          "Type": "Other:AnimCurveMetaData",
+          "RawClassName": "AnimCurveMetaData",
+          "Count": 1
+        },
+        {
+          "Type": "Other:AssetImportData",
+          "RawClassName": "AssetImportData",
+          "Count": 1
+        },
+        {
+          "Type": "Other:DynamicWindSkeletalData",
+          "RawClassName": "DynamicWindSkeletalData",
+          "Count": 1
+        },
+        {
+          "Type": "Other:ProceduralVegetationLink",
+          "RawClassName": "ProceduralVegetationLink",
+          "Count": 1
+        }
+      ],
+      "ExternalPackageReferences": [
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Instances/SKM_BrSapling_needleTwin01_0",
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Instances/SKM_BrSapling_needleTwin02_0",
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Instances/SKM_Tuft_01",
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Instances/SKM_Tuft_02",
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Instances/SKM_Tuft_03",
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Materials/MI_Baltic_Pine_01_Foliage",
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Materials/MI_Baltic_Pine_Sapling_01_Bark",
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Tree_Baltic_Pine_Sapling_01/PVE_Tree_Baltic_Pine_Saplings_01",
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Tree_Baltic_Pine_Sapling_01/Tree_Baltic_Pine_Sapling_01_B_Skeleton",
+        "/Script/DynamicWind",
+        "/Script/Engine",
+        "/Script/ProceduralVegetation"
+      ],
+      "MissingExternalPackageReferences": [],
+      "HasUnresolvedSerializationHints": false,
+      "UsedSkipLoadingExports": false,
+      "ParseSuccess": true
+    },
+    {
+      "FileName": "Tree_Baltic_Pine_Sapling_01_B_Skeleton.uasset",
+      "RelativePath": "Tree_Baltic_Pine/Tree_Baltic_Pine_Sapling_01/Tree_Baltic_Pine_Sapling_01_B_Skeleton.uasset",
+      "FullPath": "D:\\UrealEngie\\maggeo\\Content\\Megaplant_Library\\Tree_Baltic_Pine\\Tree_Baltic_Pine_Sapling_01\\Tree_Baltic_Pine_Sapling_01_B_Skeleton.uasset",
+      "FileSize": 154880,
+      "Sha256": "f99a904bfdd630a92d4c1517be69da087954c4faf9f5926d935ff5d5b4b88ebe",
+      "Sha256After": "f99a904bfdd630a92d4c1517be69da087954c4faf9f5926d935ff5d5b4b88ebe",
+      "Sha256Unchanged": true,
+      "PackageName": "/Game/Megaplant_Library/Tree_Baltic_Pine/Tree_Baltic_Pine_Sapling_01/Tree_Baltic_Pine_Sapling_01_B_Skeleton",
+      "RecordedEngineVersion": "5.7.2\u002B49658320 (\u002B\u002BUE5\u002BRelease-5.7)",
+      "RecordedCompatibleWithEngineVersion": "5.7.0\u002B47537391 (\u002B\u002BUE5\u002BRelease-5.7)",
+      "EstimatedEngineVersion": "VER_UE5_8",
+      "ObjectVersion": "VER_UE4_CORRECT_LICENSEE_FLAG",
+      "ObjectVersionUE5": "IMPORT_TYPE_HIERARCHIES",
+      "LegacyFileVersion": -9,
+      "IsUnversioned": false,
+      "UseSeparateBulkDataFiles": false,
+      "ExportCount": 2,
+      "ImportCount": 6,
+      "PrimaryAssetType": "Skeleton",
+      "ExportTypes": [
+        {
+          "Type": "Skeleton",
+          "RawClassName": "Skeleton",
+          "Count": 1
+        },
+        {
+          "Type": "Other:ProceduralVegetationLink",
+          "RawClassName": "ProceduralVegetationLink",
+          "Count": 1
+        }
+      ],
+      "ExternalPackageReferences": [
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Tree_Baltic_Pine_Sapling_01/PVE_Tree_Baltic_Pine_Saplings_01",
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Tree_Baltic_Pine_Sapling_01/Tree_Baltic_Pine_Sapling_01_B",
+        "/Script/Engine",
+        "/Script/ProceduralVegetation"
+      ],
+      "MissingExternalPackageReferences": [],
+      "HasUnresolvedSerializationHints": false,
+      "UsedSkipLoadingExports": false,
+      "ParseSuccess": true
+    },
+    {
+      "FileName": "Tree_Baltic_Pine_Sapling_01_C.uasset",
+      "RelativePath": "Tree_Baltic_Pine/Tree_Baltic_Pine_Sapling_01/Tree_Baltic_Pine_Sapling_01_C.uasset",
+      "FullPath": "D:\\UrealEngie\\maggeo\\Content\\Megaplant_Library\\Tree_Baltic_Pine\\Tree_Baltic_Pine_Sapling_01\\Tree_Baltic_Pine_Sapling_01_C.uasset",
+      "FileSize": 2553512,
+      "Sha256": "42c4e08d732a7d79a792ce7647bdc82828384c8f4e61e5050892132ea37302db",
+      "Sha256After": "42c4e08d732a7d79a792ce7647bdc82828384c8f4e61e5050892132ea37302db",
+      "Sha256Unchanged": true,
+      "PackageName": "/Game/Megaplant_Library/Tree_Baltic_Pine/Tree_Baltic_Pine_Sapling_01/Tree_Baltic_Pine_Sapling_01_C",
+      "RecordedEngineVersion": "5.7.2\u002B49658320 (\u002B\u002BUE5\u002BRelease-5.7)",
+      "RecordedCompatibleWithEngineVersion": "5.7.0\u002B47537391 (\u002B\u002BUE5\u002BRelease-5.7)",
+      "EstimatedEngineVersion": "VER_UE5_8",
+      "ObjectVersion": "VER_UE4_CORRECT_LICENSEE_FLAG",
+      "ObjectVersionUE5": "IMPORT_TYPE_HIERARCHIES",
+      "LegacyFileVersion": -9,
+      "IsUnversioned": false,
+      "UseSeparateBulkDataFiles": false,
+      "ExportCount": 5,
+      "ImportCount": 16,
+      "PrimaryAssetType": "SkeletalMesh",
+      "ExportTypes": [
+        {
+          "Type": "SkeletalMesh",
+          "RawClassName": "SkeletalMesh",
+          "Count": 1
+        },
+        {
+          "Type": "SkeletalMesh",
+          "RawClassName": "SkeletalMeshDescriptionBulkData",
+          "Count": 1
+        },
+        {
+          "Type": "Other:AssetImportData",
+          "RawClassName": "AssetImportData",
+          "Count": 1
+        },
+        {
+          "Type": "Other:DynamicWindSkeletalData",
+          "RawClassName": "DynamicWindSkeletalData",
+          "Count": 1
+        },
+        {
+          "Type": "Other:ProceduralVegetationLink",
+          "RawClassName": "ProceduralVegetationLink",
+          "Count": 1
+        }
+      ],
+      "ExternalPackageReferences": [
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Instances/SKM_BrSapling_needleTwin01_0",
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Instances/SKM_BrSapling_needleTwin02_0",
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Instances/SKM_Tuft_01",
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Instances/SKM_Tuft_02",
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Materials/MI_Baltic_Pine_01_Foliage",
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Materials/MI_Baltic_Pine_Sapling_01_Bark",
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Tree_Baltic_Pine_Sapling_01/PVE_Tree_Baltic_Pine_Saplings_01",
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Tree_Baltic_Pine_Sapling_01/Tree_Baltic_Pine_Sapling_01_C_Skeleton",
+        "/Script/DynamicWind",
+        "/Script/Engine",
+        "/Script/ProceduralVegetation"
+      ],
+      "MissingExternalPackageReferences": [],
+      "HasUnresolvedSerializationHints": false,
+      "UsedSkipLoadingExports": false,
+      "ParseSuccess": true
+    },
+    {
+      "FileName": "Tree_Baltic_Pine_Sapling_01_C_Skeleton.uasset",
+      "RelativePath": "Tree_Baltic_Pine/Tree_Baltic_Pine_Sapling_01/Tree_Baltic_Pine_Sapling_01_C_Skeleton.uasset",
+      "FullPath": "D:\\UrealEngie\\maggeo\\Content\\Megaplant_Library\\Tree_Baltic_Pine\\Tree_Baltic_Pine_Sapling_01\\Tree_Baltic_Pine_Sapling_01_C_Skeleton.uasset",
+      "FileSize": 30542,
+      "Sha256": "6b2c2b6693f6f6a9cbc3bc8559750ab759404d4639246f5a6b0efa9bebfc530f",
+      "Sha256After": "6b2c2b6693f6f6a9cbc3bc8559750ab759404d4639246f5a6b0efa9bebfc530f",
+      "Sha256Unchanged": true,
+      "PackageName": "/Game/Megaplant_Library/Tree_Baltic_Pine/Tree_Baltic_Pine_Sapling_01/Tree_Baltic_Pine_Sapling_01_C_Skeleton",
+      "RecordedEngineVersion": "5.7.2\u002B49658320 (\u002B\u002BUE5\u002BRelease-5.7)",
+      "RecordedCompatibleWithEngineVersion": "5.7.0\u002B47537391 (\u002B\u002BUE5\u002BRelease-5.7)",
+      "EstimatedEngineVersion": "VER_UE5_8",
+      "ObjectVersion": "VER_UE4_CORRECT_LICENSEE_FLAG",
+      "ObjectVersionUE5": "IMPORT_TYPE_HIERARCHIES",
+      "LegacyFileVersion": -9,
+      "IsUnversioned": false,
+      "UseSeparateBulkDataFiles": false,
+      "ExportCount": 2,
+      "ImportCount": 6,
+      "PrimaryAssetType": "Skeleton",
+      "ExportTypes": [
+        {
+          "Type": "Skeleton",
+          "RawClassName": "Skeleton",
+          "Count": 1
+        },
+        {
+          "Type": "Other:ProceduralVegetationLink",
+          "RawClassName": "ProceduralVegetationLink",
+          "Count": 1
+        }
+      ],
+      "ExternalPackageReferences": [
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Tree_Baltic_Pine_Sapling_01/PVE_Tree_Baltic_Pine_Saplings_01",
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Tree_Baltic_Pine_Sapling_01/Tree_Baltic_Pine_Sapling_01_C",
+        "/Script/Engine",
+        "/Script/ProceduralVegetation"
+      ],
+      "MissingExternalPackageReferences": [],
+      "HasUnresolvedSerializationHints": false,
+      "UsedSkipLoadingExports": false,
+      "ParseSuccess": true
+    },
+    {
+      "FileName": "Tree_Baltic_Pine_Sapling_01_D.uasset",
+      "RelativePath": "Tree_Baltic_Pine/Tree_Baltic_Pine_Sapling_01/Tree_Baltic_Pine_Sapling_01_D.uasset",
+      "FullPath": "D:\\UrealEngie\\maggeo\\Content\\Megaplant_Library\\Tree_Baltic_Pine\\Tree_Baltic_Pine_Sapling_01\\Tree_Baltic_Pine_Sapling_01_D.uasset",
+      "FileSize": 2045772,
+      "Sha256": "ee56883ecec31008a67a1def98094648e3ec845a5fdf8d02a986e48890d807cb",
+      "Sha256After": "ee56883ecec31008a67a1def98094648e3ec845a5fdf8d02a986e48890d807cb",
+      "Sha256Unchanged": true,
+      "PackageName": "/Game/Megaplant_Library/Tree_Baltic_Pine/Tree_Baltic_Pine_Sapling_01/Tree_Baltic_Pine_Sapling_01_D",
+      "RecordedEngineVersion": "5.7.2\u002B49658320 (\u002B\u002BUE5\u002BRelease-5.7)",
+      "RecordedCompatibleWithEngineVersion": "5.7.0\u002B47537391 (\u002B\u002BUE5\u002BRelease-5.7)",
+      "EstimatedEngineVersion": "VER_UE5_8",
+      "ObjectVersion": "VER_UE4_CORRECT_LICENSEE_FLAG",
+      "ObjectVersionUE5": "IMPORT_TYPE_HIERARCHIES",
+      "LegacyFileVersion": -9,
+      "IsUnversioned": false,
+      "UseSeparateBulkDataFiles": false,
+      "ExportCount": 5,
+      "ImportCount": 16,
+      "PrimaryAssetType": "SkeletalMesh",
+      "ExportTypes": [
+        {
+          "Type": "SkeletalMesh",
+          "RawClassName": "SkeletalMesh",
+          "Count": 1
+        },
+        {
+          "Type": "SkeletalMesh",
+          "RawClassName": "SkeletalMeshDescriptionBulkData",
+          "Count": 1
+        },
+        {
+          "Type": "Other:AssetImportData",
+          "RawClassName": "AssetImportData",
+          "Count": 1
+        },
+        {
+          "Type": "Other:DynamicWindSkeletalData",
+          "RawClassName": "DynamicWindSkeletalData",
+          "Count": 1
+        },
+        {
+          "Type": "Other:ProceduralVegetationLink",
+          "RawClassName": "ProceduralVegetationLink",
+          "Count": 1
+        }
+      ],
+      "ExternalPackageReferences": [
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Instances/SKM_BrSapling_needleTwin01_0",
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Instances/SKM_BrSapling_needleTwin02_0",
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Instances/SKM_Tuft_01",
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Instances/SKM_Tuft_02",
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Materials/MI_Baltic_Pine_01_Foliage",
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Materials/MI_Baltic_Pine_Sapling_01_Bark",
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Tree_Baltic_Pine_Sapling_01/PVE_Tree_Baltic_Pine_Saplings_01",
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Tree_Baltic_Pine_Sapling_01/Tree_Baltic_Pine_Sapling_01_D_Skeleton",
+        "/Script/DynamicWind",
+        "/Script/Engine",
+        "/Script/ProceduralVegetation"
+      ],
+      "MissingExternalPackageReferences": [],
+      "HasUnresolvedSerializationHints": false,
+      "UsedSkipLoadingExports": false,
+      "ParseSuccess": true
+    },
+    {
+      "FileName": "Tree_Baltic_Pine_Sapling_01_D_Skeleton.uasset",
+      "RelativePath": "Tree_Baltic_Pine/Tree_Baltic_Pine_Sapling_01/Tree_Baltic_Pine_Sapling_01_D_Skeleton.uasset",
+      "FullPath": "D:\\UrealEngie\\maggeo\\Content\\Megaplant_Library\\Tree_Baltic_Pine\\Tree_Baltic_Pine_Sapling_01\\Tree_Baltic_Pine_Sapling_01_D_Skeleton.uasset",
+      "FileSize": 24290,
+      "Sha256": "bce6c86143e3a488cb85d81fac45487f19f8065d30409b89b5bb04244d971baa",
+      "Sha256After": "bce6c86143e3a488cb85d81fac45487f19f8065d30409b89b5bb04244d971baa",
+      "Sha256Unchanged": true,
+      "PackageName": "/Game/Megaplant_Library/Tree_Baltic_Pine/Tree_Baltic_Pine_Sapling_01/Tree_Baltic_Pine_Sapling_01_D_Skeleton",
+      "RecordedEngineVersion": "5.7.2\u002B49658320 (\u002B\u002BUE5\u002BRelease-5.7)",
+      "RecordedCompatibleWithEngineVersion": "5.7.0\u002B47537391 (\u002B\u002BUE5\u002BRelease-5.7)",
+      "EstimatedEngineVersion": "VER_UE5_8",
+      "ObjectVersion": "VER_UE4_CORRECT_LICENSEE_FLAG",
+      "ObjectVersionUE5": "IMPORT_TYPE_HIERARCHIES",
+      "LegacyFileVersion": -9,
+      "IsUnversioned": false,
+      "UseSeparateBulkDataFiles": false,
+      "ExportCount": 2,
+      "ImportCount": 6,
+      "PrimaryAssetType": "Skeleton",
+      "ExportTypes": [
+        {
+          "Type": "Skeleton",
+          "RawClassName": "Skeleton",
+          "Count": 1
+        },
+        {
+          "Type": "Other:ProceduralVegetationLink",
+          "RawClassName": "ProceduralVegetationLink",
+          "Count": 1
+        }
+      ],
+      "ExternalPackageReferences": [
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Tree_Baltic_Pine_Sapling_01/PVE_Tree_Baltic_Pine_Saplings_01",
+        "/Game/Megaplant_Library/Tree_Baltic_Pine/Tree_Baltic_Pine_Sapling_01/Tree_Baltic_Pine_Sapling_01_D",
+        "/Script/Engine",
+        "/Script/ProceduralVegetation"
+      ],
+      "MissingExternalPackageReferences": [],
+      "HasUnresolvedSerializationHints": false,
+      "UsedSkipLoadingExports": false,
+      "ParseSuccess": true
+    }
+  ]
+}

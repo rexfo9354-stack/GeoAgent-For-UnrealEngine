@@ -1,0 +1,1114 @@
+{
+  "type": "FeatureCollection",
+  "name": "作业航线",
+  "crs": {
+    "type": "name",
+    "properties": {
+      "name": "urn:ogc:def:crs:OGC:1.3:CRS84"
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "layer": "作业航线",
+        "name": "进场航线",
+        "id": "DSS-MAG-ROUTE-IN",
+        "agl_m": 50,
+        "pattern": "ingress"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            117.1825,
+            31.852
+          ],
+          [
+            117.1809509557771,
+            31.850811651949254
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "layer": "作业航线",
+        "name": "磁测航线-01S",
+        "id": "DSS-MAG-ROUTE-01S",
+        "spacing_m": 80.0,
+        "agl_m": 50,
+        "pattern": "lawnmower-NS"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            117.1809509557771,
+            31.850811651949254
+          ],
+          [
+            117.1809509557771,
+            31.85472944935025
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "layer": "作业航线",
+        "name": "磁测航线-02N",
+        "id": "DSS-MAG-ROUTE-02N",
+        "spacing_m": 80.0,
+        "agl_m": 50,
+        "pattern": "lawnmower-NS"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            117.1809509557771,
+            31.855270550649752
+          ],
+          [
+            117.1809509557771,
+            31.859188348050747
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "layer": "作业航线",
+        "name": "磁测航线-03S",
+        "id": "DSS-MAG-ROUTE-03S",
+        "spacing_m": 80.0,
+        "agl_m": 50,
+        "pattern": "lawnmower-NS"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            117.1817962498012,
+            31.850811651949254
+          ],
+          [
+            117.1817962498012,
+            31.85472944935025
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "layer": "作业航线",
+        "name": "磁测航线-04N",
+        "id": "DSS-MAG-ROUTE-04N",
+        "spacing_m": 80.0,
+        "agl_m": 50,
+        "pattern": "lawnmower-NS"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            117.1817962498012,
+            31.855270550649752
+          ],
+          [
+            117.1817962498012,
+            31.859188348050747
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "layer": "作业航线",
+        "name": "磁测航线-05S",
+        "id": "DSS-MAG-ROUTE-05S",
+        "spacing_m": 80.0,
+        "agl_m": 50,
+        "pattern": "lawnmower-NS"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            117.18264154382528,
+            31.850811651949254
+          ],
+          [
+            117.18264154382528,
+            31.85472944935025
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "layer": "作业航线",
+        "name": "磁测航线-06N",
+        "id": "DSS-MAG-ROUTE-06N",
+        "spacing_m": 80.0,
+        "agl_m": 50,
+        "pattern": "lawnmower-NS"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            117.18264154382528,
+            31.855270550649752
+          ],
+          [
+            117.18264154382528,
+            31.859188348050747
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "layer": "作业航线",
+        "name": "磁测航线-07S",
+        "id": "DSS-MAG-ROUTE-07S",
+        "spacing_m": 80.0,
+        "agl_m": 50,
+        "pattern": "lawnmower-NS"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            117.18348683784937,
+            31.850811651949254
+          ],
+          [
+            117.18348683784937,
+            31.85472944935025
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "layer": "作业航线",
+        "name": "磁测航线-08N",
+        "id": "DSS-MAG-ROUTE-08N",
+        "spacing_m": 80.0,
+        "agl_m": 50,
+        "pattern": "lawnmower-NS"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            117.18348683784937,
+            31.855270550649752
+          ],
+          [
+            117.18348683784937,
+            31.859188348050747
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "layer": "作业航线",
+        "name": "磁测航线-09S",
+        "id": "DSS-MAG-ROUTE-09S",
+        "spacing_m": 80.0,
+        "agl_m": 50,
+        "pattern": "lawnmower-NS"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            117.18433213187346,
+            31.850811651949254
+          ],
+          [
+            117.18433213187346,
+            31.85472944935025
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "layer": "作业航线",
+        "name": "磁测航线-10N",
+        "id": "DSS-MAG-ROUTE-10N",
+        "spacing_m": 80.0,
+        "agl_m": 50,
+        "pattern": "lawnmower-NS"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            117.18433213187346,
+            31.855270550649752
+          ],
+          [
+            117.18433213187346,
+            31.859188348050747
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "layer": "作业航线",
+        "name": "磁测航线-11S",
+        "id": "DSS-MAG-ROUTE-11S",
+        "spacing_m": 80.0,
+        "agl_m": 50,
+        "pattern": "lawnmower-NS"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            117.18517742589755,
+            31.850811651949254
+          ],
+          [
+            117.18517742589755,
+            31.85472944935025
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "layer": "作业航线",
+        "name": "磁测航线-12N",
+        "id": "DSS-MAG-ROUTE-12N",
+        "spacing_m": 80.0,
+        "agl_m": 50,
+        "pattern": "lawnmower-NS"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            117.18517742589755,
+            31.855270550649752
+          ],
+          [
+            117.18517742589755,
+            31.859188348050747
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "layer": "作业航线",
+        "name": "磁测航线-13S",
+        "id": "DSS-MAG-ROUTE-13S",
+        "spacing_m": 80.0,
+        "agl_m": 50,
+        "pattern": "lawnmower-NS"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            117.18602271992164,
+            31.850811651949254
+          ],
+          [
+            117.18602271992164,
+            31.85472944935025
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "layer": "作业航线",
+        "name": "磁测航线-14N",
+        "id": "DSS-MAG-ROUTE-14N",
+        "spacing_m": 80.0,
+        "agl_m": 50,
+        "pattern": "lawnmower-NS"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            117.18602271992164,
+            31.855270550649752
+          ],
+          [
+            117.18602271992164,
+            31.859188348050747
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "layer": "作业航线",
+        "name": "磁测航线-15S",
+        "id": "DSS-MAG-ROUTE-15S",
+        "spacing_m": 80.0,
+        "agl_m": 50,
+        "pattern": "lawnmower-NS"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            117.18686801394573,
+            31.850811651949254
+          ],
+          [
+            117.18686801394573,
+            31.85472944935025
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "layer": "作业航线",
+        "name": "磁测航线-16N",
+        "id": "DSS-MAG-ROUTE-16N",
+        "spacing_m": 80.0,
+        "agl_m": 50,
+        "pattern": "lawnmower-NS"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            117.18686801394573,
+            31.855270550649752
+          ],
+          [
+            117.18686801394573,
+            31.859188348050747
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "layer": "作业航线",
+        "name": "磁测航线-17S",
+        "id": "DSS-MAG-ROUTE-17S",
+        "spacing_m": 80.0,
+        "agl_m": 50,
+        "pattern": "lawnmower-NS"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            117.18771330796982,
+            31.850811651949254
+          ],
+          [
+            117.18771330796982,
+            31.85472944935025
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "layer": "作业航线",
+        "name": "磁测航线-18N",
+        "id": "DSS-MAG-ROUTE-18N",
+        "spacing_m": 80.0,
+        "agl_m": 50,
+        "pattern": "lawnmower-NS"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            117.18771330796982,
+            31.855270550649752
+          ],
+          [
+            117.18771330796982,
+            31.859188348050747
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "layer": "作业航线",
+        "name": "磁测航线-19S",
+        "id": "DSS-MAG-ROUTE-19S",
+        "spacing_m": 80.0,
+        "agl_m": 50,
+        "pattern": "lawnmower-NS"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            117.1885586019939,
+            31.850811651949254
+          ],
+          [
+            117.1885586019939,
+            31.85472944935025
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "layer": "作业航线",
+        "name": "磁测航线-20N",
+        "id": "DSS-MAG-ROUTE-20N",
+        "spacing_m": 80.0,
+        "agl_m": 50,
+        "pattern": "lawnmower-NS"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            117.1885586019939,
+            31.855270550649752
+          ],
+          [
+            117.1885586019939,
+            31.859188348050747
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "layer": "作业航线",
+        "name": "磁测航线-21S",
+        "id": "DSS-MAG-ROUTE-21S",
+        "spacing_m": 80.0,
+        "agl_m": 50,
+        "pattern": "lawnmower-NS"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            117.18940389601799,
+            31.850811651949254
+          ],
+          [
+            117.18940389601799,
+            31.85472944935025
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "layer": "作业航线",
+        "name": "磁测航线-22N",
+        "id": "DSS-MAG-ROUTE-22N",
+        "spacing_m": 80.0,
+        "agl_m": 50,
+        "pattern": "lawnmower-NS"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            117.18940389601799,
+            31.855270550649752
+          ],
+          [
+            117.18940389601799,
+            31.859188348050747
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "layer": "作业航线",
+        "name": "磁测航线-23S",
+        "id": "DSS-MAG-ROUTE-23S",
+        "spacing_m": 80.0,
+        "agl_m": 50,
+        "pattern": "lawnmower-NS"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            117.19024919004208,
+            31.850811651949254
+          ],
+          [
+            117.19024919004208,
+            31.85472944935025
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "layer": "作业航线",
+        "name": "磁测航线-24N",
+        "id": "DSS-MAG-ROUTE-24N",
+        "spacing_m": 80.0,
+        "agl_m": 50,
+        "pattern": "lawnmower-NS"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            117.19024919004208,
+            31.855270550649752
+          ],
+          [
+            117.19024919004208,
+            31.859188348050747
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "layer": "作业航线",
+        "name": "磁测航线-25S",
+        "id": "DSS-MAG-ROUTE-25S",
+        "spacing_m": 80.0,
+        "agl_m": 50,
+        "pattern": "lawnmower-NS"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            117.19109448406617,
+            31.850811651949254
+          ],
+          [
+            117.19109448406617,
+            31.85472944935025
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "layer": "作业航线",
+        "name": "磁测航线-26N",
+        "id": "DSS-MAG-ROUTE-26N",
+        "spacing_m": 80.0,
+        "agl_m": 50,
+        "pattern": "lawnmower-NS"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            117.19109448406617,
+            31.855270550649752
+          ],
+          [
+            117.19109448406617,
+            31.859188348050747
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "layer": "作业航线",
+        "name": "磁测航线-27S",
+        "id": "DSS-MAG-ROUTE-27S",
+        "spacing_m": 80.0,
+        "agl_m": 50,
+        "pattern": "lawnmower-NS"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            117.19193977809026,
+            31.850811651949254
+          ],
+          [
+            117.19193977809026,
+            31.85472944935025
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "layer": "作业航线",
+        "name": "磁测航线-28N",
+        "id": "DSS-MAG-ROUTE-28N",
+        "spacing_m": 80.0,
+        "agl_m": 50,
+        "pattern": "lawnmower-NS"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            117.19193977809026,
+            31.855270550649752
+          ],
+          [
+            117.19193977809026,
+            31.859188348050747
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "layer": "作业航线",
+        "name": "磁测航线-29S",
+        "id": "DSS-MAG-ROUTE-29S",
+        "spacing_m": 80.0,
+        "agl_m": 50,
+        "pattern": "lawnmower-NS"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            117.19278507211435,
+            31.850811651949254
+          ],
+          [
+            117.19278507211435,
+            31.85472944935025
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "layer": "作业航线",
+        "name": "磁测航线-30N",
+        "id": "DSS-MAG-ROUTE-30N",
+        "spacing_m": 80.0,
+        "agl_m": 50,
+        "pattern": "lawnmower-NS"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            117.19278507211435,
+            31.855270550649752
+          ],
+          [
+            117.19278507211435,
+            31.859188348050747
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "layer": "作业航线",
+        "name": "磁测航线-31S",
+        "id": "DSS-MAG-ROUTE-31S",
+        "spacing_m": 80.0,
+        "agl_m": 50,
+        "pattern": "lawnmower-NS"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            117.19363036613844,
+            31.850811651949254
+          ],
+          [
+            117.19363036613844,
+            31.85472944935025
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "layer": "作业航线",
+        "name": "磁测航线-32N",
+        "id": "DSS-MAG-ROUTE-32N",
+        "spacing_m": 80.0,
+        "agl_m": 50,
+        "pattern": "lawnmower-NS"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            117.19363036613844,
+            31.855270550649752
+          ],
+          [
+            117.19363036613844,
+            31.859188348050747
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "layer": "作业航线",
+        "name": "磁测航线-33S",
+        "id": "DSS-MAG-ROUTE-33S",
+        "spacing_m": 80.0,
+        "agl_m": 50,
+        "pattern": "lawnmower-NS"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            117.19447566016252,
+            31.850811651949254
+          ],
+          [
+            117.19447566016252,
+            31.85472944935025
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "layer": "作业航线",
+        "name": "磁测航线-34N",
+        "id": "DSS-MAG-ROUTE-34N",
+        "spacing_m": 80.0,
+        "agl_m": 50,
+        "pattern": "lawnmower-NS"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            117.19447566016252,
+            31.855270550649752
+          ],
+          [
+            117.19447566016252,
+            31.859188348050747
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "layer": "作业航线",
+        "name": "磁测航线-35S",
+        "id": "DSS-MAG-ROUTE-35S",
+        "spacing_m": 80.0,
+        "agl_m": 50,
+        "pattern": "lawnmower-NS"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            117.19532095418661,
+            31.850811651949254
+          ],
+          [
+            117.19532095418661,
+            31.85472944935025
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "layer": "作业航线",
+        "name": "磁测航线-36N",
+        "id": "DSS-MAG-ROUTE-36N",
+        "spacing_m": 80.0,
+        "agl_m": 50,
+        "pattern": "lawnmower-NS"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            117.19532095418661,
+            31.855270550649752
+          ],
+          [
+            117.19532095418661,
+            31.859188348050747
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "layer": "作业航线",
+        "name": "磁测航线-37S",
+        "id": "DSS-MAG-ROUTE-37S",
+        "spacing_m": 80.0,
+        "agl_m": 50,
+        "pattern": "lawnmower-NS"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            117.1961662482107,
+            31.850811651949254
+          ],
+          [
+            117.1961662482107,
+            31.85472944935025
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "layer": "作业航线",
+        "name": "磁测航线-38N",
+        "id": "DSS-MAG-ROUTE-38N",
+        "spacing_m": 80.0,
+        "agl_m": 50,
+        "pattern": "lawnmower-NS"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            117.1961662482107,
+            31.855270550649752
+          ],
+          [
+            117.1961662482107,
+            31.859188348050747
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "layer": "作业航线",
+        "name": "磁测航线-39S",
+        "id": "DSS-MAG-ROUTE-39S",
+        "spacing_m": 80.0,
+        "agl_m": 50,
+        "pattern": "lawnmower-NS"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            117.19701154223479,
+            31.850811651949254
+          ],
+          [
+            117.19701154223479,
+            31.85472944935025
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "layer": "作业航线",
+        "name": "磁测航线-40N",
+        "id": "DSS-MAG-ROUTE-40N",
+        "spacing_m": 80.0,
+        "agl_m": 50,
+        "pattern": "lawnmower-NS"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            117.19701154223479,
+            31.855270550649752
+          ],
+          [
+            117.19701154223479,
+            31.859188348050747
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "layer": "作业航线",
+        "name": "磁测航线-41S",
+        "id": "DSS-MAG-ROUTE-41S",
+        "spacing_m": 80.0,
+        "agl_m": 50,
+        "pattern": "lawnmower-NS"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            117.19785683625888,
+            31.850811651949254
+          ],
+          [
+            117.19785683625888,
+            31.85472944935025
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "layer": "作业航线",
+        "name": "磁测航线-42N",
+        "id": "DSS-MAG-ROUTE-42N",
+        "spacing_m": 80.0,
+        "agl_m": 50,
+        "pattern": "lawnmower-NS"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            117.19785683625888,
+            31.855270550649752
+          ],
+          [
+            117.19785683625888,
+            31.859188348050747
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "layer": "作业航线",
+        "name": "磁测航线-43S",
+        "id": "DSS-MAG-ROUTE-43S",
+        "spacing_m": 80.0,
+        "agl_m": 50,
+        "pattern": "lawnmower-NS"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            117.19870213028297,
+            31.850811651949254
+          ],
+          [
+            117.19870213028297,
+            31.85472944935025
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "layer": "作业航线",
+        "name": "磁测航线-44N",
+        "id": "DSS-MAG-ROUTE-44N",
+        "spacing_m": 80.0,
+        "agl_m": 50,
+        "pattern": "lawnmower-NS"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            117.19870213028297,
+            31.855270550649752
+          ],
+          [
+            117.19870213028297,
+            31.859188348050747
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "layer": "作业航线",
+        "name": "返场航线",
+        "id": "DSS-MAG-ROUTE-OUT",
+        "agl_m": 50,
+        "pattern": "egress"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            117.19870213028297,
+            31.859188348050747
+          ],
+          [
+            117.1975,
+            31.858
+          ]
+        ]
+      }
+    }
+  ]
+}

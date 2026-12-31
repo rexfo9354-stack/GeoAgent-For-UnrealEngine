@@ -1,0 +1,17 @@
+{
+  "count": 170,
+  "tif": "D:\\地图.tif",
+  "shp": "E:\\_UE5课件\\地理空间数字云poi86.com\\蜀山区shp\\蜀山区_建筑_百度.shp",
+  "tif_size_px": [
+    2767,
+    2357
+  ],
+  "georef_origin": {
+    "lon": 117.17079,
+    "lat": 31.84059,
+    "h": 284.0,
+    "ground_alt": 19.65
+  },
+  "csv": "D:\\UrealEngie\\gameBaseFatapro\\Data\\ShushanPCG\\p1p2_tif_region\\tif_region_buildings_ue.csv",
+  "note": "SHP ∩ TIF only. UE_X/Y/Z are cm (East/South/Up). Use CBG Shift+4 → 加载TIF区建筑."
+}

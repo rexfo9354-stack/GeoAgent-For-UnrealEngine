@@ -1,0 +1,48 @@
+{
+  "type": "FeatureCollection",
+  "name": "项目区",
+  "crs": {
+    "type": "name",
+    "properties": {
+      "name": "urn:ogc:def:crs:OGC:1.3:CRS84"
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "layer": "项目区",
+        "name": "大蜀山地磁采集项目区",
+        "id": "DSS-MAG-PROJECT",
+        "area_km2": 2.099
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              117.18,
+              31.86
+            ],
+            [
+              117.18,
+              31.85
+            ],
+            [
+              117.2,
+              31.85
+            ],
+            [
+              117.2,
+              31.86
+            ],
+            [
+              117.18,
+              31.86
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

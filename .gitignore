@@ -1,0 +1,47 @@
+# Unreal Engine generated files
+Binaries/
+Build/
+DerivedDataCache/
+Intermediate/
+Saved/
+*.sln
+*.suo
+*.user
+*.VC.db
+*.VC.opendb
+*.opensdf
+*.sdf
+*.pdb
+*.log
+
+# Large binary Content (kept out of Git; see README)
+/Content/
+
+# Local caches
+/cesium-request-cache.sqlite*
+
+# IDE / tooling
+.vs/
+.idea/
+.workbuddy/
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Secrets / local env
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+
+# Archives
+*.zip
+
+# OS
+Thumbs.db
+Desktop.ini
+.DS_Store

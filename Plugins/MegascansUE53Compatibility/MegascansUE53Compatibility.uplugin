@@ -1,0 +1,22 @@
+{
+	"FileVersion": 3,
+	"Version": 2,
+	"VersionName": "0.2.0",
+	"FriendlyName": "MegascansUE53Compatibility",
+	"Description": "Read-only Megascans/Megaplants .uasset diagnostics for UE5.3 compatibility planning (Task 02). Does not modify source assets.",
+	"Category": "Editor",
+	"CreatedBy": "AIUEBridgeTree",
+	"CreatedByURL": "",
+	"DocsURL": "",
+	"MarketplaceURL": "",
+	"SupportURL": "",
+	"EngineVersion": "5.3.0",
+	"CanContainContent": false,
+	"IsBetaVersion": true,
+	"IsExperimentalVersion": false,
+	"Installed": false,
+	"SupportedTargetPlatforms": [
+		"Win64"
+	],
+	"Modules": []
+}

@@ -1,0 +1,167 @@
+{
+  "phase": "P2",
+  "k": 4,
+  "feature_cols": [
+    "log_area",
+    "log_w",
+    "log_d",
+    "log_h",
+    "aspect_ratio",
+    "rectangularity",
+    "compactness",
+    "ring_pts_norm",
+    "roof_ratio",
+    "red_ratio",
+    "gray_ratio",
+    "dark_ratio"
+  ],
+  "feature_weights": {
+    "log_area": 1.2,
+    "log_w": 1.0,
+    "log_d": 1.0,
+    "log_h": 1.4,
+    "aspect_ratio": 1.3,
+    "rectangularity": 1.1,
+    "compactness": 1.1,
+    "ring_pts_norm": 0.6,
+    "roof_ratio": 0.35,
+    "red_ratio": 0.25,
+    "gray_ratio": 0.25,
+    "dark_ratio": 0.25
+  },
+  "templates": [
+    {
+      "template_id": "T00",
+      "cluster_index": 0,
+      "count": 88,
+      "prototype": {
+        "w_m": 15.9,
+        "d_m": 13.16,
+        "h_m": 12.0,
+        "area_m2": 193.32,
+        "aspect_ratio": 1.368,
+        "rectangularity": 0.984,
+        "compactness": 0.738,
+        "floors_est": 4,
+        "ring_pts": 4,
+        "yaw_deg_ref": 0.0
+      },
+      "roof_color_mode": "red",
+      "roof_color_hist": {
+        "dark": 22,
+        "gray": 14,
+        "red": 28,
+        "unknown": 24
+      },
+      "example_objectids": [
+        5326748,
+        5326753,
+        5326754,
+        5326756,
+        5326759,
+        5326768,
+        5326785,
+        5326786
+      ]
+    },
+    {
+      "template_id": "T01",
+      "cluster_index": 1,
+      "count": 56,
+      "prototype": {
+        "w_m": 47.0,
+        "d_m": 19.67,
+        "h_m": 108.0,
+        "area_m2": 694.31,
+        "aspect_ratio": 2.329,
+        "rectangularity": 0.815,
+        "compactness": 0.535,
+        "floors_est": 33,
+        "ring_pts": 8,
+        "yaw_deg_ref": 0.0
+      },
+      "roof_color_mode": "red",
+      "roof_color_hist": {
+        "gray": 4,
+        "red": 26,
+        "unknown": 14,
+        "dark": 12
+      },
+      "example_objectids": [
+        5326790,
+        5326793,
+        5326798,
+        5326800,
+        5326801,
+        5326802,
+        5326803,
+        5326804
+      ]
+    },
+    {
+      "template_id": "T02",
+      "cluster_index": 2,
+      "count": 16,
+      "prototype": {
+        "w_m": 135.65,
+        "d_m": 18.64,
+        "h_m": 36.0,
+        "area_m2": 1866.63,
+        "aspect_ratio": 7.59,
+        "rectangularity": 0.822,
+        "compactness": 0.267,
+        "floors_est": 11,
+        "ring_pts": 10,
+        "yaw_deg_ref": 0.0
+      },
+      "roof_color_mode": "red",
+      "roof_color_hist": {
+        "red": 10,
+        "unknown": 6
+      },
+      "example_objectids": [
+        5326743,
+        5326832,
+        5326841,
+        5326859,
+        5326865,
+        5330826,
+        5330900,
+        5330901
+      ]
+    },
+    {
+      "template_id": "T03",
+      "cluster_index": 3,
+      "count": 10,
+      "prototype": {
+        "w_m": 10.26,
+        "d_m": 2.38,
+        "h_m": 36.0,
+        "area_m2": 12.22,
+        "aspect_ratio": 4.309,
+        "rectangularity": 0.5,
+        "compactness": 0.301,
+        "floors_est": 11,
+        "ring_pts": 3,
+        "yaw_deg_ref": 0.0
+      },
+      "roof_color_mode": "unknown",
+      "roof_color_hist": {
+        "unknown": 4,
+        "red": 2,
+        "dark": 4
+      },
+      "example_objectids": [
+        5322572,
+        5330859,
+        5330877,
+        5330935,
+        5330981,
+        15620055,
+        15628342,
+        15628360
+      ]
+    }
+  ]
+}

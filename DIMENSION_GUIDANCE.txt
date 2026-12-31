@@ -1,0 +1,62 @@
+================================================================================
+UPDATED: B030 Console Script - Dimension Guidance
+================================================================================
+
+The script at D:\UrealEngie\gameBaseFatapro\B030_ConsoleScript.txt now includes:
+
+=== DEFAULT DIMENSION VALUES (modify as needed) ===
+float BoxWidth  = 60.0f;   // Width (X direction) - typical: 52-88 units
+float BoxDepth  = 60.0f;   // Depth  (Y direction) - typical: 52-88 units
+float BoxHeight = 200.0f;  // Height (Z direction) - typical: 150-600 units
+
+=== HOW TO CUSTOMIZE FOR YOUR B030 BUILDING ===
+
+The FCBGBuildingRecord for B030 contains:
+  - A.W  = Width (typically 52-88 units in mock data)
+  - A.D  = Depth  (typically 52-88 units in mock data)
+  - A.Floors = Number of floors (typically 3-30 in mock data)
+
+To match your specific B030 building:
+
+1. Find your B030 record's dimensions:
+   - Width (W): look at A.W in FCBGBuildingRecord - typical range 52-88
+   - Depth (D): look at A.D in FCBGBuildingRecord - typical range 52-88
+   - Floors (F): look at A.Floors - typical range 3-30
+
+2. Calculate BoxHeight:
+   - Roughly: Floors × 65 Unreal Units per floor
+   - Example: 10 floors × 65 = 650 units → set BoxHeight = 650.0f
+   - Example: 5 floors × 65 = 325 units → set BoxHeight = 325.0f
+
+3. Re-run the console script with updated values:
+   - Press ~ to open console
+   - The script will regenerate the mesh with new dimensions
+
+=== TYPICAL B030 BUILDING SCENARIOS ===
+
+Scenario A: Standard residential (3-5 floors)
+  - BoxWidth: 60.0f
+  - BoxDepth: 60.0f  
+  - BoxHeight: 195.0f (3×65) or 325.0f (5×65)
+
+Scenario B: Commercial building (10-15 floors)
+  - BoxWidth: 75.0f (wider commercial)
+  - BoxDepth: 75.0f
+  - BoxHeight: 650.0f (10×65) or 975.0f (15×65)
+
+Scenario C: Tower/office (20+ floors)
+  - BoxWidth: 60.0f (narrow tower footprint)
+  - BoxDepth: 60.0f
+  - BoxHeight: 1300.0f (20×65) or more
+
+=== QUICK START (use defaults) ===
+1. Press ~ to open editor console
+2. Paste entire script from B030_ConsoleScript.txt
+3. Press Enter - mesh will be generated with 60×60×200 units
+4. If dimensions look wrong, edit the three float values and re-run
+
+=== FILE LOCATION ===
+Script: D:\UrealEngie\gameBaseFatapro\B030_ConsoleScript.txt
+Summary: D:\UrealEngie\gameBaseFatapro\SOLUTION_Summary.txt
+
+================================================================================

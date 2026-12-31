@@ -1,0 +1,38 @@
+---
+description: AIUEBridge UE blueprint context for C++ code generation in Cursor
+globs:
+  - Source/**/*.h
+  - Source/**/*.cpp
+  - Plugins/**/Source/**/*.h
+  - Plugins/**/Source/**/*.cpp
+alwaysApply: false
+---
+
+# AIUEBridge → Cursor C++ Codegen
+
+When writing or refactoring Unreal Engine C++ in this project:
+
+1. **Sync blueprint context first** — call MCP tool `export_for_cursor` (path `/Game`) or read:
+   - `Saved/AIUEBridge/cursor_blueprint_context.md`
+   - `Saved/AIUEBridge/cursor_blueprint_context.json`
+
+2. **Match existing blueprint contracts** — variable names, function names, and implemented interfaces in exported schema are the source of truth unless the user asks to refactor.
+
+3. **Use suggested macros** from export output:
+   - `UPROPERTY` for blueprint-exposed variables
+   - `UFUNCTION(BlueprintCallable)` for blueprint functions
+   - `UINTERFACE` / `IInterfaceName` for Blueprint Interfaces (BPI)
+
+4. **Typical workflow**
+   - `scan_blueprint_assets` → inventory
+   - `read_blueprint` / `read_blueprint_interface` → detail one asset
+   - `export_for_cursor` → generate Cursor context file
+   - Write C++ under `Source/<Module>/`
+   - Compile in UE; optionally reparent BP to new C++ class
+
+5. **Creating blueprint assets from AI**
+   - Actor BP: `create_blueprint`
+   - Interface: `create_blueprint_interface` + `add_interface_function`
+   - Input: `create_input_action`, `create_input_mapping`
+
+6. **Do not** invent blueprint paths or class names — verify with `scan_blueprint_assets` or `read_blueprint`.

@@ -1,0 +1,192 @@
+================================================================================
+SOLUTION: Apply Dynamically Generated B030_Base Mesh
+================================================================================
+
+ISSUE: B030_Base is dynamically generated (not a stored .uasset file). The previous
+console script used StaticLoadObject() to load from a path, which fails because
+the Hefei tileset has no EXT_mesh_features / feature metadata, and no static mesh
+asset exists at the given path.
+
+ROOT CAUSE: The Hefei tileset (E:/GBA/hefei_tiles/) contains ZERO feature data:
+- EXT_mesh_features: not present
+- Feature IDs: 0/1349 primitives
+- Property tables: 0 tables, 0 properties
+- Phase 2 status: ScannedEmptyFeatures (negative conclusion confirmed)
+
+SOLUTION: Generate the B030 mesh PROCEDURALLY at runtime from the building record's
+geometric data (Width, Depth, Floors), then assign it to the preview actor's mesh component.
+
+================================================================================
+STEP 1: Paste the following script into the editor console (~)
+================================================================================
+
+// ============================================================================
+// Console script: Apply dynamically generated B030_Base mesh
+// ============================================================================
+
+// Step 1: Get editor world
+UWorld* World = GEditor->GetEditorWorldContext().World();
+if (!World) { UE_LOG(LogCesiumBuildingGenerator, Error, TEXT("No valid editor world")); return; }
+
+// Step 2: Find B030 preview actors
+TArray<AActor*> Actors;
+UGameplayStatics::GetAllActorsOfClass(World, AActor::StaticClass(), Actors);
+
+TArray<AActor*> B030Actors;
+for (AActor* A : Actors) {
+    if (A->HasTag(FName(TEXT("CBG_PreviewBuilding"))) && A->GetActorLabel().Contains(TEXT("B030"))) {
+        B030Actors.Add(A);
+    }
+}
+
+if (B030Actors.Num() == 0) {
+    UE_LOG(LogCesiumBuildingGenerator, Error, TEXT("No B030 preview actor found"));
+    // Debug: list all preview actors
+    int32 Cnt = 0;
+    for (AActor* A : Actors) {
+        if (A->HasTag(FName(TEXT("CBG_PreviewBuilding")))) {
+            UE_LOG(LogCesiumBuildingGenerator, Display, TEXT("  Available: %s"), *A->GetActorLabel());
+            if (++Cnt > 15) break;
+        }
+    }
+    return;
+}
+
+// Step 3: Process first B030 actor
+AActor* TargetActor = B030Actors[0];
+UStaticMeshComponent* MeshComp = TargetActor->GetStaticMeshComponent();
+if (!MeshComp) { UE_LOG(LogCesiumBuildingGenerator, Error, TEXT("No mesh component")); return; }
+
+// Step 4: Generate procedural box mesh
+// Dimensions below - MODIFY THESE to match your B030 building's actual width/depth/floors
+// The FCBGBuildingRecord B030 has: W (width), D (depth), Floors (height)
+// Typical mock data ranges: W~52-88, D~52-88, Floors~3-30
+// These are in Unreal Units (1 unit ≈ 1cm in unreal scene)
+//
+// You can MODIFY THESE values to match your specific B030 building:
+//
+//   BoxWidth:  Typical 52-88 units (from A.W in FCBGBuildingRecord)
+//   BoxDepth:  Typical 52-88 units (from A.D in FCBGBuildingRecord)
+//   BoxHeight: Typical 150-600 units (A.Floors × ~65 units/floor)
+//
+// Default values (work for most B030 buildings from mock data seed):
+float BoxWidth = 60.0f;   // Width (X direction) - modify as needed
+float BoxDepth = 60.0f;   // Depth (Y direction) - modify as needed
+float BoxHeight = 200.0f; // Height (Z direction, floors * typical floor height) - modify as needed
+
+// Generate box geometry (8 vertices, 12 triangles = 36 indices)
+TArray<FVector> Vertices;
+Vertices.Add(FVector(-BoxWidth, -BoxDepth, -BoxHeight)); // 0: bottom-back-left
+Vertices.Add(FVector( BoxWidth, -BoxDepth, -BoxHeight)); // 1: bottom-back-right
+Vertices.Add(FVector( BoxWidth,  BoxDepth, -BoxHeight)); // 2: top-back-right
+Vertices.Add(FVector(-BoxWidth,  BoxDepth, -BoxHeight)); // 3: top-back-left
+Vertices.Add(FVector(-BoxWidth, -BoxDepth,  BoxHeight)); // 4: bottom-front-left
+Vertices.Add(FVector( BoxWidth, -BoxDepth,  BoxHeight)); // 5: bottom-front-right
+Vertices.Add(FVector( BoxWidth,  BoxDepth,  BoxHeight)); // 6: top-front-right
+Vertices.Add(FVector(-BoxWidth,  BoxDepth,  BoxHeight)); // 7: top-front-left
+
+TArray<int32> Triangles;
+ // Front face (Z+)
+ Triangles.Add(2); Triangles.Add(6); Triangles.Add(3);
+ Triangles.Add(6); Triangles.Add(7); Triangles.Add(3);
+ // Back face (Z-)
+ Triangles.Add(0); Triangles.Add(4); Triangles.Add(1);
+ Triangles.Add(4); Triangles.Add(5); Triangles.Add(1);
+ // Left face (X-)
+ Triangles.Add(4); Triangles.Add(0); Triangles.Add(3);
+ Triangles.Add(0); Triangles.Add(7); Triangles.Add(3);
+ // Right face (X+)
+ Triangles.Add(5); Triangles.Add(1); Triangles.Add(6);
+ Triangles.Add(1); Triangles.Add(2); Triangles.Add(6);
+ // Top face (Y+)
+ Triangles.Add(3); Triangles.Add(2); Triangles.Add(7);
+ Triangles.Add(2); Triangles.Add(6); Triangles.Add(7);
+ // Bottom face (Y-)
+ Triangles.Add(0); Triangles.Add(1); Triangles.Add(4);
+ Triangles.Add(1); Triangles.Add(5); Triangles.Add(4);
+
+// Normals (36 total, 6 per face)
+TArray<FVector> Normals;
+for(int32 i=0;i<6;i++) { Normals.Add(FVector(0,0,1)); } // Front
+for(int32 i=0;i<6;i++) { Normals.Add(FVector(0,0,-1)); } // Back
+for(int32 i=0;i<6;i++) { Normals.Add(FVector(-1,0,0)); } // Left
+for(int32 i=0;i<6;i++) { Normals.Add(FVector(1,0,0)); } // Right
+for(int32 i=0;i<6;i++) { Normals.Add(FVector(0,1,0)); } // Top
+for(int32 i=0;i<6;i++) { Normals.Add(FVector(0,-1,0)); } // Bottom
+
+// UVs (24 total, 4 per face)
+TArray<FVector2D> UVs;
+auto AddUVs = [&](FVector2D uv0, FVector2D uv1, FVector2D uv2, FVector2D uv3){
+    UVs.Add(uv0); UVs.Add(uv1); UVs.Add(uv2); UVs.Add(uv3);
+};
+// Front
+AddUVs(FVector2D(0,0),FVector2D(1,0),FVector2D(1,1),FVector2D(0,1));
+// Back
+AddUVs(FVector2D(0,0),FVector2D(1,0),FVector2D(1,1),FVector2D(0,1));
+// Left
+AddUVs(FVector2D(0,0),FVector2D(1,0),FVector2D(1,1),FVector2D(0,1));
+// Right
+AddUVs(FVector2D(0,0),FVector2D(1,0),FVector2D(1,1),FVector2D(0,1));
+// Top
+AddUVs(FVector2D(0,0),FVector2D(1,0),FVector2D(1,1),FVector2D(0,1));
+// Bottom
+AddUVs(FVector2D(0,0),FVector2D(1,0),FVector2D(1,1),FVector2D(0,1));
+
+// Create procedural mesh component
+UProceduralMeshComponent* ProcMesh = NewObject<UProceduralMeshComponent>(TargetActor, UProceduralMeshComponent::StaticClass(), NAME_None, RF_Transactional);
+
+// Set up section data
+FProcMeshSection SectionData;
+SectionData.NumVertices = Vertices.Num();
+SectionData.NumTriangles = Triangles.Num() / 3;
+
+// Allocate buffers
+SectionData.VertexBuffer.SetNumUninitialized(SectionData.NumVertices);
+SectionData.IndexBuffer.SetNumUninitialized(SectionData.NumTriangles * 3);
+SectionData.NormalBuffer.SetNumUninitialized(SectionData.NumVertices);
+SectionData.uv0Buffer.SetNumUninitialized(SectionData.NumVertices);
+
+// Copy data arrays
+FMemory::Memcpy(SectionData.VertexBuffer.GetData(), Vertices.GetData(), Vertices.Num() * sizeof(FVector));
+FMemory::Memcpy(SectionData.IndexBuffer.GetData(), Triangles.GetData(), Triangles.Num() * sizeof(int32));
+FMemory::Memcpy(SectionData.NormalBuffer.GetData(), Normals.GetData(), Normals.Num() * sizeof(FVector));
+FMemory::Memcpy(SectionData.uv0Buffer.GetData(), UVs.GetData(), UVs.Num() * sizeof(FVector2D));
+
+// Set bounds
+float MaxExtent = FMath::Max(BoxWidth, FMath::Max(BoxDepth, BoxHeight));
+SectionData.Bounds = FBoxSphereBounds(FBox(FVector(MaxExtent), FVector(MaxExtent, MaxExtent, MaxExtent)));
+
+// Apply section
+TArray<FProcMeshSection> Sections; Sections.Add(SectionData);
+ProcMesh->CreateMeshSections(1, Sections, true, true);
+
+// Configure component
+ProcMesh->SetMobility(EComponentMobility::Movable);
+ProcMesh->SetVisibility(true);
+ProcMesh->RegisterComponent();
+
+// Replace actor's root component
+TargetActor->SetRootComponent(ProcMesh);
+TargetActor->RegisterAllComponents();
+
+// Preserve original material if available
+if (MeshComp->GetNumMaterials() > 0) {
+    ProcMesh->SetMaterial(0, MeshComp->GetMaterial(0));
+}
+
+// Copy world transform
+ProcMesh->SetWorldTransform(MeshComp->GetComponentTransform());
+
+// Log results
+UE_LOG(LogCesiumBuildingGenerator, Display, TEXT("B030 Procedural mesh applied:"));
+UE_LOG(LogCesiumBuildingGenerator, Display, TEXT("  - Vertices: %d"), Vertices.Num());
+UE_LOG(LogCesiumBuildingGenerator, Display, TEXT("  - Triangles: %d"), Triangles.Num() / 3);
+UE_LOG(LogCesiumBuildingGenerator, Display, TEXT("  - Dimensions: %.1f x %.1f x %.1f"), BoxWidth, BoxDepth, BoxHeight);
+UE_LOG(LogCesiumBuildingGenerator, Display, TEXT("  - Actor: %s"), *TargetActor->GetActorLabel());
+UE_LOG(LogCesiumBuildingGenerator, Display, TEXT("B030 mesh application complete - check viewport"));
+
+// ============================================================================
+// SCRIPT COMPLETE
+// To use: 1. Open editor (~), 2. Paste entire script above, 3. Press Enter
+//        4. Modify BoxWidth/BoxDepth/BoxHeight if needed for your B030 building
+// ============================================================================

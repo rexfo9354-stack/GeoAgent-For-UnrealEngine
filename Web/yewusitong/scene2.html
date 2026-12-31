@@ -1,0 +1,1838 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>清溪水利枢纽 · 总览</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.4.3/echarts.min.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/duotone/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/fill/style.css">
+<style>
+  :root{
+    --bg-deep: #050b12;
+    --panel-bg: rgba(12, 22, 34, 0.45);
+    --panel-bg-soft: rgba(12, 22, 34, 0.35);
+    --panel-border: rgba(0, 229, 255, 0.12);
+    --cyan: #00e5ff;
+    --cyan2: #00c2b8;
+    --blue: #3a8dff;
+    --blue-deep: #0a3d78;
+    --orange: #ff9a3c;
+    --yellow: #ff9a3c;
+    --red: #ff5b5b;
+    --text: #d7e8f5;
+    --text-soft: #d7e8f5;
+    --muted: #7a93a8;
+    --glass: rgba(12, 22, 34, 0.45);
+    --font: "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    --mono: "Orbitron", "Consolas", monospace;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html,body{
+    width:100%; height:100%; overflow:hidden;
+    font-family:var(--font); background:var(--bg-deep); color:var(--text);
+  }
+  #stage{
+    position:relative; width:100%; height:100vh; min-height:560px; overflow:hidden;
+    background:
+      radial-gradient(ellipse at 50% 30%, rgba(0, 60, 90, 0.25), transparent 55%),
+      linear-gradient(180deg, #071018 0%, #050b12 40%, #081420 100%);
+  }
+  button{ font-family:inherit; }
+
+  .glass{
+    background:var(--glass);
+    backdrop-filter:blur(16px) saturate(1.2);
+    -webkit-backdrop-filter:blur(16px) saturate(1.2);
+    border:none;
+    box-shadow:inset 0 1px 0 rgba(0,229,255,0.06);
+  }
+
+  /* =============== BACKGROUND 3D SCENE =============== */
+  .yard{
+    position:absolute; inset:0; overflow:hidden;
+    background:
+      linear-gradient(100deg, rgba(255,255,255,0.05) 0%, transparent 30%),
+      linear-gradient(150deg, #6a8f5e 0%, #557a4a 30%, #547b46 55%, #476b3d 100%);
+  }
+  .yard::before{
+    content:""; position:absolute; inset:0;
+    background:
+      repeating-linear-gradient(115deg, rgba(255,255,255,0.05) 0 2px, transparent 2px 46px),
+      repeating-linear-gradient(115deg, rgba(0,0,0,0.06) 0 1px, transparent 1px 92px);
+  }
+  .field-strip{ position:absolute; left:0; top:0; width:46%; height:100%;
+    background: linear-gradient(200deg, #7a8f5e 0%, #6b8253 40%, #5c7548 100%);
+    clip-path: polygon(0 0, 100% 0, 55% 100%, 0% 100%);
+    opacity:.7;
+  }
+  .field-strip::after{ content:""; position:absolute; inset:0;
+    background: repeating-linear-gradient(115deg, rgba(120,90,50,0.18) 0 3px, transparent 3px 34px); }
+
+  .compound{ position:absolute; right:2%; top:2%; width:56%; height:100%;
+    transform: rotateX(46deg) rotateZ(-6deg) scale(1.05);
+    transform-style:preserve-3d;
+  }
+  .fence{ position:absolute; left:6%; top:16%; width:82%; height:58%;
+    border:5px solid #26261f; background:rgba(0,0,0,0.05);
+    box-shadow: 0 0 0 2px rgba(0,0,0,.3);
+  }
+  .lot{ position:absolute; left:6%; top:16%; width:82%; height:58%; background:#5a7a48; }
+  .path{ position:absolute; background:#cfa15a; box-shadow:inset 0 0 0 2px rgba(255,255,255,.25); }
+  .path-h1{ left:6%; top:44%; width:82%; height:5%; }
+  .path-h2{ left:6%; top:66%; width:82%; height:4.5%; }
+  .path-v1{ left:24%; top:16%; width:4%; height:58%; }
+  .path-v2{ left:60%; top:16%; width:4%; height:58%; }
+
+  .bldg{ position:absolute; background:linear-gradient(180deg,#8b9095,#585d61);
+    border:1px solid #33363a; box-shadow:0 4px 8px rgba(0,0,0,.5); }
+  .bldg::after{ content:""; position:absolute; left:6%; top:-6%; right:6%; height:14%;
+    background:#6f2f2f; border-radius:2px; }
+  .b1{ left:22%; top:50%; width:16%; height:9%; }
+  .b2{ left:20%; top:66%; width:13%; height:9%; }
+
+  .yardarr{ position:absolute; background:linear-gradient(180deg,#9aa0a4,#6b7074);
+    border:1px solid #2f3235; }
+  .switchgear{ left:52%; top:34%; width:22%; height:14%; opacity:.9; }
+  .switchgear2{ left:58%; top:60%; width:20%; height:20%; opacity:.9; }
+
+  .tower{ position:absolute; width:5px; background:linear-gradient(180deg,#d7dadc,#8b8f92); }
+  .tower::before{ content:""; position:absolute; left:-11px; top:0; width:27px; height:5px; background:inherit; }
+  .t1{ left:14%; top:18%; height:34%; } .t2{ left:26%; top:16%; height:30%; }
+  .t3{ left:36%; top:14%; height:27%; } .t4{ left:46%; top:12%; height:24%; }
+  .t5{ left:4%; top:44%; height:44%; }
+
+  .wire{ position:absolute; height:1px; background:rgba(20,20,20,.5); transform-origin:left center; }
+
+  .tree{ position:absolute; width:20px; height:24px; }
+  .tree .trunk{ position:absolute; bottom:0; left:8px; width:3px; height:8px; background:#5b4326; }
+  .tree .leaf{ position:absolute; top:0; left:1px; width:17px; height:17px; border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, #588c3e, #2c4a20); box-shadow:0 3px 5px rgba(0,0,0,.4); }
+
+  .warn-tri{ position:absolute; width:0; height:0; border-left:9px solid transparent; border-right:9px solid transparent;
+    border-bottom:16px solid #ff9a3c; filter:drop-shadow(0 2px 3px rgba(0,0,0,.5)); animation:pulse 1.6s ease-in-out infinite; }
+  .warn-tri::after{ content:"!"; position:absolute; top:5px; left:-3px; font-size:9px; font-weight:800; color:#3a2a00; }
+  @keyframes pulse{ 0%,100%{ opacity:1; transform:scale(1);} 50%{ opacity:.65; transform:scale(.92);} }
+
+  .scene-tag{
+    position:absolute; background:linear-gradient(90deg, rgba(20,90,160,.92), rgba(30,120,200,.75));
+    border:1px solid rgba(160,220,255,.6); border-radius:3px; padding:5px 10px; font-size:12px;
+    color:#eaf7ff; white-space:nowrap; box-shadow:0 2px 8px rgba(0,0,0,.4); cursor:pointer;
+  }
+  .scene-tag::after{ content:""; position:absolute; left:14px; bottom:-6px; width:0; height:0;
+    border-left:6px solid transparent; border-right:6px solid transparent; border-top:6px solid rgba(20,90,160,.92); }
+
+  .shot-tag{
+    position:absolute; display:flex; align-items:center; gap:6px; background:linear-gradient(180deg,#c9a227,#8f6f14);
+    border:1px solid #e9c65a; border-radius:3px; padding:6px 10px; font-size:12px; color:#fff8e0; cursor:pointer;
+  }
+
+  /* wireframe 3D equipment overlay */
+  .wireframe{ position:absolute; pointer-events:none; }
+  .wireframe svg{ overflow:visible; filter:drop-shadow(0 0 5px rgba(80,230,255,.7)); }
+  .wf-node{ position:absolute; width:6px; height:6px; border-radius:50%; background:#7ff5ff;
+    box-shadow:0 0 6px 2px rgba(120,240,255,.8); }
+
+  .dist-tag{ position:absolute; display:flex; align-items:center; gap:5px; background:rgba(20,60,120,.85);
+    border:1px solid rgba(140,200,255,.6); border-radius:3px; padding:4px 9px; font-size:12px; color:#eaf6ff; }
+  .dist-tag .pin{ width:16px; height:16px; border-radius:50% 50% 50% 0; background:#e5484d; transform:rotate(-45deg);
+    display:flex; align-items:center; justify-content:center; font-size:9px; color:#fff; }
+  .dist-tag .pin span{ transform:rotate(45deg); }
+  .dist-dot{ position:absolute; width:8px; height:8px; border-radius:50%; background:#00e5ff; box-shadow:0 0 8px 3px rgba(0,229,255,.7); }
+
+  .mascot-wrap{ position:absolute; display:flex; align-items:center; gap:8px; }
+  .bubble{ background:rgba(10,20,32,.88); border:1px solid var(--panel-border); border-radius:14px;
+    padding:6px 12px; font-size:11.5px; color:#fff; white-space:nowrap; }
+  .mascot{ width:46px; }
+  .mascot .helmet{ width:32px; height:24px; background:#f2c531; border-radius:50% 50% 40% 40%; margin:0 auto; position:relative; border:2px solid #cf9f14;}
+  .mascot .helmet::after{ content:""; position:absolute; left:-4px; right:-4px; top:11px; height:5px; background:#cf9f14; border-radius:3px; }
+  .mascot .face{ width:20px; height:15px; background:#ffd7a8; border-radius:0 0 10px 10px; margin:-2px auto 0; }
+
+  /* =============== SEARCH BAR + TREE + TICKER =============== */
+  .search-wrap{
+    position:absolute; left:440px; top:78px; width:350px; z-index:22;
+    display:flex; flex-direction:column;
+  }
+  .searchbar{ position:relative; width:100%; height:34px;
+    display:flex; align-items:center; gap:0;
+    background:rgba(12,22,34,.55); border:none; border-radius:0;
+    box-shadow:inset 0 1px 0 rgba(0,229,255,0.06);
+    backdrop-filter:blur(12px); overflow:visible; }
+  .search-wrap:not(.tree-open) .searchbar{ border-radius:0; }
+  .search-drop{ position:relative; padding:0 12px; height:100%; display:flex; align-items:center; gap:4px; font-size:12.5px; color:#dcecf7;
+    border-right:1px solid rgba(120,190,255,.2); cursor:pointer; white-space:nowrap; user-select:none; flex-shrink:0; }
+  .search-drop:hover{ background:rgba(40,90,140,.35); }
+  .search-drop .arrow{ font-size:10px; opacity:.8; transition:transform .15s; }
+  .search-drop.open .arrow{ transform:rotate(180deg); }
+  .cat-menu{
+    position:absolute; left:0; top:100%; min-width:100%; z-index:30;
+    background:rgba(8,28,48,.96); border:1px solid rgba(120,190,255,.35);
+    border-radius:0 0 4px 4px; box-shadow:0 8px 20px rgba(0,0,0,.45); display:none; overflow:hidden;
+  }
+  .search-drop.open .cat-menu{ display:block; }
+  .cat-menu-item{
+    padding:8px 14px; font-size:12.5px; color:#dcecf7; cursor:pointer; white-space:nowrap;
+    border-bottom:1px solid rgba(120,190,255,.1);
+  }
+  .cat-menu-item:last-child{ border-bottom:none; }
+  .cat-menu-item:hover{ background:rgba(40,100,160,.45); color:#fff; }
+  .cat-menu-item.active{ color:#00e5ff; background:rgba(30,80,140,.4); }
+  .search-input{ flex:1; background:transparent; border:none; outline:none; color:#cfe6f5; font-size:12.5px; padding:0 12px; min-width:0; }
+  .search-input::placeholder{ color:#6f93ab; }
+  .search-go{ width:36px; height:100%; display:flex; align-items:center; justify-content:center; color:#9fc2da; cursor:pointer; flex-shrink:0; }
+  .search-go:hover{ color:#00e5ff; background:rgba(40,100,160,.35); }
+
+  .cat-tree-panel{
+    display:none; width:100%; height:min(52vh, 520px); overflow-y:auto; overflow-x:hidden; box-sizing:border-box;
+    background:rgba(12,22,34,.72); border:none; border-top:1px solid rgba(0,229,255,.08);
+    backdrop-filter:blur(16px) saturate(1.2);
+  }
+  .search-wrap.tree-open .cat-tree-panel{ display:block; }
+  .cat-tree-panel::-webkit-scrollbar{ width:5px; }
+  .cat-tree-panel::-webkit-scrollbar-thumb{ background:rgba(120,190,255,.35); border-radius:3px; }
+  .tree-empty{ padding:16px; text-align:center; color:#7fa8c4; font-size:12px; }
+  .tree-node{ user-select:none; }
+  .tree-row{
+    display:flex; align-items:center; gap:6px; padding:6px 10px; font-size:12.5px; color:#eaf3fb;
+    cursor:default; border-bottom:1px solid rgba(120,190,255,.06);
+  }
+  .tree-row:hover{ background:rgba(40,100,160,.28); }
+  .tree-toggle{
+    width:14px; height:14px; flex-shrink:0; display:inline-flex; align-items:center; justify-content:center;
+    color:#00e5ff; font-size:10px; cursor:pointer;
+  }
+  .tree-toggle.leaf{ visibility:hidden; }
+  .tree-chk{
+    width:14px; height:14px; border-radius:2px; border:1px solid rgba(120,190,255,.55);
+    background:rgba(6,24,42,.7); display:inline-flex; align-items:center; justify-content:center;
+    font-size:9px; color:#fff; flex-shrink:0; cursor:pointer;
+  }
+  .tree-chk.on{ background:linear-gradient(180deg,#00e5ff,#1668b8); border-color:#00e5ff; }
+  .tree-chk.half{ background:linear-gradient(180deg,#3a7aaa,#164e7a); border-color:#00e5ff; }
+  .tree-label{ flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; cursor:pointer; }
+  .tree-children{ display:none; padding-left:18px; }
+  .tree-node.open > .tree-children{ display:block; }
+  .tree-node.open > .tree-row .tree-toggle{ transform:rotate(90deg); }
+
+  .ticker{ position:relative; width:100%; background:rgba(12,22,34,.4);
+    border:none; border-top:1px solid rgba(0,229,255,.08); padding:7px 14px; font-size:12px; color:var(--text);
+    display:flex; align-items:center; gap:8px; box-sizing:border-box; border-radius:0;
+    backdrop-filter:blur(10px); }
+  .ticker b{ color:#ff8686; }
+  .ticker-dot{ width:6px; height:6px; border-radius:50%; background:#00e5ff; flex-shrink:0; box-shadow:0 0 6px rgba(0,229,255,.8); }
+
+  /* =============== TOP BAR =============== */
+  .topbar{
+    position:absolute; top:0; left:0; right:0; height:72px; z-index:30;
+    display:flex; align-items:flex-start; justify-content:space-between;
+    padding-top:0; pointer-events:none;
+  }
+  .topbar > *{ pointer-events:auto; }
+  .topbar-bg{
+    position:absolute; left:0; right:0; top:0; height:56px;
+    background:rgba(12, 22, 34, 0.55);
+    backdrop-filter:blur(16px) saturate(1.2);
+    -webkit-backdrop-filter:blur(16px) saturate(1.2);
+    border-top:none;
+    border-bottom:1px solid rgba(0,229,255,0.08);
+    box-shadow:inset 0 1px 0 rgba(0,229,255,0.06);
+  }
+  .topbar-bg::after{
+    content:""; position:absolute; left:0; right:0; bottom:0; height:2px;
+    background:linear-gradient(90deg, transparent 0%, #00e5ff 20%, #00e5ff 50%, #00e5ff 80%, transparent 100%);
+    opacity:.45; pointer-events:none;
+  }
+
+  .datetime{
+    position:relative; z-index:3; display:flex; align-items:center; gap:10px;
+    padding:12px 0 0 18px; width:280px; flex-shrink:0;
+  }
+  .datetime .logo{
+    width:42px; height:42px; border-radius:50%; flex-shrink:0;
+    display:grid; place-items:center;
+    font-family:var(--mono); font-size:10px; font-weight:700; color:#041018;
+    background:linear-gradient(135deg, #00e5ff, #0088cc);
+    box-shadow:0 0 16px rgba(0,229,255,.45);
+    border:none;
+  }
+  .datetime .logo::before,
+  .datetime .logo::after{ display:none; }
+  .datetime .dt-text{ font-size:12px; color:var(--muted); line-height:1.35; font-weight:500; }
+  .datetime .dt-text b{ font-size:13px; display:block; letter-spacing:1px; font-weight:700; color:var(--text); }
+  .datetime .dt-text span{
+    opacity:1; font-variant-numeric:tabular-nums;
+    font-family:var(--mono); font-size:15px; color:var(--cyan);
+    text-shadow:0 0 10px rgba(0,229,255,.4);
+  }
+
+  .title-banner{
+    position:relative; z-index:2; flex:1; display:flex; justify-content:center;
+    height:72px; min-width:0;
+  }
+  .title-banner .wrap{
+    position:relative; width:min(920px, 72vw); height:68px;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .title-banner .banner-svg{ display:none; }
+  .title-banner h1{
+    position:relative; z-index:2; margin:0; padding:0 24px 6px;
+    font-size:clamp(20px, 2.2vw, 28px); font-weight:700; letter-spacing:3px;
+    font-style:normal;
+    background:linear-gradient(90deg, #e8f7ff, #00e5ff);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    text-shadow:none;
+    white-space:nowrap;
+  }
+  .title-banner .glow-line{
+    position:absolute; left:22%; right:22%; bottom:12px; height:2px; z-index:1;
+    background:linear-gradient(90deg, transparent, #00e5ff 20%, #00e5ff 80%, transparent);
+    box-shadow:0 0 10px 2px rgba(0,229,255,.45);
+    border-radius:2px;
+  }
+
+  .top-icons{
+    position:relative; z-index:3; width:280px; flex-shrink:0;
+    display:flex; justify-content:flex-end; align-items:center; gap:12px;
+    padding:10px 18px 0 0;
+  }
+  .icon-btn{
+    width:38px; height:38px; border-radius:50%; position:relative; cursor:pointer;
+    display:flex; align-items:center; justify-content:center; color:#eaf6ff; font-size:16px;
+    background:linear-gradient(135deg, rgba(0,229,255,.85), rgba(0,100,160,.9));
+    border:none;
+    box-shadow:0 0 14px rgba(0,229,255,.35), inset 0 1px 0 rgba(255,255,255,.25);
+    transition:transform .15s, box-shadow .15s;
+  }
+  .icon-btn:hover{
+    transform:translateY(-1px) scale(1.04);
+    box-shadow:0 0 18px rgba(0,229,255,.55);
+  }
+  .icon-btn svg{ width:18px; height:18px; display:block; filter:none; }
+  .icon-btn.avatar{
+    background:linear-gradient(135deg, #00e5ff, #0088cc);
+  }
+  .badge{
+    position:absolute; top:-4px; right:-6px; min-width:16px; height:16px;
+    background:linear-gradient(180deg,#ff6b6b,#d93838); color:#fff;
+    font-size:10px; font-weight:800; line-height:16px; text-align:center;
+    border-radius:9px; padding:0 4px;
+    border:1px solid rgba(255,220,220,.5);
+    box-shadow:0 2px 6px rgba(200,40,40,.55);
+  }
+
+  /* =============== PANEL BASE =============== */
+  .panel{ background:var(--glass); border:none; border-radius:0;
+    backdrop-filter:blur(16px) saturate(1.2); box-shadow:inset 0 1px 0 rgba(0,229,255,0.06); }
+  .panel-head{ display:flex; align-items:center; justify-content:space-between; padding:8px 14px 10px; font-size:14px; font-weight:600; color:#e8f7ff;
+    border-bottom:none; letter-spacing:1px;
+    background:linear-gradient(90deg, rgba(0,40,60,0.8), transparent);
+    position:relative; }
+  .panel-head::after{
+    content:""; position:absolute; left:0; right:20%; bottom:0; height:2px;
+    background:linear-gradient(90deg, #00e5ff, transparent); box-shadow:0 0 8px #00e5ff;
+  }
+  .panel-head .car{ color:var(--cyan); font-size:11px; margin-right:4px; }
+
+  /* =============== SIDEBAR SHARED =============== */
+  .left-col2,
+  .right-col2{
+    display:flex; flex-direction:column; gap:10px;
+    overflow:hidden; min-height:0;
+  }
+  .left-col2::-webkit-scrollbar,
+  .right-col2::-webkit-scrollbar{ width:4px; }
+  .left-col2::-webkit-scrollbar-thumb,
+  .right-col2::-webkit-scrollbar-thumb{ background:rgba(120,190,255,.3); border-radius:2px; }
+
+  .sb-block{
+    display:flex; flex-direction:column; min-height:0; overflow:hidden;
+  }
+  .sb-block > .r-head{ flex-shrink:0; }
+  .sb-card{
+    margin-top:3px; flex:1; min-height:0;
+    border-radius:0;
+    background:var(--glass);
+    border:none;
+    backdrop-filter:blur(16px) saturate(1.2);
+    -webkit-backdrop-filter:blur(16px) saturate(1.2);
+    box-shadow:inset 0 1px 0 rgba(0,229,255,0.06);
+    overflow:hidden;
+    display:flex; flex-direction:column;
+  }
+  .sb-card-scroll{
+    overflow-y:auto; overflow-x:hidden; flex:1; min-height:0;
+  }
+  .sb-card-scroll::-webkit-scrollbar{ width:4px; }
+  .sb-card-scroll::-webkit-scrollbar-thumb{ background:rgba(120,190,255,.3); border-radius:2px; }
+
+  /* Phosphor duotone / fill 图标 */
+  .ico-ph{
+    display:inline-flex; align-items:center; justify-content:center;
+    line-height:1; flex-shrink:0;
+  }
+  .ico-ph i{ font-size:inherit; line-height:1; }
+  .ph-duotone{ --ph-secondary-opacity:.42; }
+  .ico-cyan{ color:#00e5ff; }
+  .ico-blue{ color:#00e5ff; }
+  .ico-amber{ color:#ff9a3c; }
+  .ico-red{ color:#ff5b5b; }
+  .ico-orange{ color:#ff9a6a; }
+  .ico-soft{ color:#b8d9ef; }
+
+  /* =============== LEFT COLUMN =============== */
+  .left-col2{ position:absolute; left:16px; top:78px; bottom:16px; width:404px; z-index:20; }
+  .left-col2 > .site-panel{ flex:0.95; }
+  .left-col2 > .op-panel{ flex:1.55; }
+  .left-col2 > .iot-panel{ flex:0.48; }
+  .left-col2 > .op-panel #currentChart{
+    flex:1; min-height:130px; height:auto !important; max-height:none; width:100%;
+  }
+  .left-col2 > .iot-panel .iot-body{ flex:1; align-items:stretch; }
+
+  /* ---- 站所信息：内容铺满整卡 ---- */
+  .site-panel{
+    background:transparent; border:none; box-shadow:none; backdrop-filter:none;
+  }
+  .site-panel > .sb-card{
+    display:flex; flex-direction:column;
+  }
+  .site-top{
+    display:flex; align-items:center; gap:12px;
+    padding:10px 12px; flex:0.42; min-height:0;
+  }
+  .site-icon-wrap{
+    width:auto; max-width:118px; flex:0 1 auto; min-width:0;
+    display:flex; flex-direction:row; align-items:center; gap:8px;
+  }
+  .site-holo{
+    width:48px; height:42px; position:relative; flex-shrink:0;
+    filter:drop-shadow(0 0 8px rgba(80,230,255,.5));
+  }
+  .site-holo svg{ width:100%; height:100%; display:block; }
+  .site-name{
+    font-size:13px; font-weight:800; font-style:italic; color:#fff;
+    letter-spacing:.3px; line-height:1.3; white-space:nowrap;
+    text-shadow:0 0 8px rgba(100,200,255,.35);
+  }
+  .site-stats{
+    flex:1 1 0; min-width:0; align-self:stretch; display:flex; align-items:stretch;
+    background:rgba(0,30,45,.35); border:none;
+    border-radius:0; overflow:hidden;
+    box-shadow:inset 0 -2px 0 rgba(0,229,255,.35);
+  }
+  .site-metric{
+    display:flex; flex-direction:row; align-items:center; gap:10px;
+    white-space:nowrap; font-size:14px; color:#fff; height:100%; box-sizing:border-box;
+    background:rgba(0,30,45,.35); border:none;
+    border-radius:0; padding:0 14px;
+    box-shadow:inset 0 0 0 1px rgba(0,229,255,.08);
+  }
+  .phase-card{
+    flex:1; display:flex; flex-direction:column; justify-content:flex-start; gap:2px;
+    background:rgba(0,30,45,.3); border:none;
+    border-radius:0; padding:7px 8px;
+    box-shadow:inset 0 0 0 1px rgba(0,229,255,.08);
+  }
+  .layer-panel{ position:absolute; right:384px; top:78px; width:146px; z-index:20;
+    background:var(--glass); border:none; border-radius:0;
+    backdrop-filter:blur(16px); box-shadow:inset 0 1px 0 rgba(0,229,255,0.06); }
+  .ftool{ width:34px; height:34px; border-radius:0; background:rgba(12,22,34,.65); border:none;
+    display:flex; align-items:center; justify-content:center; color:var(--muted); font-size:17px; cursor:pointer; position:relative;
+    box-shadow:inset 0 0 0 1px rgba(0,229,255,.12); }
+  .ftool i{ font-size:17px; line-height:1; color:var(--muted); }
+  .ftool:hover{ background:rgba(0,60,80,.65); color:var(--cyan); }
+  .ftool:hover i{ color:var(--cyan); }
+  .site-stat{
+    flex:1; display:flex; flex-direction:column; justify-content:center; padding:8px 10px; min-width:0;
+  }
+  .site-stat + .site-stat{
+    border-left:1px solid rgba(140,180,210,.28);
+  }
+  .site-stat .lbl{
+    font-size:11px; color:#cfe6f5; margin-bottom:4px; font-weight:500;
+  }
+  .site-stat .val{
+    font-size:20px; font-weight:800; color:#00e5ff; line-height:1;
+    text-shadow:0 0 10px rgba(0,229,255,.4);
+  }
+  .site-stat .val .unit{
+    font-size:12px; color:#fff; font-weight:500; margin-left:3px;
+    text-shadow:none;
+  }
+  .site-stat .date{
+    font-size:14px; font-weight:700; color:#00e5ff; letter-spacing:.2px;
+    text-shadow:0 0 8px rgba(0,229,255,.35); white-space:nowrap;
+  }
+
+  .site-divider{
+    height:1px; margin:0 12px; flex-shrink:0;
+    background:linear-gradient(90deg, rgba(0,229,255,.35), transparent);
+  }
+
+  /* 环境指标铺满剩余高度 */
+  .site-metrics{
+    display:grid; grid-template-columns:1fr 1fr; grid-template-rows:1fr 1fr;
+    gap:8px; padding:8px 12px 12px; flex:1; min-height:0;
+  }
+  .site-metric .micn{
+    width:28px; height:28px; flex-shrink:0;
+    display:inline-flex; align-items:center; justify-content:center;
+    filter:drop-shadow(0 0 5px rgba(0,229,255,.45));
+  }
+  .site-metric .micn i{ font-size:26px; color:#00e5ff; line-height:1; }
+  .site-metric .micn svg{ width:100%; height:100%; display:block; }
+  .site-metric .mrow{
+    display:flex; align-items:baseline; justify-content:space-between; flex:1; min-width:0; gap:8px;
+  }
+  .site-metric .mlbl{ color:#eaf3fb; font-size:15px; font-weight:600; }
+  .site-metric .mval{
+    color:#00e5ff; font-weight:800; font-size:18px; margin-left:auto;
+    text-shadow:0 0 6px rgba(0,229,255,.35);
+  }
+
+  .drop-btn{ display:flex; align-items:center; gap:3px; background:rgba(0,40,60,.45); border:none;
+    clip-path:polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+    border-radius:0; padding:3px 10px; font-size:11.5px; color:var(--text); cursor:pointer; }
+  .drop-btn.small{ padding:2px 8px; font-size:10.5px; }
+
+  /* 三相工况 */
+  .phase-row{ display:flex; gap:6px; padding:8px 10px 4px; flex:0 0 auto; }
+  .phase-title{ font-size:11.5px; color:var(--muted); margin-bottom:2px; border-left:2px solid #00e5ff; padding-left:5px; }
+  .phase-item{ display:flex; justify-content:space-between; align-items:center; font-size:11.5px; color:var(--text); padding:2px 0; }
+  .phase-item b{ color:var(--text); font-weight:700; font-size:12px; }
+  .phase-item b.hl{ color:#00e5ff; }
+
+  /* 电流图 — 吃掉剩余高度，避免上方面板被撑空 */
+  .chart-head{ display:flex; align-items:center; justify-content:space-between; padding:2px 10px 0; font-size:11px; color:#8fb7cf; flex-shrink:0; }
+  .legend{ display:flex; gap:8px; }
+  .legend span{ display:flex; align-items:center; gap:4px; }
+  .legend i{ width:12px; height:3px; border-radius:1px; display:inline-block; }
+  #currentChart{ width:100%; min-height:130px; height:auto; padding:0 2px 6px; box-sizing:border-box; flex:1; }
+
+  /* 黄框：物联感知 — 横向紧凑降高 */
+  .iot-body{ display:flex; gap:8px; padding:8px 10px; }
+  .iot-item{ flex:1; display:flex; align-items:center; gap:8px; background:rgba(0,30,45,.35);
+    border:none; border-radius:0; padding:8px 10px; box-shadow:inset 0 0 0 1px rgba(0,229,255,.08); }
+  .iot-ico{
+    width:34px; height:34px; border-radius:0; flex-shrink:0;
+    display:flex; align-items:center; justify-content:center; font-size:18px;
+    clip-path:polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+    background:linear-gradient(135deg, #00e5ff, #0088aa);
+    border:none;
+    box-shadow:0 0 12px rgba(0,229,255,.35);
+    color:#041018;
+  }
+  .iot-ico.fire{
+    background:linear-gradient(135deg, #ff9a3c, #cc6a10);
+    border-color:transparent;
+    color:#1a0c00;
+    box-shadow:0 0 12px rgba(255,154,60,.35);
+  }
+  .iot-val{ font-size:16px; font-weight:800; color:#eaf3fb; line-height:1.1; }
+  .iot-lbl{ font-size:10.5px; color:#8fb7cf; line-height:1.3; margin-top:1px; }
+
+  /* =============== TOP RIGHT CHECK PANEL =============== */
+  .layer-panel.panel{ position:absolute; right:384px; top:78px; width:146px; z-index:20; padding:0; }
+  .layer-row{ display:flex; align-items:center; justify-content:space-between; padding:9px 10px;
+    border-bottom:1px solid rgba(0,229,255,.08); font-size:12px; color:var(--text); cursor:pointer; }
+  .layer-row:last-child{ border-bottom:none; }
+  .layer-row .l{ display:flex; align-items:center; gap:7px; }
+  .chk{ width:14px; height:14px; border-radius:3px; border:1px solid rgba(120,190,255,0.5); background:rgba(6,24,42,0.7);
+    display:inline-flex; align-items:center; justify-content:center; font-size:9px; flex-shrink:0; }
+  .chk.on{ background:linear-gradient(180deg,#00e5ff,#1668b8); border-color:#00e5ff; color:#fff; }
+  .layer-ico{ font-size:16px; color:#00e5ff; display:inline-flex; line-height:1; }
+
+  /* =============== RIGHT COLUMN =============== */
+  .right-col,
+  .right-col2{ position:absolute; right:16px; top:78px; bottom:16px; width:356px; z-index:20; }
+  .right-col2 > .hide-eng-panel{ flex:1.25; }
+  .right-col2 > .uterm-panel{ flex:1; }
+  .right-col2 > .astat-panel{ flex:1.15; }
+  .right-col2 > .astat-panel #alarmBars{ flex:1; min-height:88px; height:auto !important; margin-top:4px; }
+
+  /* shared tech header — 对齐参考页 angled 风格 */
+  .r-head{
+    position:relative; height:auto; min-height:34px;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:8px 14px 10px;
+    background:linear-gradient(90deg, rgba(0,40,60,0.8), transparent);
+    clip-path:none;
+    border:none;
+    box-shadow:none;
+  }
+  .r-head::before{ display:none; }
+  .r-head::after{
+    content:""; position:absolute; left:0; right:20%; bottom:0; width:auto; height:2px;
+    border:none;
+    background:linear-gradient(90deg, #00e5ff, transparent);
+    box-shadow:0 0 8px #00e5ff;
+  }
+  .r-head .car{ color:var(--cyan); font-size:14px; margin-right:6px; font-weight:700;
+    text-shadow:0 0 8px rgba(0,229,255,.6); }
+  .r-head .title{ font-size:14px; font-weight:600; color:#e8f7ff; letter-spacing:1px; font-style:normal; }
+  .r-head .more{
+    position:relative; z-index:1; font-size:11px; color:var(--muted); cursor:pointer;
+    background:rgba(0,40,60,.45); border:none;
+    clip-path:polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+    border-radius:0; padding:3px 10px; white-space:nowrap;
+  }
+  .r-head .more:hover{ color:var(--cyan); background:rgba(0,60,80,.55); }
+  .r-head .drop-btn{
+    position:relative; z-index:1;
+    background:rgba(0,40,60,.45); border:none;
+    clip-path:polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+    color:var(--text);
+  }
+
+  .r-sub{
+    display:flex; align-items:center; gap:8px; padding:8px 10px 4px; position:relative;
+    font-size:12.5px; font-weight:700; color:#fff; flex-shrink:0;
+  }
+  .r-sub .slash{
+    color:#00e5ff; font-weight:800; letter-spacing:-2px; font-size:13px;
+    text-shadow:0 0 8px rgba(0,229,255,.7);
+  }
+  .r-sub::after{
+    content:""; position:absolute; left:28px; right:10px; bottom:0; height:1px;
+    background:linear-gradient(90deg, rgba(0,229,255,.75), rgba(0,229,255,.15) 55%, transparent);
+    box-shadow:0 0 6px rgba(0,229,255,.35);
+  }
+
+  /* 管线信息卡片 */
+  .cable-list{ padding:4px 8px 8px; display:flex; flex-direction:column; gap:6px; flex:1; }
+  .cable-card{
+    margin-top:0; border-radius:0; padding:8px 9px;
+    background:rgba(0,30,45,.35);
+    border:none;
+    box-shadow:inset 0 0 0 1px rgba(0,229,255,.08); flex:1; display:flex; flex-direction:column; justify-content:center;
+  }
+  .cable-card + .cable-card{ margin-top:0; }
+  .cable-hd{ display:flex; align-items:center; gap:8px; margin-bottom:5px; }
+  .cable-ico-svg{
+    width:28px; height:28px; flex-shrink:0; font-size:22px;
+    display:inline-flex; align-items:center; justify-content:center;
+    filter:drop-shadow(0 0 6px rgba(80,220,255,.45));
+    color:#00e5ff;
+  }
+  .cable-ico-svg i{ font-size:22px; }
+  .cable-ico-svg svg{ width:100%; height:100%; display:block; }
+  .cable-title{ font-size:13px; font-weight:700; color:#fff; }
+  .cable-sec{ padding:2px 0 3px; }
+  .cable-sec + .cable-sec{
+    border-top:1px solid rgba(90,200,255,.22);
+    margin-top:2px; padding-top:5px;
+  }
+  .cable-tag{
+    display:flex; align-items:center; gap:6px; flex-wrap:wrap;
+    font-size:11px; color:#e8f3fb; margin-bottom:3px;
+  }
+  .cable-tag .sq{
+    width:6px; height:6px; background:#00e5ff; border-radius:1px; flex-shrink:0;
+    box-shadow:0 0 6px rgba(0,229,255,.7);
+  }
+  .cable-tag b{ color:#00e5ff; font-weight:700; margin:0 1px; }
+  .cable-metrics{ display:flex; justify-content:space-between; gap:8px; padding-left:12px; }
+  .cable-metrics .m{ font-size:11.5px; color:#dcecf7; }
+  .cable-metrics .m b{
+    font-size:15px; font-weight:800; color:#00e5ff; margin:0 2px;
+    text-shadow:0 0 10px rgba(0,229,255,.45);
+  }
+  .cable-metrics .m .u{ font-size:10.5px; color:#cfe6f5; }
+
+  /* 地下感知终端 */
+  .uterm-panel{ background:transparent; border:none; box-shadow:none; }
+  .uterm-body{
+    display:flex; gap:8px; padding:8px; align-items:stretch; flex:1; min-height:0;
+  }
+  .uterm-left{
+    width:108px; flex-shrink:0; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    background:rgba(6,24,42,.45); border:1px solid rgba(120,190,255,.2); border-radius:6px;
+    padding:6px;
+  }
+  .uterm-radar{
+    width:68px; height:68px; position:relative; margin-bottom:2px;
+  }
+  #termRing{ width:68px; height:68px; }
+  .uterm-total{
+    text-align:center; line-height:1.15; margin:2px 0 4px;
+  }
+  .uterm-total .num{ font-size:15px; font-weight:800; color:#00e5ff;
+    text-shadow:0 0 8px rgba(0,229,255,.4); }
+  .uterm-total .lbl{ font-size:10.5px; color:#cfe6f5; margin-top:1px; }
+  .uterm-online{
+    display:flex; align-items:center; gap:5px; width:100%; justify-content:center;
+  }
+  #onlineRing{ width:32px; height:32px; flex-shrink:0; }
+  .online-lbl{ font-size:10px; color:#00e5ff; line-height:1.2; }
+  .online-lbl b{ display:block; font-size:11.5px; color:#00e5ff; font-weight:800; }
+
+  .uterm-lists{ flex:1; display:flex; flex-direction:column; gap:6px; min-width:0; }
+  .usec-block{ flex:1; display:flex; flex-direction:column; min-height:0; }
+  .usec-title{
+    font-size:11.5px; color:#fff; font-weight:700; margin-bottom:4px;
+    display:flex; align-items:center; gap:5px; flex-shrink:0;
+  }
+  .usec-title::before{
+    content:"/"; color:#00e5ff; font-weight:800;
+    text-shadow:0 0 6px rgba(0,229,255,.6);
+  }
+  .usec-row{
+    display:flex; align-items:center; gap:8px; flex:1;
+    background:rgba(6,24,42,.45); border:1px solid rgba(120,190,255,.2);
+    border-radius:6px; padding:8px 9px; font-size:12px; color:#eaf3fb;
+  }
+  .usec-row .uico{
+    width:34px; height:34px; border-radius:10px; flex-shrink:0; font-size:18px;
+    background:
+      radial-gradient(circle at 32% 28%, rgba(180,240,255,.3), transparent 55%),
+      linear-gradient(160deg, rgba(40,120,190,.5), rgba(10,50,100,.8));
+    border:1px solid rgba(120,210,255,.3);
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:0 3px 10px rgba(0,30,60,.35), inset 0 1px 0 rgba(255,255,255,.15);
+    color:#00e5ff;
+  }
+  .usec-row .uico.water{
+    background:
+      radial-gradient(circle at 32% 28%, rgba(140,220,255,.35), transparent 55%),
+      linear-gradient(160deg, rgba(40,110,180,.55), rgba(15,55,110,.85));
+    color:#6ad0ff;
+  }
+  .usec-row .utxt{ flex:1; min-width:0; }
+  .usec-row .uname{ font-weight:600; margin-bottom:2px; }
+  .usec-row .uval{ font-size:11px; color:#9fc2da; }
+  .usec-row .uval b{ color:#eaf3fb; }
+
+  /* 告警统计 */
+  .astat-panel{ background:transparent; border:none; box-shadow:none; padding:0; }
+  .astat-body{
+    padding:8px; display:flex; flex-direction:column; flex:1; min-height:0;
+  }
+  .alarm-cards{ display:flex; gap:6px; flex-shrink:0; }
+  .acard{
+    flex:1; background:rgba(6,24,42,.45); border:1px solid rgba(120,190,255,.2);
+    border-radius:6px; padding:8px 4px 6px; text-align:center;
+  }
+  .acard .top{ display:flex; flex-direction:column; align-items:center; gap:4px;
+    font-size:10.5px; color:#dcecf7; margin-bottom:2px; }
+  .acard .circ{
+    width:30px; height:30px; border-radius:9px; display:flex; align-items:center; justify-content:center;
+    font-size:16px; border:1px solid;
+  }
+  .acard.gen .circ{ color:#00e5ff; border-color:rgba(0,229,255,.5); background:rgba(0,229,255,.12);
+    box-shadow:0 0 10px rgba(0,229,255,.3); }
+  .acard.sev .circ{ color:#ff9a3c; border-color:rgba(242,201,76,.5); background:rgba(242,201,76,.12);
+    box-shadow:0 0 10px rgba(242,201,76,.3); }
+  .acard.urg .circ{ color:#ff5b5b; border-color:rgba(255,91,91,.5); background:rgba(255,91,91,.12);
+    box-shadow:0 0 10px rgba(255,91,91,.3); }
+  .acard .num{ font-size:20px; font-weight:800; line-height:1.15; }
+  .acard.gen .num{ color:#00e5ff; text-shadow:0 0 8px rgba(0,229,255,.4); }
+  .acard.sev .num{ color:#ff9a3c; text-shadow:0 0 8px rgba(242,201,76,.4); }
+  .acard.urg .num{ color:#ff5b5b; text-shadow:0 0 8px rgba(255,91,91,.4); }
+
+  #alarmBars{ width:100%; min-height:88px; margin-top:4px; }
+
+  .stat-panel{ background:var(--panel-bg); border:1px solid var(--panel-border); border-radius:4px; }
+  .stat-body{ display:flex; align-items:center; padding:6px 14px 16px; gap:6px; }
+  .stat-col{ flex:1; }
+  .stat-item{ margin-bottom:20px; }
+  .stat-item .lbl{ font-size:11.5px; color:#a9cbe0; margin-bottom:4px; }
+  .stat-item .val{ font-size:17px; font-weight:800; }
+  .stat-item.blue .val{ color:#00e5ff; }
+  .stat-item.dim .val{ color:#7fb0c9; }
+  #ringChart{ width:150px; height:150px; flex-shrink:0; }
+
+  .alist-panel{ background:var(--panel-bg); border:1px solid var(--panel-border); border-radius:4px; flex:1; display:flex; flex-direction:column; min-height:0; }
+  .alist-head{ display:flex; align-items:center; justify-content:space-between; padding:10px 12px; border-bottom:1px solid rgba(120,190,255,.15); }
+  .ack-btn{ display:flex; align-items:center; gap:5px; background:rgba(30,90,150,.6); border:1px solid rgba(140,200,255,.4);
+    border-radius:3px; padding:5px 10px; font-size:11.5px; color:#eaf6ff; cursor:pointer; }
+  .ack-btn:hover{ background:rgba(50,120,190,.75); }
+  .alist-scroll{ overflow-y:auto; padding:2px 12px 8px; flex:1; }
+  .alist-scroll::-webkit-scrollbar{ width:5px; }
+  .alist-scroll::-webkit-scrollbar-thumb{ background:rgba(120,190,255,.3); border-radius:3px; }
+  .aitem{ padding:10px 0; border-bottom:1px solid rgba(120,190,255,.1); }
+  .aitem .row1{ display:flex; align-items:center; justify-content:space-between; margin-bottom:5px; }
+  .aitem .lvl{ font-size:11px; color:#9fc2da; }
+  .aitem .lvl b{ background:rgba(242,201,76,.18); color:#ff9a3c; border:1px solid rgba(242,201,76,.5);
+    border-radius:2px; padding:1px 6px; margin-left:4px; font-weight:700; }
+  .detail-btn{ background:rgba(30,110,180,.55); border:1px solid rgba(140,200,255,.4); border-radius:3px;
+    padding:3px 9px; font-size:10.5px; color:#eaf6ff; cursor:pointer; }
+  .detail-btn:hover{ background:rgba(50,140,210,.75); }
+  .aitem .title{ font-size:12.5px; color:#eaf3fb; margin-bottom:4px; }
+  .aitem .desc{ font-size:11px; color:#9fc2da; margin-bottom:6px; }
+  .aitem .row2{ display:flex; align-items:center; justify-content:space-between; font-size:11px; color:#7fa8c4; }
+  .aitem .src{ display:flex; align-items:center; gap:4px; }
+  .aitem .src .dot{ width:6px; height:6px; border-radius:50%; background:#00e5ff; }
+
+  /* =============== FLOATING VERTICAL TOOLBAR =============== */
+  .float-tools{ position:absolute; right:390px; top:390px; z-index:25; display:flex; flex-direction:column; gap:8px; }
+  .ftool .tip{ position:absolute; right:42px; top:50%; transform:translateY(-50%); background:rgba(10,20,32,.9);
+    border:none; padding:3px 8px; border-radius:0; font-size:10.5px; white-space:nowrap; opacity:0; pointer-events:none; transition:.15s;
+    box-shadow:inset 0 0 0 1px rgba(0,229,255,.2); color:var(--text); }
+  .ftool:hover .tip{ opacity:1; }
+
+  /* =============== BOTTOM NAV =============== */
+  .bottombar{ position:absolute; left:50%; bottom:12px; transform:translateX(-50%); z-index:25; display:flex; align-items:flex-end;
+    background:rgba(12,22,34,.55); border:none;
+    backdrop-filter:blur(16px) saturate(1.2);
+    border-radius:0; padding:9px 12px 7px; gap:6px;
+    box-shadow:inset 0 1px 0 rgba(0,229,255,0.06); }
+  .nav-item{ display:flex; flex-direction:column; align-items:center; gap:5px; padding:2px 16px; font-size:11.5px; color:var(--muted);
+    cursor:pointer; white-space:nowrap; transition:.15s; }
+  .nav-item:hover{ color:var(--cyan); transform:translateY(-2px); }
+  .nav-item .ico{ font-size:18px; line-height:1; color:var(--cyan); }
+  .nav-item .ico i{ font-size:18px; }
+  .nav-home{ width:56px; height:56px; border-radius:50%; margin:-18px 8px 0;
+    background:linear-gradient(135deg, #00e5ff, #0088cc);
+    border:none; display:flex; align-items:center; justify-content:center; font-size:24px;
+    box-shadow:0 0 18px rgba(0,229,255,.55); cursor:pointer; color:#041018; }
+  .nav-home i{ font-size:24px; color:#041018; }
+  .nav-home:hover{ box-shadow:0 0 26px rgba(0,229,255,.85); }
+
+  .toast{ position:fixed; left:50%; top:18%; transform:translate(-50%,-20px); background:rgba(12,22,34,.92);
+    border:none; color:var(--text); padding:10px 22px; border-radius:0; font-size:13px;
+    opacity:0; pointer-events:none; transition:.25s; z-index:100;
+    box-shadow:0 6px 20px rgba(0,0,0,.5), inset 0 0 0 1px rgba(0,229,255,.25); }
+  .toast.show{ opacity:1; transform:translate(-50%,0); }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- ================= BACKGROUND SCENE ================= -->
+  <div class="yard">
+    <div class="field-strip"></div>
+    <div class="compound">
+      <div class="lot"></div>
+      <div class="fence"></div>
+      <div class="path path-h1"></div>
+      <div class="path path-h2"></div>
+      <div class="path path-v1"></div>
+      <div class="path path-v2"></div>
+
+      <div class="bldg b1"></div>
+      <div class="bldg b2"></div>
+      <div class="yardarr switchgear"></div>
+      <div class="yardarr switchgear2"></div>
+
+      <div class="tower t1"></div>
+      <div class="tower t2"></div>
+      <div class="tower t3"></div>
+      <div class="tower t4"></div>
+      <div class="tower t5"></div>
+
+      <div class="tree" style="left:10%; top:36%;"><div class="leaf"></div><div class="trunk"></div></div>
+      <div class="tree" style="left:14%; top:40%;"><div class="leaf"></div><div class="trunk"></div></div>
+      <div class="tree" style="left:34%; top:34%;"><div class="leaf"></div><div class="trunk"></div></div>
+      <div class="tree" style="left:44%; top:32%;"><div class="leaf"></div><div class="trunk"></div></div>
+      <div class="tree" style="left:58%; top:28%;"><div class="leaf"></div><div class="trunk"></div></div>
+
+      <div class="warn-tri" style="left:32%; top:56%;"></div>
+      <div class="warn-tri" style="left:33%; top:60%;"></div>
+    </div>
+
+    <div class="scene-tag" style="left:58.5%; top:57%;" onclick="showToast('已定位：中控室')">中控室</div>
+    <div class="scene-tag" style="left:52%; top:65.5%;" onclick="showToast('已定位：泵站及闸门控制室')">泵站及闸门控制室</div>
+    <div class="scene-tag" style="left:66%; top:72%;" onclick="showToast('已定位：泄洪闸区域')">泄洪闸区域</div>
+    <div class="scene-tag" style="left:62.5%; top:42%;" onclick="showToast('已定位：大坝坝区')">大坝坝区</div>
+    <div class="scene-tag" style="left:57%; top:60%;" onclick="showToast('已定位：泵站区域')">泵站区域</div>
+    <div class="scene-tag" style="left:70%; top:66%;" onclick="showToast('已定位：启闭机房')">启闭机房</div>
+    <div class="scene-tag" style="left:28%; top:88%;" onclick="showToast('已定位：进水口区域')">进水口区域</div>
+
+    <div class="mascot-wrap" style="right:1.5%; top:47%; z-index:22;">
+      <div class="bubble">Hi，我是AI小远</div>
+      <div class="mascot"><div class="helmet"></div><div class="face"></div></div>
+    </div>
+  </div>
+
+  <!-- ================= SEARCH BAR + TREE + TICKER ================= -->
+  <div class="search-wrap">
+    <div class="searchbar">
+      <div class="search-drop" id="catDrop" onclick="toggleCatMenu(event)">
+        <span id="catDropLabel">水工设备</span> <span class="arrow">▾</span>
+        <div class="cat-menu" id="catMenu">
+          <div class="cat-menu-item active" data-type="水工设备" onclick="selectCategory(event,'水工设备')">水工设备</div>
+          <div class="cat-menu-item" data-type="辅助设备" onclick="selectCategory(event,'辅助设备')">辅助设备</div>
+          <div class="cat-menu-item" data-type="监控摄像头" onclick="selectCategory(event,'监控摄像头')">监控摄像头</div>
+        </div>
+      </div>
+      <input class="search-input" id="treeSearch" placeholder="请输入关键词" oninput="filterTreeMenu(this.value)" onkeydown="if(event.key==='Enter'){ openTreePanel(); filterTreeMenu(this.value); }">
+      <div class="search-go" onclick="onSearchClick(event)" title="搜索"><i class="ph-duotone ph-magnifying-glass"></i></div>
+    </div>
+    <div class="cat-tree-panel" id="catTreePanel">
+      <div class="tree-empty">正在加载菜单…</div>
+    </div>
+    <div class="ticker">
+      <span class="ticker-dot"></span>2026年02月02日 16:15:20 坝前水位超汛限 128.50m，当前：<b>129.20m</b>
+    </div>
+  </div>
+
+  <!-- ================= TOP BAR ================= -->
+  <div class="topbar">
+    <div class="topbar-bg"></div>
+    <div class="datetime">
+      <div class="logo" title="系统">WL</div>
+      <div class="dt-text"><b id="weekday">星期四</b><span id="clock">2026-08-13 15:58:11</span></div>
+    </div>
+    <div class="title-banner">
+      <div class="wrap">
+        <svg class="banner-svg" viewBox="0 0 920 68" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="tbFill" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#6eb8ef"/>
+              <stop offset="28%" stop-color="#2a7ec8"/>
+              <stop offset="62%" stop-color="#145898"/>
+              <stop offset="100%" stop-color="#0a3a6e"/>
+            </linearGradient>
+            <linearGradient id="tbEdge" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#9ad8ff" stop-opacity="0"/>
+              <stop offset="18%" stop-color="#b8e8ff"/>
+              <stop offset="50%" stop-color="#ffffff"/>
+              <stop offset="82%" stop-color="#b8e8ff"/>
+              <stop offset="100%" stop-color="#9ad8ff" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="tbSheen" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity=".35"/>
+              <stop offset="40%" stop-color="#ffffff" stop-opacity="0"/>
+            </linearGradient>
+            <filter id="tbGlow" x="-10%" y="-40%" width="120%" height="180%">
+              <feGaussianBlur stdDeviation="2.2" result="b"/>
+              <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+          <!-- outer wing frame -->
+          <path d="M40 8
+                   L120 8 L145 22 L775 22 L800 8 L880 8
+                   L900 18 L860 52 L800 60 L120 60 L60 52 L20 18 Z"
+                fill="url(#tbFill)" stroke="rgba(160,220,255,.55)" stroke-width="1.2"/>
+          <!-- inner plate -->
+          <path d="M155 24 L765 24 L785 34 L765 48 L155 48 L135 34 Z"
+                fill="rgba(8,40,78,.55)" stroke="rgba(140,210,255,.35)" stroke-width=".8"/>
+          <!-- top vents left -->
+          <path d="M168 12 L188 12 L182 18 L162 18 Z" fill="rgba(200,235,255,.55)"/>
+          <path d="M196 12 L216 12 L210 18 L190 18 Z" fill="rgba(200,235,255,.4)"/>
+          <path d="M224 12 L244 12 L238 18 L218 18 Z" fill="rgba(200,235,255,.28)"/>
+          <!-- top vents right -->
+          <path d="M752 12 L732 12 L738 18 L758 18 Z" fill="rgba(200,235,255,.55)"/>
+          <path d="M724 12 L704 12 L710 18 L730 18 Z" fill="rgba(200,235,255,.4)"/>
+          <path d="M696 12 L676 12 L682 18 L702 18 Z" fill="rgba(200,235,255,.28)"/>
+          <!-- side yellow accents -->
+          <path d="M128 28 L148 34 L128 40 Z" fill="#ff9a3c" opacity=".9" filter="url(#tbGlow)"/>
+          <path d="M792 28 L772 34 L792 40 Z" fill="#ff9a3c" opacity=".9" filter="url(#tbGlow)"/>
+          <!-- sheen -->
+          <path d="M40 8 L120 8 L145 22 L775 22 L800 8 L880 8 L900 18 L880 28 L800 18 L120 18 L40 28 L20 18 Z"
+                fill="url(#tbSheen)"/>
+          <!-- bottom glow line -->
+          <path d="M140 58 L780 58" stroke="url(#tbEdge)" stroke-width="2.4" stroke-linecap="round" filter="url(#tbGlow)"/>
+          <!-- lower tip -->
+          <path d="M430 58 L460 66 L490 58" fill="none" stroke="#00e5ff" stroke-width="1.6" opacity=".85"/>
+        </svg>
+        <h1>清溪水利枢纽</h1>
+        <div class="glow-line"></div>
+      </div>
+    </div>
+    <div class="top-icons">
+      <div class="icon-btn" title="首页" onclick="showToast('首页')">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M4 11.5 L12 4.5 L20 11.5 V20 H14.5 V14.5 H9.5 V20 H4 Z" fill="#eaf6ff"/></svg>
+      </div>
+      <div class="icon-btn" title="设置" onclick="showToast('设置')">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M10.2 3.5 h3.6 l.4 2.1c.5.2 1 .4 1.4.8l2-1 1.8 3.1-1.7 1.4c.1.4.1.8.1 1.1s0 .8-.1 1.1l1.7 1.4-1.8 3.1-2-1c-.4.3-.9.6-1.4.8l-.4 2.1h-3.6l-.4-2.1c-.5-.2-1-.4-1.4-.8l-2 1-1.8-3.1 1.7-1.4c-.1-.4-.1-.8-.1-1.1s0-.8.1-1.1L4.6 9.5l1.8-3.1 2 1c.4-.3.9-.6 1.4-.8L10.2 3.5Z" fill="#eaf6ff"/><circle cx="12" cy="12" r="2.4" fill="#0a3d78"/></svg>
+      </div>
+      <div class="icon-btn" title="告警通知" onclick="showToast('告警通知')">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M12 3.2c.8 0 1.4.3 1.8.9l5.4 8.4c.8 1.3-.1 3-1.7 3H6.5c-1.6 0-2.5-1.7-1.7-3l5.4-8.4c.4-.6 1-.9 1.8-.9Z" fill="#eaf6ff"/><rect x="11.1" y="8.2" width="1.8" height="4.2" rx=".6" fill="#0a3d78"/><circle cx="12" cy="14.4" r="1" fill="#0a3d78"/></svg>
+        <span class="badge">65</span>
+      </div>
+      <div class="icon-btn avatar" title="个人中心" onclick="showToast('个人中心')">
+        <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="9" r="3.4" fill="#eaf6ff"/><path d="M5.5 19.2c1.6-3.2 4-4.6 6.5-4.6s4.9 1.4 6.5 4.6" stroke="#eaf6ff" stroke-width="2.2" stroke-linecap="round"/></svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= LEFT COLUMN ================= -->
+  <div class="left-col2">
+    <div class="site-panel sb-block">
+      <div class="r-head">
+        <span><span class="car">»</span><span class="title">站所信息</span></span>
+      </div>
+      <div class="site-card sb-card">
+        <div class="site-top">
+          <div class="site-icon-wrap">
+            <div class="site-holo" aria-hidden="true">
+              <svg viewBox="0 0 88 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="holoStroke" x1="0" y1="0" x2="88" y2="72" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#9ef7ff"/><stop offset="1" stop-color="#00e5ff"/>
+                  </linearGradient>
+                  <filter id="holoGlow" x="-30%" y="-30%" width="160%" height="160%">
+                    <feGaussianBlur stdDeviation="1.2" result="b"/>
+                    <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+                  </filter>
+                </defs>
+                <g stroke="url(#holoStroke)" stroke-width="1.35" filter="url(#holoGlow)" stroke-linejoin="round" stroke-linecap="round">
+                  <!-- tower -->
+                  <path d="M14 62 L22 10 L30 62" fill="none"/>
+                  <path d="M16 48 H28 M17 36 H27 M18.5 24 H25.5" opacity=".9"/>
+                  <path d="M10 18 H34 M12 14 H32" opacity=".85"/>
+                  <circle cx="22" cy="10" r="2.2" fill="#7ff5ff" stroke="none"/>
+                  <!-- wires -->
+                  <path d="M34 16 C48 10, 56 22, 58 30" opacity=".75"/>
+                  <path d="M34 20 C46 18, 54 28, 58 34" opacity=".55"/>
+                  <!-- transformer body -->
+                  <rect x="52" y="30" width="28" height="32" rx="2" fill="rgba(80,220,255,.08)"/>
+                  <path d="M52 38 H80 M52 46 H80 M52 54 H80" opacity=".7"/>
+                  <ellipse cx="66" cy="30" rx="14" ry="4" fill="rgba(80,220,255,.12)"/>
+                  <path d="M58 26 V22 M66 24 V18 M74 26 V22" opacity=".9"/>
+                  <circle cx="58" cy="20" r="1.6" fill="#7ff5ff" stroke="none"/>
+                  <circle cx="66" cy="16" r="1.6" fill="#7ff5ff" stroke="none"/>
+                  <circle cx="74" cy="20" r="1.6" fill="#7ff5ff" stroke="none"/>
+                  <!-- base -->
+                  <path d="M48 62 H84" opacity=".8"/>
+                  <path d="M6 62 H40" opacity=".8"/>
+                </g>
+              </svg>
+            </div>
+            <div class="site-name">清溪水利枢纽</div>
+          </div>
+          <div class="site-stats">
+            <div class="site-stat">
+              <div class="lbl">安全运行</div>
+              <div class="val">286<span class="unit">天</span></div>
+            </div>
+            <div class="site-stat">
+              <div class="lbl">投运日期</div>
+              <div class="date">2025-10-31</div>
+            </div>
+          </div>
+        </div>
+        <div class="site-divider"></div>
+        <div class="site-metrics">
+          <div class="site-metric">
+            <span class="micn"><i class="ph-duotone ph-thermometer"></i></span>
+            <div class="mrow"><span class="mlbl">温度</span><span class="mval">3℃</span></div>
+          </div>
+          <div class="site-metric">
+            <span class="micn"><i class="ph-duotone ph-drop"></i></span>
+            <div class="mrow"><span class="mlbl">湿度</span><span class="mval">71%</span></div>
+          </div>
+          <div class="site-metric">
+            <span class="micn"><i class="ph-duotone ph-wind"></i></span>
+            <div class="mrow"><span class="mlbl">风速</span><span class="mval">2.5m/s</span></div>
+          </div>
+          <div class="site-metric">
+            <span class="micn"><i class="ph-duotone ph-cloud-rain"></i></span>
+            <div class="mrow"><span class="mlbl">雨量</span><span class="mval">0</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="op-panel sb-block">
+      <div class="r-head">
+        <span><span class="car">»</span><span class="title">运行工况</span></span>
+        <div class="drop-btn" onclick="showToast('切换机组')">2号机组 <span>▾</span></div>
+      </div>
+      <div class="sb-card">
+        <div class="phase-row">
+          <div class="phase-card">
+            <div class="phase-title">2号机组推力轴承</div>
+            <div class="phase-item"><span>轴承温度</span><b>58 ℃</b></div>
+            <div class="phase-item"><span>冷却水温</span><b>52 ℃</b></div>
+            <div class="phase-item"><span>定子温度</span><b class="hl">68 ℃</b></div>
+          </div>
+          <div class="phase-card">
+            <div class="phase-title">2号机组上导轴承</div>
+            <div class="phase-item"><span>轴承温度</span><b>58 ℃</b></div>
+            <div class="phase-item"><span>冷却水温</span><b>51 ℃</b></div>
+            <div class="phase-item"><span>定子温度</span><b class="hl">70 ℃</b></div>
+          </div>
+          <div class="phase-card">
+            <div class="phase-title">2号机组下导轴承</div>
+            <div class="phase-item"><span>轴承温度</span><b>59 ℃</b></div>
+            <div class="phase-item"><span>冷却水温</span><b>55 ℃</b></div>
+            <div class="phase-item"><span>定子温度</span><b class="hl">67 ℃</b></div>
+          </div>
+        </div>
+        <div class="chart-head">
+          <span>单位：A</span>
+          <div class="legend">
+            <span><i style="background:#e6d695"></i>有功</span>
+            <span><i style="background:#5bd193"></i>流量</span>
+            <span><i style="background:#e05545"></i>水头</span>
+          </div>
+          <div class="drop-btn small" onclick="showToast('切换侧别')">发电工况 <span>▾</span></div>
+        </div>
+        <div id="currentChart"></div>
+      </div>
+    </div>
+
+    <div class="iot-panel sb-block">
+      <div class="r-head">
+        <span><span class="car">»</span><span class="title">物联感知设备</span></span>
+      </div>
+      <div class="sb-card">
+        <div class="iot-body">
+          <div class="iot-item">
+            <div class="iot-ico"><i class="ph-duotone ph-broadcast"></i></div>
+            <div><div class="iot-val">0/136</div><div class="iot-lbl">动环 · 在线/总数</div></div>
+          </div>
+          <div class="iot-item">
+            <div class="iot-ico fire"><i class="ph-duotone ph-fire-extinguisher"></i></div>
+            <div><div class="iot-val">0/96</div><div class="iot-lbl">消防 · 在线/总数</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= TOP RIGHT LAYER PANEL ================= -->
+  <div class="layer-panel panel">
+    <div class="layer-row" onclick="toggleLayer(this)"><div class="l"><span class="chk"></span>视频</div><span class="layer-ico"><i class="ph-duotone ph-video-camera"></i></span></div>
+    <div class="layer-row" onclick="toggleLayer(this)"><div class="l"><span class="chk"></span>动环</div><span class="layer-ico"><i class="ph-duotone ph-broadcast"></i></span></div>
+    <div class="layer-row" onclick="toggleLayer(this)"><div class="l"><span class="chk"></span>消防</div><span class="layer-ico"><i class="ph-duotone ph-flame"></i></span></div>
+    <div class="layer-row" onclick="toggleLayer(this)"><div class="l"><span class="chk"></span>安防</div><span class="layer-ico"><i class="ph-duotone ph-shield-check"></i></span></div>
+    <div class="layer-row" onclick="toggleLayer(this)"><div class="l"><span class="chk"></span>在线监测</div><span class="layer-ico"><i class="ph-duotone ph-monitor"></i></span></div>
+  </div>
+
+  <!-- ================= RIGHT COLUMN ================= -->
+  <div class="right-col2">
+    <!-- 隐蔽工程 -->
+    <div class="hide-eng-panel sb-block">
+      <div class="r-head">
+        <span><span class="car">»</span><span class="title">隐蔽工程</span></span>
+      </div>
+      <div class="sb-card">
+        <div class="r-sub"><span class="slash">//</span>管线信息</div>
+        <div class="cable-list sb-card-scroll">
+          <div class="cable-card">
+            <div class="cable-hd">
+              <div class="cable-ico-svg" aria-hidden="true"><i class="ph-duotone ph-lightning"></i></div>
+              <div class="cable-title">排水管</div>
+            </div>
+            <div class="cable-sec">
+              <div class="cable-tag">
+                <i class="sq"></i>交流
+                <span>Ⅰ级：<b>0</b></span>
+                <span>Ⅱ级：<b>36</b></span>
+                <span>Ⅲ级：<b>250</b></span>
+              </div>
+              <div class="cable-metrics">
+                <div class="m">长度：<b>12.16</b><span class="u">km</span></div>
+                <div class="m">数量：<b>286</b><span class="u">条</span></div>
+              </div>
+            </div>
+            <div class="cable-sec">
+              <div class="cable-tag"><i class="sq"></i>直流</div>
+              <div class="cable-metrics">
+                <div class="m">长度：<b>7.44</b><span class="u">km</span></div>
+                <div class="m">数量：<b>47</b><span class="u">条</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="cable-card">
+            <div class="cable-hd">
+              <div class="cable-ico-svg" aria-hidden="true"><i class="ph-duotone ph-circuitry"></i></div>
+              <div class="cable-title">监测管</div>
+            </div>
+            <div class="cable-sec">
+              <div class="cable-metrics" style="padding-left:0">
+                <div class="m">长度：<b>23.68</b><span class="u">km</span></div>
+                <div class="m">数量：<b>1174</b><span class="u">条</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 地下感知终端 -->
+    <div class="uterm-panel sb-block">
+      <div class="r-head">
+        <span><span class="car">»</span><span class="title">地下感知终端</span></span>
+      </div>
+      <div class="sb-card">
+        <div class="uterm-body">
+          <div class="uterm-left">
+            <div class="uterm-radar"><div id="termRing"></div></div>
+            <div class="uterm-total">
+              <div class="num">0 / 42</div>
+              <div class="lbl">终端总数</div>
+            </div>
+            <div class="uterm-online">
+              <div id="onlineRing"></div>
+              <div class="online-lbl">在线率<b>0.0%</b></div>
+            </div>
+          </div>
+          <div class="uterm-lists">
+            <div class="usec-block">
+              <div class="usec-title">坝体渗流</div>
+              <div class="usec-row">
+                <span class="uico"><i class="ph-duotone ph-thermometer-hot"></i></span>
+                <div class="utxt">
+                  <div class="uname">渗压计</div>
+                  <div class="uval">在线数/总数：<b>0/14</b></div>
+                </div>
+              </div>
+            </div>
+            <div class="usec-block">
+              <div class="usec-title">廊道环境</div>
+              <div class="usec-row">
+                <span class="uico water"><i class="ph-duotone ph-drop"></i></span>
+                <div class="utxt">
+                  <div class="uname">水浸</div>
+                  <div class="uval">在线数/总数：<b>0/26</b></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 告警统计 -->
+    <div class="astat-panel sb-block">
+      <div class="r-head">
+        <span><span class="car">»</span><span class="title">告警统计</span></span>
+        <span class="more" onclick="showToast('查看更多告警')">更多 ›</span>
+      </div>
+      <div class="sb-card astat-body">
+        <div class="alarm-cards">
+          <div class="acard gen"><div class="top"><span class="circ"><i class="ph-duotone ph-bell-ringing"></i></span>一般告警</div><div class="num" id="numGen">1</div></div>
+          <div class="acard sev"><div class="top"><span class="circ"><i class="ph-fill ph-warning"></i></span>严重告警</div><div class="num" id="numSev">65</div></div>
+          <div class="acard urg"><div class="top"><span class="circ"><i class="ph-fill ph-warning-octagon"></i></span>危急告警</div><div class="num" id="numUrg">0</div></div>
+        </div>
+        <div id="alarmBars"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= FLOATING VERTICAL TOOLS ================= -->
+  <div class="float-tools">
+    <div class="ftool" onclick="showToast('平移视角')"><i class="ph-duotone ph-hand-grabbing"></i><span class="tip">平移</span></div>
+    <div class="ftool" onclick="showToast('视角已刷新')"><i class="ph-duotone ph-arrows-clockwise"></i><span class="tip">刷新</span></div>
+    <div class="ftool" onclick="showToast('搜索定位')"><i class="ph-duotone ph-magnifying-glass"></i><span class="tip">搜索</span></div>
+    <div class="ftool" onclick="showToast('标记点位')"><i class="ph-duotone ph-map-pin"></i><span class="tip">标记</span></div>
+    <div class="ftool" onclick="showToast('测量工具')"><i class="ph-duotone ph-ruler"></i><span class="tip">测量</span></div>
+    <div class="ftool" onclick="showToast('自由旋转')"><i class="ph-duotone ph-arrows-out"></i><span class="tip">旋转</span></div>
+    <div class="ftool" onclick="showToast('俯视 / 透视切换')"><i class="ph-duotone ph-eye"></i><span class="tip">视角</span></div>
+    <div class="ftool" onclick="showToast('已切换 3D 模式')"><i class="ph-duotone ph-cube"></i><span class="tip">三维</span></div>
+    <div class="ftool" onclick="showToast('收起工具栏')"><i class="ph-duotone ph-caret-down"></i><span class="tip">收起</span></div>
+  </div>
+
+  <!-- ================= BOTTOM NAV ================= -->
+  <div class="bottombar">
+    <div class="nav-item" onclick="showToast('隐蔽工程')"><span class="ico"><i class="ph-duotone ph-buildings"></i></span>隐蔽工程</div>
+    <div class="nav-item" onclick="showToast('作业管控')"><span class="ico"><i class="ph-duotone ph-clipboard-text"></i></span>作业管控</div>
+    <div class="nav-item" onclick="showToast('立体巡视')"><span class="ico"><i class="ph-duotone ph-cube-transparent"></i></span>立体巡视</div>
+    <div class="nav-home" onclick="showToast('返回首页')"><i class="ph-fill ph-house"></i></div>
+    <div class="nav-item" onclick="showToast('模拟演练')"><span class="ico"><i class="ph-duotone ph-desktop"></i></span>模拟演练</div>
+    <div class="nav-item" onclick="showToast('资料管理')"><span class="ico"><i class="ph-duotone ph-folder-open"></i></span>资料管理</div>
+    <div class="nav-item" onclick="showToast('辅助决策')"><span class="ico"><i class="ph-duotone ph-lightbulb"></i></span>辅助决策</div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+</div>
+
+<script>
+  // 设备树数据（来自 新建 文本文档.json，按 deviceType 分三类）
+  window.DEVICE_TREE = [
+  {"label":"#1泵站区域","deviceId":"EQ-001","deviceType":"水工设备","threeMeshName":"main_transformer_area_01","cameraChannel":"","stationArea":"大坝坝区","children":[
+    {"label":"1号水轮机组","deviceId":"EQ-001-01","deviceType":"水工设备","threeMeshName":"transformer_01","cameraChannel":"","stationArea":"大坝坝区","children":[]},
+    {"label":"1号泄洪闸","deviceId":"EQ-001-02","deviceType":"水工设备","threeMeshName":"disconnect_switch_high_01","cameraChannel":"","stationArea":"大坝坝区","children":[]},
+    {"label":"2号泄洪闸","deviceId":"EQ-001-03","deviceType":"水工设备","threeMeshName":"breaker_low_01","cameraChannel":"","stationArea":"大坝坝区","children":[]},
+    {"label":"检修闸门","deviceId":"EQ-001-04","deviceType":"水工设备","threeMeshName":"ground_switch_neutral_01","cameraChannel":"","stationArea":"大坝坝区","children":[]}
+  ]},
+  {"label":"进水口系统","deviceId":"EQ-002","deviceType":"水工设备","threeMeshName":"high_voltage_incoming_cabinet_area","cameraChannel":"","stationArea":"进水口区域","children":[
+    {"label":"进口事故闸门","deviceId":"EQ-002-01","deviceType":"水工设备","threeMeshName":"incoming_breaker","cameraChannel":"","stationArea":"进水口区域","children":[]},
+    {"label":"拦污栅","deviceId":"EQ-002-02","deviceType":"水工设备","threeMeshName":"up_incoming_disconnect","cameraChannel":"","stationArea":"进水口区域","children":[]},
+    {"label":"清污机","deviceId":"EQ-002-03","deviceType":"水工设备","threeMeshName":"down_incoming_disconnect","cameraChannel":"","stationArea":"进水口区域","children":[]},
+    {"label":"进口水位计、流量计","deviceId":"EQ-002-04","deviceType":"水工设备","threeMeshName":"incoming_ct_pt","cameraChannel":"","stationArea":"进水口区域","children":[]}
+  ]},
+  {"label":"输水系统","deviceId":"EQ-003","deviceType":"水工设备","threeMeshName":"busbar_area","cameraChannel":"","stationArea":"输水洞区域","children":[
+    {"label":"1号输水洞","deviceId":"EQ-003-01","deviceType":"水工设备","threeMeshName":"busbar_section_one","cameraChannel":"","stationArea":"输水洞区域","children":[]},
+    {"label":"2号输水洞","deviceId":"EQ-003-02","deviceType":"水工设备","threeMeshName":"busbar_section_two","cameraChannel":"","stationArea":"输水洞区域","children":[]},
+    {"label":"连通阀、检修阀","deviceId":"EQ-003-03","deviceType":"水工设备","threeMeshName":"bus_tie_equipment","cameraChannel":"","stationArea":"输水洞区域","children":[]}
+  ]},
+  {"label":"尾水系统","deviceId":"EQ-004","deviceType":"水工设备","threeMeshName":"feed_out_cabinet_area","cameraChannel":"","stationArea":"主厂房","children":[
+    {"label":"1号尾水闸","deviceId":"EQ-004-01","deviceType":"水工设备","threeMeshName":"kv10_out_cabinet_01","cameraChannel":"","stationArea":"主厂房","children":[]},
+    {"label":"2号尾水闸","deviceId":"EQ-004-02","deviceType":"水工设备","threeMeshName":"kv10_out_cabinet_02","cameraChannel":"","stationArea":"主厂房","children":[]},
+    {"label":"生态泄放阀","deviceId":"EQ-004-03","deviceType":"水工设备","threeMeshName":"capacitor_compensate_cabinet","cameraChannel":"","stationArea":"渗漏集水井","children":[]}
+  ]},
+  {"label":"安全监测","deviceId":"EQ-005","deviceType":"水工设备","threeMeshName":"lightning_ground_group","cameraChannel":"","stationArea":"枢纽户外全域","children":[
+    {"label":"大坝避雷设施","deviceId":"EQ-005-01","deviceType":"水工设备","threeMeshName":"lightning_rod_outdoor","cameraChannel":"","stationArea":"枢纽户外全域","children":[]},
+    {"label":"坝基监测网","deviceId":"EQ-005-02","deviceType":"水工设备","threeMeshName":"under_grounding_grid","cameraChannel":"","stationArea":"枢纽户外全域","children":[]},
+    {"label":"渗压计组","deviceId":"EQ-005-03","deviceType":"水工设备","threeMeshName":"zno_surge_arrestor","cameraChannel":"","stationArea":"枢纽户外全域","children":[]}
+  ]},
+  {"label":"自动化测控","deviceId":"AF-001","deviceType":"辅助设备","threeMeshName":"measure_control_device_area","cameraChannel":"","stationArea":"中控室","children":[
+    {"label":"闸门现地控制单元","deviceId":"AF-001-01","deviceType":"辅助设备","threeMeshName":"protect_control_unit","cameraChannel":"","stationArea":"中控室","children":[]},
+    {"label":"水情遥测终端","deviceId":"AF-001-02","deviceType":"辅助设备","threeMeshName":"telecontrol_comm_device","cameraChannel":"","stationArea":"中控室","children":[]},
+    {"label":"水量计量柜","deviceId":"AF-001-03","deviceType":"辅助设备","threeMeshName":"electric_meter_cabinet","cameraChannel":"","stationArea":"中控室","children":[]},
+    {"label":"事故记录装置","deviceId":"AF-001-04","deviceType":"辅助设备","threeMeshName":"fault_recorder_device","cameraChannel":"","stationArea":"中控室","children":[]}
+  ]},
+  {"label":"厂用电系统","deviceId":"AF-002","deviceType":"辅助设备","threeMeshName":"station_power_supply_area","cameraChannel":"","stationArea":"电源室","children":[
+    {"label":"直流电源蓄电池组","deviceId":"AF-002-01","deviceType":"辅助设备","threeMeshName":"dc_battery_group","cameraChannel":"","stationArea":"电源室","children":[]},
+    {"label":"UPS不间断电源","deviceId":"AF-002-02","deviceType":"辅助设备","threeMeshName":"ups_power_device","cameraChannel":"","stationArea":"电源室","children":[]},
+    {"label":"厂用低压配电柜","deviceId":"AF-002-03","deviceType":"辅助设备","threeMeshName":"low_voltage_power_cabinet","cameraChannel":"","stationArea":"电源室","children":[]}
+  ]},
+  {"label":"水环境监测","deviceId":"AF-003","deviceType":"辅助设备","threeMeshName":"env_sensor_group","cameraChannel":"","stationArea":"厂房区域","children":[
+    {"label":"廊道温湿度传感器","deviceId":"AF-003-01","deviceType":"辅助设备","threeMeshName":"temp_humidity_sensor","cameraChannel":"","stationArea":"厂房区域","children":[]},
+    {"label":"廊道烟感探测器","deviceId":"AF-003-02","deviceType":"辅助设备","threeMeshName":"smoke_detector","cameraChannel":"","stationArea":"厂房区域","children":[]},
+    {"label":"集水井水位计","deviceId":"AF-003-03","deviceType":"辅助设备","threeMeshName":"water_leak_sensor","cameraChannel":"","stationArea":"灌浆廊道","children":[]},
+    {"label":"廊道风机、除湿机","deviceId":"AF-003-04","deviceType":"辅助设备","threeMeshName":"fan_dehumidifier","cameraChannel":"","stationArea":"渗漏集水井","children":[]}
+  ]},
+  {"label":"安防附属设备","deviceId":"AF-004","deviceType":"辅助设备","threeMeshName":"security_aux_device","cameraChannel":"","stationArea":"枢纽全域","children":[
+    {"label":"门禁控制器","deviceId":"AF-004-01","deviceType":"辅助设备","threeMeshName":"access_control_device","cameraChannel":"","stationArea":"中控室入口","children":[]},
+    {"label":"声光报警器","deviceId":"AF-004-02","deviceType":"辅助设备","threeMeshName":"sound_light_alarm","cameraChannel":"","stationArea":"坝面区域","children":[]},
+    {"label":"红外入侵探测器","deviceId":"AF-004-03","deviceType":"辅助设备","threeMeshName":"infrared_alarm_sensor","cameraChannel":"","stationArea":"围墙周界","children":[]}
+  ]},
+  {"label":"坝区视频监控","deviceId":"CAM-001","deviceType":"监控摄像头","threeMeshName":"camera_group_outdoor_high_volt","cameraChannel":"","stationArea":"大坝坝区","children":[
+    {"label":"1号机组球机","deviceId":"CAM-001-01","deviceType":"监控摄像头","threeMeshName":"ptz_cam_transformer01","cameraChannel":"rtsp://192.168.1.101:554/stream","stationArea":"大坝坝区","children":[]},
+    {"label":"进水口枪机","deviceId":"CAM-001-02","deviceType":"监控摄像头","threeMeshName":"gun_cam_incoming_interval","cameraChannel":"rtsp://192.168.1.102:554/stream","stationArea":"进水口区域","children":[]},
+    {"label":"输水洞全景摄像头","deviceId":"CAM-001-03","deviceType":"监控摄像头","threeMeshName":"panorama_cam_busbar","cameraChannel":"rtsp://192.168.1.103:554/stream","stationArea":"输水洞区域","children":[]}
+  ]},
+  {"label":"厂房室内监控","deviceId":"CAM-002","deviceType":"监控摄像头","threeMeshName":"camera_high_voltage_room","cameraChannel":"","stationArea":"主厂房","children":[
+    {"label":"主厂房全景枪机","deviceId":"CAM-002-01","deviceType":"监控摄像头","threeMeshName":"gun_cam_kv10_room","cameraChannel":"rtsp://192.168.1.104:554/stream","stationArea":"主厂房","children":[]},
+    {"label":"机组层通道半球","deviceId":"CAM-002-02","deviceType":"监控摄像头","threeMeshName":"dome_cabinet_passage","cameraChannel":"rtsp://192.168.1.105:554/stream","stationArea":"主厂房","children":[]},
+    {"label":"集水井监控探头","deviceId":"CAM-002-03","deviceType":"监控摄像头","threeMeshName":"cam_capacitor_room","cameraChannel":"rtsp://192.168.1.106:554/stream","stationArea":"渗漏集水井","children":[]}
+  ]},
+  {"label":"中控室、二次设备间","deviceId":"CAM-003","deviceType":"监控摄像头","threeMeshName":"camera_secondary_device_room","cameraChannel":"","stationArea":"中控室","children":[
+    {"label":"中控室摄像头","deviceId":"CAM-003-01","deviceType":"监控摄像头","threeMeshName":"cam_protect_device_room","cameraChannel":"rtsp://192.168.1.107:554/stream","stationArea":"中控室","children":[]},
+    {"label":"电源室监控","deviceId":"CAM-003-02","deviceType":"监控摄像头","threeMeshName":"cam_dc_battery_room","cameraChannel":"rtsp://192.168.1.108:554/stream","stationArea":"电源室","children":[]},
+    {"label":"中控操作台摄像","deviceId":"CAM-003-03","deviceType":"监控摄像头","threeMeshName":"cam_main_control_desk","cameraChannel":"rtsp://192.168.1.109:554/stream","stationArea":"主控室","children":[]}
+  ]},
+  {"label":"枢纽周界","deviceId":"CAM-004","deviceType":"监控摄像头","threeMeshName":"camera_station_perimeter","cameraChannel":"","stationArea":"围墙周界","children":[
+    {"label":"枢纽大门摄像头","deviceId":"CAM-004-01","deviceType":"监控摄像头","threeMeshName":"cam_gate_entrance","cameraChannel":"rtsp://192.168.1.110:554/stream","stationArea":"枢纽大门","children":[]},
+    {"label":"围墙周界球机","deviceId":"CAM-004-02","deviceType":"监控摄像头","threeMeshName":"ptz_cam_wall_perimeter","cameraChannel":"rtsp://192.168.1.111:554/stream","stationArea":"围墙周界","children":[]},
+    {"label":"廊道监测相机","deviceId":"CAM-004-03","deviceType":"监控摄像头","threeMeshName":"cam_underground_cable_trench","cameraChannel":"rtsp://192.168.1.112:554/stream","stationArea":"灌浆廊道","children":[]}
+  ]}
+];
+</script>
+<script>
+  // ---------- clock ----------
+  const weekdays = ['星期日','星期一','星期二','星期三','星期四','星期五','星期六'];
+  function pad(n){ return n<10 ? '0'+n : n; }
+  function tick(){
+    const now = new Date();
+    document.getElementById('weekday').textContent = weekdays[now.getDay()];
+    document.getElementById('clock').textContent =
+      now.getFullYear()+'-'+pad(now.getMonth()+1)+'-'+pad(now.getDate())+' '+
+      pad(now.getHours())+':'+pad(now.getMinutes())+':'+pad(now.getSeconds());
+  }
+  tick(); setInterval(tick, 1000);
+
+  // ---------- toast ----------
+  let toastTimer;
+  function showToast(msg){
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(()=> t.classList.remove('show'), 1800);
+  }
+
+  // ---------- tabs ----------
+  function switchTab(which){
+    document.getElementById('tabArea').classList.toggle('active', which==='area');
+    document.getElementById('tabType').classList.toggle('active', which==='type');
+    showToast(which==='area' ? '已切换到「区域」视图' : '已切换到「设备类型」视图');
+  }
+
+  // ---------- 视频类：三类树菜单 ----------
+  const CAT_TYPES = ['水工设备', '辅助设备', '监控摄像头'];
+  let currentCategory = '水工设备';
+  let deviceTreeData = Array.isArray(window.DEVICE_TREE) ? window.DEVICE_TREE : [];
+  const checkedMap = Object.create(null); // deviceId -> boolean
+
+  function toggleCatMenu(e){
+    e.stopPropagation();
+    document.getElementById('catDrop').classList.toggle('open');
+  }
+  document.addEventListener('click', ()=>{
+    const drop = document.getElementById('catDrop');
+    if(drop) drop.classList.remove('open');
+  });
+
+  function selectCategory(e, type){
+    e.stopPropagation();
+    currentCategory = type;
+    document.getElementById('catDropLabel').textContent = type;
+    document.getElementById('catDrop').classList.remove('open');
+    document.querySelectorAll('#catMenu .cat-menu-item').forEach(el=>{
+      el.classList.toggle('active', el.dataset.type === type);
+    });
+    renderCategoryTree();
+    showToast('已切换：' + type);
+  }
+
+  function getCategoryTree(type){
+    return (deviceTreeData || []).filter(n => n.deviceType === type);
+  }
+
+  function escapeHtml(s){
+    return String(s == null ? '' : s)
+      .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+      .replace(/"/g,'&quot;');
+  }
+
+  function nodeHasChildren(node){
+    return node.children && node.children.length > 0;
+  }
+
+  function collectIds(node, out){
+    out.push(node.deviceId);
+    (node.children || []).forEach(c => collectIds(c, out));
+    return out;
+  }
+
+  function setCheckedDeep(node, on){
+    checkedMap[node.deviceId] = !!on;
+    (node.children || []).forEach(c => setCheckedDeep(c, on));
+  }
+
+  function getCheckState(node){
+    if(!nodeHasChildren(node)){
+      return checkedMap[node.deviceId] ? 'on' : '';
+    }
+    let on = 0, total = 0;
+    (function walk(n){
+      if(!nodeHasChildren(n)){
+        total++;
+        if(checkedMap[n.deviceId]) on++;
+        return;
+      }
+      (n.children || []).forEach(walk);
+    })(node);
+    if(total === 0) return checkedMap[node.deviceId] ? 'on' : '';
+    if(on === 0) return '';
+    if(on === total) return 'on';
+    return 'half';
+  }
+
+  function buildTreeHtml(nodes, depth){
+    return nodes.map(node => {
+      const has = nodeHasChildren(node);
+      const st = getCheckState(node);
+      const chkMark = st === 'on' ? '✓' : (st === 'half' ? '–' : '');
+      const idAttr = encodeURIComponent(node.deviceId);
+      return `
+        <div class="tree-node ${has ? 'open' : ''}" data-id="${idAttr}" data-label="${escapeHtml(node.label)}">
+          <div class="tree-row" style="padding-left:${10 + depth * 2}px">
+            <span class="tree-toggle ${has ? '' : 'leaf'}" onclick="toggleTreeNode(event, this)">▸</span>
+            <span class="tree-chk ${st}" onclick="toggleTreeCheck(event, this)" title="勾选">${chkMark}</span>
+            <span class="tree-label" onclick="onTreeLabelClick(event, this)" title="${escapeHtml(node.label)}">${escapeHtml(node.label)}</span>
+          </div>
+          ${has ? `<div class="tree-children">${buildTreeHtml(node.children, depth + 1)}</div>` : ''}
+        </div>`;
+    }).join('');
+  }
+
+  function findNodeById(nodes, id){
+    for(const n of nodes || []){
+      if(n.deviceId === id) return n;
+      const hit = findNodeById(n.children, id);
+      if(hit) return hit;
+    }
+    return null;
+  }
+
+  function renderCategoryTree(keyword){
+    const panel = document.getElementById('catTreePanel');
+    if(!panel) return;
+    let nodes = getCategoryTree(currentCategory);
+    const kw = (keyword || '').trim().toLowerCase();
+    if(kw){
+      nodes = filterNodes(nodes, kw);
+    }
+    if(!nodes.length){
+      panel.innerHTML = `<div class="tree-empty">${deviceTreeData.length ? '暂无匹配项' : '未加载到设备数据'}</div>`;
+      return;
+    }
+    panel.innerHTML = buildTreeHtml(nodes, 0);
+  }
+
+  function filterNodes(nodes, kw){
+    const out = [];
+    for(const n of nodes){
+      const childHits = filterNodes(n.children || [], kw);
+      const selfHit = (n.label || '').toLowerCase().includes(kw) || (n.deviceId || '').toLowerCase().includes(kw);
+      if(selfHit || childHits.length){
+        out.push(Object.assign({}, n, { children: selfHit ? (n.children || []) : childHits }));
+      }
+    }
+    return out;
+  }
+
+  function filterTree(keyword){
+    renderCategoryTree(keyword);
+  }
+  function filterTreeMenu(keyword){ filterTree(keyword); }
+
+  function openTreePanel(){
+    const wrap = document.querySelector('.search-wrap');
+    if(wrap) wrap.classList.add('tree-open');
+  }
+  function closeTreePanel(){
+    const wrap = document.querySelector('.search-wrap');
+    if(wrap) wrap.classList.remove('tree-open');
+  }
+  function onSearchClick(e){
+    if(e) e.stopPropagation();
+    const wrap = document.querySelector('.search-wrap');
+    if(!wrap) return;
+    const willOpen = !wrap.classList.contains('tree-open');
+    wrap.classList.toggle('tree-open');
+    filterTreeMenu(document.getElementById('treeSearch').value);
+    if(willOpen){
+      const input = document.getElementById('treeSearch');
+      if(input) input.focus();
+    }
+  }
+  document.addEventListener('click', (e)=>{
+    const wrap = document.querySelector('.search-wrap');
+    if(!wrap || !wrap.classList.contains('tree-open')) return;
+    if(wrap.contains(e.target)) return;
+    closeTreePanel();
+  });
+
+  function toggleTreeNode(e, el){
+    e.stopPropagation();
+    const node = el.closest('.tree-node');
+    if(!node || el.classList.contains('leaf')) return;
+    node.classList.toggle('open');
+  }
+
+  function toggleTreeCheck(e, el){
+    e.stopPropagation();
+    const wrap = el.closest('.tree-node');
+    if(!wrap) return;
+    const id = decodeURIComponent(wrap.dataset.id);
+    const rootNodes = getCategoryTree(currentCategory);
+    const node = findNodeById(rootNodes, id) || findNodeById(deviceTreeData, id);
+    if(!node) return;
+    const st = getCheckState(node);
+    const next = st !== 'on';
+    setCheckedDeep(node, next);
+    const kw = document.getElementById('treeSearch').value;
+    renderCategoryTree(kw);
+    const ids = collectIds(node, []);
+    showToast((next ? '已勾选 ' : '已取消 ') + node.label + (ids.length > 1 ? `（${ids.length}项）` : ''));
+  }
+
+  function onTreeLabelClick(e, el){
+    e.stopPropagation();
+    const wrap = el.closest('.tree-node');
+    if(!wrap) return;
+    const id = decodeURIComponent(wrap.dataset.id);
+    const node = findNodeById(deviceTreeData, id);
+    if(!node) return;
+    if(nodeHasChildren(node)){
+      wrap.classList.toggle('open');
+    } else {
+      showToast('定位：' + node.label);
+    }
+  }
+
+  async function initDeviceTree(){
+    if(!deviceTreeData.length){
+      const urls = ['device-tree.json', encodeURI('新建 文本文档.json')];
+      for(const u of urls){
+        try{
+          const r = await fetch(u);
+          if(r.ok){
+            deviceTreeData = await r.json();
+            window.DEVICE_TREE = deviceTreeData;
+            break;
+          }
+        }catch(err){ /* file:// 可能失败，依赖 device-tree.js */ }
+      }
+    }
+    renderCategoryTree();
+  }
+  initDeviceTree();
+
+  // ---------- layer checkboxes ----------
+  function toggleLayer(row){
+    const chk = row.querySelector('.chk');
+    chk.classList.toggle('on');
+    chk.textContent = chk.classList.contains('on') ? '✓' : '';
+    showToast(row.querySelector('.l').textContent.trim() + (chk.classList.contains('on') ? ' 已开启' : ' 已关闭'));
+  }
+
+  // ---------- ECharts: 发电工况运行参数 ----------
+  const currentChart = echarts.init(document.getElementById('currentChart'));
+  (function initCurrentChart(){
+    const COLOR_IA = '#e6d695';
+    const COLOR_IB = '#5bd193';
+    const COLOR_IC = '#e05545';
+    const start = new Date('2026-04-09T11:00:00').getTime();
+    const end = new Date('2026-05-17T07:00:00').getTime();
+    const n = 96;
+    const times = [];
+    const ia = [], ib = [], ic = [];
+    let a = 85.2, b = 84.6, c = 85.8;
+    for(let i = 0; i < n; i++){
+      const t = start + (end - start) * (i / (n - 1));
+      times.push(t);
+      // 高频小幅波动，贴近截图 83~87 区间
+      a += Math.sin(i * 0.55) * 0.42 + Math.cos(i * 1.3) * 0.28 + (Math.random() - 0.5) * 0.55;
+      b += Math.sin(i * 0.48 + 1.2) * 0.4 + Math.cos(i * 1.15) * 0.3 + (Math.random() - 0.5) * 0.55;
+      c += Math.sin(i * 0.62 + 2.1) * 0.38 + Math.cos(i * 1.4) * 0.26 + (Math.random() - 0.5) * 0.55;
+      a = Math.min(86.85, Math.max(83.15, a));
+      b = Math.min(86.85, Math.max(83.15, b));
+      c = Math.min(86.85, Math.max(83.15, c));
+      ia.push(+a.toFixed(2));
+      ib.push(+b.toFixed(2));
+      ic.push(+c.toFixed(2));
+    }
+    const lastIdx = n - 1;
+    const lastTime = times[lastIdx];
+    const axisLabelColor = 'rgba(220,236,247,.88)';
+    const splitColor = 'rgba(140,190,230,.12)';
+
+    function seriesOpt(name, color, data){
+      return {
+        name,
+        type: 'line',
+        smooth: 0.35,
+        showSymbol: true,
+        symbol: 'circle',
+        symbolSize: (val, params) => params.dataIndex === lastIdx ? 7 : 0,
+        itemStyle: { color, borderColor: '#fff', borderWidth: 0 },
+        lineStyle: { width: 2, color, shadowBlur: 4, shadowColor: color + '66' },
+        data,
+        markLine: name === '有功' ? {
+          silent: true,
+          symbol: 'none',
+          label: { show: false },
+          lineStyle: { color: 'rgba(255,255,255,.75)', type: 'dashed', width: 1 },
+          data: [{ xAxis: lastTime }]
+        } : undefined
+      };
+    }
+
+    currentChart.setOption({
+      animation: true,
+      animationDuration: 800,
+      tooltip: {
+        trigger: 'axis',
+        backgroundColor: 'rgba(8,28,48,.92)',
+        borderColor: 'rgba(120,190,255,.4)',
+        textStyle: { color: '#eaf6ff', fontSize: 12 },
+        axisPointer: { type: 'line', lineStyle: { color: 'rgba(180,220,255,.35)' } }
+      },
+      legend: { show: false },
+      grid: { left: 28, right: 6, top: 4, bottom: 22, containLabel: false },
+      xAxis: {
+        type: 'time',
+        boundaryGap: false,
+        axisLine: { lineStyle: { color: 'rgba(180,210,230,.45)' } },
+        axisTick: { show: false },
+        axisLabel: {
+          color: axisLabelColor,
+          fontSize: 9,
+          hideOverlap: true,
+          margin: 6,
+          formatter: function(val){
+            const d = new Date(val);
+            const p = n => (n < 10 ? '0' : '') + n;
+            return p(d.getMonth()+1) + '-' + p(d.getDate()) + '\n' + p(d.getHours()) + ':' + p(d.getMinutes());
+          }
+        },
+        splitLine: { show: true, lineStyle: { color: splitColor, type: 'solid' } }
+      },
+      yAxis: {
+        type: 'value',
+        min: 83,
+        max: 87,
+        interval: 1,
+        axisLine: { show: true, lineStyle: { color: 'rgba(180,210,230,.45)' } },
+        axisTick: { show: false },
+        axisLabel: { color: axisLabelColor, fontSize: 10, margin: 4 },
+        splitLine: { show: true, lineStyle: { color: splitColor } }
+      },
+      series: [
+        seriesOpt('有功', COLOR_IA, times.map((t,i)=>[t, ia[i]])),
+        seriesOpt('流量', COLOR_IB, times.map((t,i)=>[t, ib[i]])),
+        seriesOpt('水头', COLOR_IC, times.map((t,i)=>[t, ic[i]]))
+      ]
+    });
+  })();
+
+  // ---------- ECharts: 地下感知终端 + 告警条形图 ----------
+  const termRing = echarts.init(document.getElementById('termRing'));
+  termRing.setOption({
+    series:[{
+      type:'gauge',
+      radius:'95%',
+      startAngle:90,
+      endAngle:-270,
+      min:0, max:100,
+      pointer:{ show:false },
+      progress:{ show:true, overlap:false, roundCap:true, clip:false,
+        itemStyle:{ color:{ type:'linear', x:0,y:0,x2:1,y2:1,
+          colorStops:[{offset:0,color:'#7ff5ff'},{offset:1,color:'#1a7fd0'}] } } },
+      axisLine:{ lineStyle:{ width:5, color:[[1,'rgba(80,160,220,.18)']] } },
+      splitLine:{ show:false }, axisTick:{ show:false }, axisLabel:{ show:false },
+      detail:{ show:false },
+      data:[{ value: 62 }]
+    },{
+      type:'pie',
+      radius:['0%','42%'],
+      silent:true,
+      label:{ show:false },
+      data:[{ value:1, itemStyle:{
+        color:{ type:'radial', x:0.4,y:0.35,r:0.7,
+          colorStops:[{offset:0,color:'#7fd6ff'},{offset:1,color:'#0f4e8f'}] }
+      }}]
+    }],
+    graphic:[{
+      type:'text', left:'center', top:'middle',
+      style:{ text:'◉', fontSize:15, fill:'#eaf6ff', fontWeight:700 }
+    }]
+  });
+
+  const onlineRing = echarts.init(document.getElementById('onlineRing'));
+  onlineRing.setOption({
+    series:[{
+      type:'pie',
+      radius:['68%','92%'],
+      silent:true,
+      label:{ show:false },
+      labelLine:{ show:false },
+      data:[
+        { value:0.01, itemStyle:{ color:'#00e5ff', shadowBlur:6, shadowColor:'rgba(0,229,255,.5)' } },
+        { value:99.99, itemStyle:{ color:'rgba(80,160,220,.2)' } }
+      ]
+    }]
+  });
+
+  const alarmBars = echarts.init(document.getElementById('alarmBars'));
+  alarmBars.setOption({
+    grid:{ left:62, right:24, top:4, bottom:2, containLabel:false },
+    xAxis:{
+      type:'value', max:50, splitNumber:5,
+      axisLabel:{ show:false },
+      axisLine:{ show:false },
+      axisTick:{ show:false },
+      splitLine:{ show:true, lineStyle:{ color:'rgba(140,190,230,.15)', type:'dashed' } }
+    },
+    yAxis:{
+      type:'category',
+      data:['水工告警','监测告警','巡查告警'],
+      axisLabel:{ color:'#dcecf7', fontSize:11, margin:6 },
+      axisLine:{ show:false },
+      axisTick:{ show:false }
+    },
+    series:[{
+      type:'bar',
+      barWidth:14,
+      data:[
+        { value:27, itemStyle:{ color:new echarts.graphic.LinearGradient(0,0,1,0,[
+          {offset:0,color:'#00e5ff'},{offset:1,color:'#0088aa'}]) } },
+        { value:39, itemStyle:{ color:new echarts.graphic.LinearGradient(0,0,1,0,[
+          {offset:0,color:'#00e5ff'},{offset:1,color:'#0088aa'}]) } },
+        { value:0, itemStyle:{ color:'rgba(80,160,220,.25)' } }
+      ],
+      label:{
+        show:true, position:'right', color:'#eaf6ff', fontSize:12, fontWeight:700,
+        formatter: p => p.value
+      },
+      showBackground:true,
+      backgroundStyle:{ color:'rgba(80,160,220,.12)', borderRadius:2 },
+      itemStyle:{ borderRadius:[0,3,3,0] }
+    }]
+  });
+
+  // ---------- ECharts ring (兼容旧逻辑) ----------
+  const ringEl = document.getElementById('ringChart');
+  const ring = ringEl ? echarts.init(ringEl) : null;
+  let total = 39;
+  function renderRing(){
+    if(!ring) return;
+    ring.setOption({
+      series:[{
+        type:'pie',
+        radius:['74%','92%'],
+        startAngle:90,
+        avoidLabelOverlap:false,
+        silent:true,
+        label:{show:false},
+        labelLine:{show:false},
+        data:[
+          {value: total, name:'告警', itemStyle:{color:'#00e5ff', shadowBlur:14, shadowColor:'rgba(0,229,255,.6)'}},
+          {value: Math.max(0, 2), name:'', itemStyle:{color:'rgba(120,190,255,0.12)'}}
+        ]
+      }],
+      graphic:[{
+        type:'text', left:'center', top:'40%',
+        style:{ text: String(total), fontSize:26, fontWeight:800, fill:'#ffffff', fontFamily:'Microsoft YaHei' }
+      },{
+        type:'text', left:'center', top:'62%',
+        style:{ text:'总数', fontSize:12, fill:'#9fc2da', fontFamily:'Microsoft YaHei' }
+      }]
+    });
+  }
+  renderRing();
+  function resizeSideCharts(){
+    currentChart.resize();
+    alarmBars.resize();
+    termRing.resize();
+    onlineRing.resize();
+    if(ring) ring.resize();
+  }
+  window.addEventListener('resize', resizeSideCharts);
+  requestAnimationFrame(()=> requestAnimationFrame(resizeSideCharts));
+  setTimeout(resizeSideCharts, 120);
+  if(window.ResizeObserver){
+    const ro = new ResizeObserver(()=> resizeSideCharts());
+    const cc = document.getElementById('currentChart');
+    const ab = document.getElementById('alarmBars');
+    if(cc) ro.observe(cc);
+    if(ab) ro.observe(ab);
+  }
+
+  // ---------- alarm list data ----------
+  const alarms = [
+    {title:'2号机组推力轴承温度越限', desc:'2026年02月02日 16:15:20 地下渗压计温度越…', src:'水情监测', time:'2026-06-17 15:16:30'},
+    {title:'灌浆廊道1号集水井水位告警', desc:'2026年05月22日 15:15:20 灌浆廊道南段集水井…', src:'水情监测', time:'2026-06-11 11:40:16'},
+    {title:'泄洪渗漏集水井温湿度超限告警', desc:'2026年04月18日 09:32:05 启闭机房温湿度超出上限…', src:'水情监测', time:'2026-05-30 08:12:44'},
+    {title:'2号机组轴承温度异常告警', desc:'2026年03月11日 22:04:11 1号机组轴承温度上升超过阈值…', src:'水情监测', time:'2026-05-12 19:03:27'}
+  ];
+  function renderAlarms(){
+    const wrap = document.getElementById('alarmList');
+    if(!wrap) return;
+    wrap.innerHTML = alarms.map((a,i)=>`
+      <div class="aitem" data-idx="${i}">
+        <div class="row1">
+          <div class="lvl">等级：<b>严重</b></div>
+          <div class="detail-btn" onclick="showToast('正在打开详情：${a.title}')">查看详情</div>
+        </div>
+        <div class="title">${a.title}</div>
+        <div class="desc">${a.desc}</div>
+        <div class="row2">
+          <div class="src"><span class="dot"></span>${a.src}</div>
+          <div>${a.time}</div>
+        </div>
+      </div>
+    `).join('');
+  }
+  renderAlarms();
+
+  function ackAll(){
+    total = 0;
+    const g = document.getElementById('numGen');
+    const s = document.getElementById('numSev');
+    const u = document.getElementById('numUrg');
+    if(g) g.textContent = '0';
+    if(s) s.textContent = '0';
+    if(u) u.textContent = '0';
+    const statVal = document.querySelectorAll('.stat-item .val')[0];
+    if(statVal) statVal.textContent = '0';
+    renderRing();
+    const list = document.getElementById('alarmList');
+    if(list) list.innerHTML = '<div style="padding:30px 0; text-align:center; color:#7fa8c4; font-size:12px;">暂无待确认告警</div>';
+    showToast('已一键确认全部告警');
+  }
+</script>
+</body>
+</html>

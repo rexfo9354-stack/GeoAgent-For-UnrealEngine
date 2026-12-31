@@ -1,0 +1,133 @@
+﻿MegaplantsDiagnostic Summary (Task 02)
+=====================================
+GeneratedAtUtc: 2026-12-02T07:24:34.6236004Z
+UAssetAPI: 1.1.0.0
+Input: D:\UrealEngie\maggeo\Content\Megaplant_Library
+Files: 32
+ParseSuccess: 32
+ParseFailure: 0
+SHA256 integrity (unchanged): True
+
+Engine versions observed:
+  5.7.2+49658320 (++UE5+Release-5.7): 32
+
+Primary asset types:
+  SkeletalMesh: 9
+  Skeleton: 9
+  StaticMesh: 5
+  Texture2D: 5
+  MaterialInstance: 2
+  Other:ProceduralVegetation: 1
+  Other:ProceduralVegetationPreset: 1
+
+External package references (unique, non-engine):
+  Count: 65
+  - /Game/Megaplant_Library/Tree_Baltic_Pine/Instances/Branch01
+  - /Game/Megaplant_Library/Tree_Baltic_Pine/Instances/Branch02
+  - /Game/Megaplant_Library/Tree_Baltic_Pine/Instances/Branch03
+  - /Game/Megaplant_Library/Tree_Baltic_Pine/Instances/Branch04
+  - /Game/Megaplant_Library/Tree_Baltic_Pine/Instances/Branch05
+  - /Game/Megaplant_Library/Tree_Baltic_Pine/Instances/BrBranch_Nub_01_0
+  - /Game/Megaplant_Library/Tree_Baltic_Pine/Instances/BrBranch_Nub_05_0
+  - /Game/Megaplant_Library/Tree_Baltic_Pine/Instances/BrBranch_Nub_06_0
+  - /Game/Megaplant_Library/Tree_Baltic_Pine/Instances/BrBranch_Nub_07_0
+  - /Game/Megaplant_Library/Tree_Baltic_Pine/Instances/BrBranch_Nub_08_0
+  - /Game/Megaplant_Library/Tree_Baltic_Pine/Instances/BrBranch_Nub_11_0
+  - /Game/Megaplant_Library/Tree_Baltic_Pine/Instances/BrBranch_Nub_12_0
+  - /Game/Megaplant_Library/Tree_Baltic_Pine/Instances/BrBranch_Nub_13_0
+  - /Game/Megaplant_Library/Tree_Baltic_Pine/Instances/BrBranch_Nub_14_0
+  - /Game/Megaplant_Library/Tree_Baltic_Pine/Instances/BrMini_nub2_0
+  - /Game/Megaplant_Library/Tree_Baltic_Pine/Instances/BrMini_Nubs01_0
+  - /Game/Megaplant_Library/Tree_Baltic_Pine/Instances/BrMini_Nubs02_0
+  - /Game/Megaplant_Library/Tree_Baltic_Pine/Instances/BrMini_nub_0
+  - /Game/Megaplant_Library/Tree_Baltic_Pine/Instances/BrOrange_Tip_0
+  - /Game/Megaplant_Library/Tree_Baltic_Pine/Instances/BrPine_Needles_01_0
+  - /Game/Megaplant_Library/Tree_Baltic_Pine/Instances/BrPine_Needles_02_0
+  - /Game/Megaplant_Library/Tree_Baltic_Pine/Instances/BrPine_Needles_03_0
+  - /Game/Megaplant_Library/Tree_Baltic_Pine/Instances/BrPine_Needles_04_0
+  - /Game/Megaplant_Library/Tree_Baltic_Pine/Instances/BrPine_Needles_05_0
+  - /Game/Megaplant_Library/Tree_Baltic_Pine/Instances/BrPine_Needles_06_0
+  - /Game/Megaplant_Library/Tree_Baltic_Pine/Instances/BrPine_Needles_07_0
+  - /Game/Megaplant_Library/Tree_Baltic_Pine/Instances/BrSapling_needleTwin01_0
+  - /Game/Megaplant_Library/Tree_Baltic_Pine/Instances/BrSapling_needleTwin02_0
+  - /Game/Megaplant_Library/Tree_Baltic_Pine/Instances/SKM_BrSapling_needleTwin01_0
+  - /Game/Megaplant_Library/Tree_Baltic_Pine/Instances/SKM_BrSapling_needleTwin02_0
+  - /Game/Megaplant_Library/Tree_Baltic_Pine/Instances/SKM_Tuft_01
+  - /Game/Megaplant_Library/Tree_Baltic_Pine/Instances/SKM_Tuft_02
+  - /Game/Megaplant_Library/Tree_Baltic_Pine/Instances/SKM_Tuft_03
+  - /Game/Megaplant_Library/Tree_Baltic_Pine/Instances/SK_BrSapling_needleTwin01_0
+  - /Game/Megaplant_Library/Tree_Baltic_Pine/Instances/SK_BrSapling_needleTwin02_0
+  - /Game/Megaplant_Library/Tree_Baltic_Pine/Instances/SK_Tuft_01
+  - /Game/Megaplant_Library/Tree_Baltic_Pine/Instances/SK_Tuft_02
+  - /Game/Megaplant_Library/Tree_Baltic_Pine/Instances/SK_Tuft_03
+  - /Game/Megaplant_Library/Tree_Baltic_Pine/Instances/Tuft_01
+  - /Game/Megaplant_Library/Tree_Baltic_Pine/Instances/Tuft_01_Decay
+  - /Game/Megaplant_Library/Tree_Baltic_Pine/Instances/Tuft_02
+  - /Game/Megaplant_Library/Tree_Baltic_Pine/Instances/Tuft_03
+  - /Game/Megaplant_Library/Tree_Baltic_Pine/Instances/Tuft_1
+  - /Game/Megaplant_Library/Tree_Baltic_Pine/Instances/Tuft_2
+  - /Game/Megaplant_Library/Tree_Baltic_Pine/Instances/Tuft_3
+  - /Game/Megaplant_Library/Tree_Baltic_Pine/Materials/MI_Baltic_Pine_01_Foliage
+  - /Game/Megaplant_Library/Tree_Baltic_Pine/Materials/MI_Baltic_Pine_Sapling_01_Bark
+  - /Game/Megaplant_Library/Tree_Baltic_Pine/Textures/T_Baltic_Pine_Foliage_CA
+  - /Game/Megaplant_Library/Tree_Baltic_Pine/Textures/T_Baltic_Pine_Foliage_NT
+  - /Game/Megaplant_Library/Tree_Baltic_Pine/Textures/T_Baltic_Pine_Sapling_Bark_C
+  - /Game/Megaplant_Library/Tree_Baltic_Pine/Textures/T_Baltic_Pine_Sapling_Bark_NAH
+  - /Game/Megaplant_Library/Tree_Baltic_Pine/Textures/T_PVE_MeshDisplacement_03
+  - /Game/Megaplant_Library/Tree_Baltic_Pine/Tree_Baltic_Pine_Sapling_01/PVE_Tree_Baltic_Pine_Saplings_01
+  - /Game/Megaplant_Library/Tree_Baltic_Pine/Tree_Baltic_Pine_Sapling_01/PVE_Tree_Baltic_Pine_Saplings_01_Data
+  - /Game/Megaplant_Library/Tree_Baltic_Pine/Tree_Baltic_Pine_Sapling_01/Tree_Baltic_Pine_Sapling_01_A
+  - /Game/Megaplant_Library/Tree_Baltic_Pine/Tree_Baltic_Pine_Sapling_01/Tree_Baltic_Pine_Sapling_01_A_Skeleton
+  - /Game/Megaplant_Library/Tree_Baltic_Pine/Tree_Baltic_Pine_Sapling_01/Tree_Baltic_Pine_Sapling_01_B
+  - /Game/Megaplant_Library/Tree_Baltic_Pine/Tree_Baltic_Pine_Sapling_01/Tree_Baltic_Pine_Sapling_01_B_Skeleton
+  - /Game/Megaplant_Library/Tree_Baltic_Pine/Tree_Baltic_Pine_Sapling_01/Tree_Baltic_Pine_Sapling_01_C
+  - /Game/Megaplant_Library/Tree_Baltic_Pine/Tree_Baltic_Pine_Sapling_01/Tree_Baltic_Pine_Sapling_01_C_Skeleton
+  - /Game/Megaplant_Library/Tree_Baltic_Pine/Tree_Baltic_Pine_Sapling_01/Tree_Baltic_Pine_Sapling_01_D
+  - /Game/Megaplant_Library/Tree_Baltic_Pine/Tree_Baltic_Pine_Sapling_01/Tree_Baltic_Pine_Sapling_01_D_Skeleton
+  - /ProceduralVegetationEditor/SampleAssets/Materials/MasterMaterials/MA_Foliage_Trees
+  - /ProceduralVegetationEditor/SampleAssets/WindSettings/DefaultSaplingWindSettings
+  - None
+
+Missing external package references (heuristic disk check):
+  Count: 33
+  - /Game/Megaplant_Library/Tree_Baltic_Pine/Instances/Branch01
+  - /Game/Megaplant_Library/Tree_Baltic_Pine/Instances/Branch02
+  - /Game/Megaplant_Library/Tree_Baltic_Pine/Instances/Branch03
+  - /Game/Megaplant_Library/Tree_Baltic_Pine/Instances/Branch04
+  - /Game/Megaplant_Library/Tree_Baltic_Pine/Instances/Branch05
+  - /Game/Megaplant_Library/Tree_Baltic_Pine/Instances/BrBranch_Nub_01_0
+  - /Game/Megaplant_Library/Tree_Baltic_Pine/Instances/BrBranch_Nub_05_0
+  - /Game/Megaplant_Library/Tree_Baltic_Pine/Instances/BrBranch_Nub_06_0
+  - /Game/Megaplant_Library/Tree_Baltic_Pine/Instances/BrBranch_Nub_07_0
+  - /Game/Megaplant_Library/Tree_Baltic_Pine/Instances/BrBranch_Nub_08_0
+  - /Game/Megaplant_Library/Tree_Baltic_Pine/Instances/BrBranch_Nub_11_0
+  - /Game/Megaplant_Library/Tree_Baltic_Pine/Instances/BrBranch_Nub_12_0
+  - /Game/Megaplant_Library/Tree_Baltic_Pine/Instances/BrBranch_Nub_13_0
+  - /Game/Megaplant_Library/Tree_Baltic_Pine/Instances/BrBranch_Nub_14_0
+  - /Game/Megaplant_Library/Tree_Baltic_Pine/Instances/BrMini_nub2_0
+  - /Game/Megaplant_Library/Tree_Baltic_Pine/Instances/BrMini_Nubs01_0
+  - /Game/Megaplant_Library/Tree_Baltic_Pine/Instances/BrMini_Nubs02_0
+  - /Game/Megaplant_Library/Tree_Baltic_Pine/Instances/BrMini_nub_0
+  - /Game/Megaplant_Library/Tree_Baltic_Pine/Instances/BrOrange_Tip_0
+  - /Game/Megaplant_Library/Tree_Baltic_Pine/Instances/BrPine_Needles_01_0
+  - /Game/Megaplant_Library/Tree_Baltic_Pine/Instances/BrPine_Needles_02_0
+  - /Game/Megaplant_Library/Tree_Baltic_Pine/Instances/BrPine_Needles_03_0
+  - /Game/Megaplant_Library/Tree_Baltic_Pine/Instances/BrPine_Needles_04_0
+  - /Game/Megaplant_Library/Tree_Baltic_Pine/Instances/BrPine_Needles_05_0
+  - /Game/Megaplant_Library/Tree_Baltic_Pine/Instances/BrPine_Needles_06_0
+  - /Game/Megaplant_Library/Tree_Baltic_Pine/Instances/BrPine_Needles_07_0
+  - /Game/Megaplant_Library/Tree_Baltic_Pine/Instances/Tuft_01_Decay
+  - /Game/Megaplant_Library/Tree_Baltic_Pine/Instances/Tuft_1
+  - /Game/Megaplant_Library/Tree_Baltic_Pine/Instances/Tuft_2
+  - /Game/Megaplant_Library/Tree_Baltic_Pine/Instances/Tuft_3
+  - /ProceduralVegetationEditor/SampleAssets/Materials/MasterMaterials/MA_Foliage_Trees
+  - /ProceduralVegetationEditor/SampleAssets/WindSettings/DefaultSaplingWindSettings
+  - None
+
+Failures:
+  (none)
+
+Notes:
+- Read-only: original files were not modified.
+- ParseSuccess does NOT mean UE5.3.2 can load the asset.
+- Absence of .uexp/.ubulk alone is not treated as corruption.

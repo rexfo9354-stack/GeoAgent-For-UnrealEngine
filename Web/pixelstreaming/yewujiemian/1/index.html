@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>东方电机智慧车间运营中心</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/main.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="top-bar glass">
+      <div class="brand">
+        <div class="logo-circle">DEC</div>
+        <h1 class="title">东方电机智慧车间运营中心</h1>
+      </div>
+      <nav class="top-nav">
+        <a class="nav-tab" href="#">工厂概览</a>
+        <a class="nav-tab active" href="#">生产管理</a>
+        <a class="nav-tab" href="#">生产保障</a>
+        <a class="nav-tab" href="#">仓储管理</a>
+        <a class="nav-tab" href="#">漫游巡检</a>
+      </nav>
+      <div class="top-right">
+        <div class="clock-box">
+          <div class="clock-date" id="clockDate">2026-08-12 星期三</div>
+          <div class="clock-time" id="clockTime">23:04:00</div>
+        </div>
+        <div class="safety-box">
+          <div class="safety-label">安全无事故生产天数</div>
+          <div class="safety-digits" id="safetyDigits"></div>
+          <span class="safety-unit">天</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-stage">
+      <aside class="col-left">
+        <section class="panel glass panel-ncr">
+          <header class="panel-head angled"><span>生产质量信息 (NCR)</span></header>
+          <div class="ncr-stat-block">
+            <div class="ncr-icon cyan">质</div>
+            <div class="ncr-stats" id="ncrIssueStats">
+              <div class="ncr-row"><span>原材料表面锈蚀</span><b>0</b></div>
+              <div class="ncr-row"><span>通用槽板表面锈蚀</span><b>0</b></div>
+              <div class="ncr-row"><span>其它</span><b>1</b></div>
+            </div>
+          </div>
+          <div class="divider"></div>
+          <div class="ncr-stat-block">
+            <div class="ncr-icon orange">因</div>
+            <div class="ncr-stats ncr-reasons">
+              <span>人为 <b>0</b></span>
+              <span>材料 <b>2</b></span>
+              <span>环 <b>0</b></span>
+              <span>法 <b>0</b></span>
+              <span>机器 <b>0</b></span>
+              <span>其它 <b>1</b></span>
+            </div>
+          </div>
+          <div class="divider"></div>
+          <div class="ncr-chart-title">NCR质量信息</div>
+          <div id="chartNcr" class="chart chart-ncr"></div>
+        </section>
+
+        <section class="panel glass panel-staff">
+          <header class="panel-head angled"><span>当班人员信息</span></header>
+          <div class="staff-body">
+            <div class="holo-frame" aria-hidden="true">
+              <svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="holoGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#00e5ff" stop-opacity="0.9"/>
+                    <stop offset="100%" stop-color="#0088aa" stop-opacity="0.3"/>
+                  </linearGradient>
+                </defs>
+                <ellipse cx="60" cy="42" rx="28" ry="32" fill="none" stroke="url(#holoGrad)" stroke-width="1.5"/>
+                <path d="M32 42 Q32 18 60 16 Q88 18 88 42" fill="none" stroke="#00e5ff" stroke-width="1" opacity="0.7"/>
+                <path d="M40 48 L50 48 M70 48 L80 48" stroke="#00e5ff" stroke-width="1.2"/>
+                <path d="M55 58 Q60 64 65 58" fill="none" stroke="#00e5ff" stroke-width="1"/>
+                <path d="M35 78 Q60 110 85 78" fill="none" stroke="url(#holoGrad)" stroke-width="1.5"/>
+                <path d="M45 85 L45 120 M75 85 L75 120" stroke="#00e5ff" stroke-width="1" opacity="0.5"/>
+                <circle cx="60" cy="42" r="38" fill="none" stroke="#00e5ff" stroke-width="0.5" opacity="0.35" stroke-dasharray="4 3"/>
+                <line x1="20" y1="20" x2="100" y2="20" stroke="#00e5ff" stroke-width="0.4" opacity="0.3"/>
+                <line x1="20" y1="70" x2="100" y2="70" stroke="#00e5ff" stroke-width="0.4" opacity="0.3"/>
+                <line x1="20" y1="120" x2="100" y2="120" stroke="#00e5ff" stroke-width="0.4" opacity="0.3"/>
+              </svg>
+            </div>
+            <ul class="staff-list">
+              <li><i class="ico person"></i>当班人员：<b>陈建国</b></li>
+              <li><i class="ico lead"></i>组长：<b>李牧进</b></li>
+              <li><i class="ico shift"></i>班别：<b>班别A</b></li>
+            </ul>
+          </div>
+        </section>
+      </aside>
+
+      <section class="col-center">
+        <div class="scene-stage">
+          <div class="scene-bg"></div>
+          <div class="scene-vignette"></div>
+
+          <article class="ws-card glass" style="left:6%;top:8%">
+            <header><b>工位03</b><span class="st run">● 自动运行</span></header>
+            <div class="ws-body">
+              <div class="ws-thumb t1"></div>
+              <div class="ws-meta">
+                <div>产线速度: <em>15m/min</em></div>
+                <div>订单完成数量: <em>4263片</em></div>
+                <div id="sparkWs03" class="spark"></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="ws-card glass ws-oven" style="left:38%;top:6%">
+            <header><b>刷漆炉</b><span class="st run">● 自动运行</span></header>
+            <div class="ws-body">
+              <div class="ws-thumb t2"></div>
+              <div class="ws-meta">
+                <div class="temp-grid">
+                  <span>区1 <em>185°C</em></span>
+                  <span>区2 <em>192°C</em></span>
+                  <span>区3 <em>188°C</em></span>
+                  <span>区4 <em>190°C</em></span>
+                </div>
+                <div id="sparkOven" class="spark"></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="ws-card glass" style="left:68%;top:12%">
+            <header><b>工位02</b><span class="st run">● 自动运行</span></header>
+            <div class="ws-body">
+              <div class="ws-thumb t3"></div>
+              <div class="ws-meta">
+                <div>产线速度: <em>12m/min</em></div>
+                <div>订单完成数量: <em>3180片</em></div>
+                <div id="sparkWs02" class="spark"></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="ws-card glass" style="left:22%;top:58%">
+            <header><b>磁极冲片</b><span class="st run">● 自动运行</span></header>
+            <div class="ws-body">
+              <div class="ws-thumb t4"></div>
+              <div class="ws-meta">
+                <div>冲次: <em>48次/min</em></div>
+                <div>本班产量: <em>2156片</em></div>
+                <div id="sparkPole" class="spark"></div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <aside class="col-right">
+        <section class="panel glass panel-flow">
+          <header class="panel-head angled"><span>生产工艺流程</span></header>
+          <div id="flowList" class="flow-list"></div>
+        </section>
+      </aside>
+    </main>
+
+    <footer class="bottom">
+      <section class="panel glass panel-project">
+        <header class="panel-head angled"><span>全年重点项目完成率</span></header>
+        <div id="chartProjects" class="chart chart-bottom"></div>
+      </section>
+      <section class="panel glass panel-product">
+        <header class="panel-head angled"><span>重点产品生产量</span></header>
+        <div id="chartProducts" class="chart chart-bottom"></div>
+      </section>
+      <section class="panel glass panel-orders">
+        <header class="panel-head angled"><span>生产订单信息</span></header>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>序号</th>
+                <th>项目号</th>
+                <th>物料编码</th>
+                <th>物料名称</th>
+                <th>订单编码</th>
+                <th>计划数量</th>
+                <th>完成数量</th>
+                <th>计划开工日期</th>
+                <th>工序号</th>
+                <th>工作中心</th>
+                <th>订单状态</th>
+              </tr>
+            </thead>
+            <tbody id="ordersBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </footer>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+  <script src="./js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+================================================================================
+B030 DYNAMIC MESH - NOW IMPLEMENTED IN C++ (2026-12-06)
+================================================================================
+
+The B030_Base feature is no longer a console-only workaround. It is integrated
+into the plugin code and exposed both in the panel and as a console command.
+
+--------------------------------------------------------------------------------
+1. USE THE PANEL (recommended)
+--------------------------------------------------------------------------------
+Open the BuildingFacade panel with Shift+4, then use the bottom dock buttons:
+
+  [应用B030网格]   Generate <Id>_Base for B030 and attach it to the preview actor.
+  [生成并替换]     Generate the same shell for the currently selected building.
+  [回滚白膜]       Remove the generated mesh and restore the original cube.
+
+The generated component is named "<Id>_Base" (e.g. B030_Base) and is attached as
+a child of the preview actor. The original root component is only hidden, never
+replaced, so the former Slate crash is avoided.
+
+--------------------------------------------------------------------------------
+2. USE THE CONSOLE
+--------------------------------------------------------------------------------
+  CBG.B030.Apply
+  CBG.B030.Apply quit      (run + exit, for automation)
+
+--------------------------------------------------------------------------------
+3. HOW DIMENSIONS ARE DERIVED
+--------------------------------------------------------------------------------
+The mesh is generated from the actual FCBGBuildingRecord:
+
+  Width  = Record.W        (metres)
+  Depth  = Record.D        (metres)
+  Height = Record.Floors * Params.FloorH   (metres)
+
+No .uasset is loaded. The Hefei tileset has no feature metadata, so a runtime
+UProceduralMeshComponent is the correct implementation.
+
+--------------------------------------------------------------------------------
+4. VERIFIED OUTPUT
+--------------------------------------------------------------------------------
+Headless editor run:
+
+  [B030] applied=1 component=B030_Base_0 size=85.35x65.78x97.20 m
+         verts=24 tris=12 msg=ok actor=CBG Preview B030
+
+--------------------------------------------------------------------------------
+5. CODE LOCATIONS
+--------------------------------------------------------------------------------
+  Plugins/CesiumBuildingGenerator/Source/CesiumBuildingGeneratorEditor/Private/
+      CBGBuildingMeshBuilder.h
+      CBGBuildingMeshBuilder.cpp
+      CBGPreviewWorld.cpp
+      SCBGBuildingGeneratorPanel.h
+      SCBGBuildingGeneratorPanel.cpp
+      CBGPhase3BuildingGeneratorCommands.cpp
+
+  Plugins/CesiumBuildingGenerator/README_Phase3.md
+================================================================================

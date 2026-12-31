@@ -1,0 +1,117 @@
+================================================================================
+SUCCESS CRITERIA & NEXT STEPS
+================================================================================
+
+1. RUN THE CONSOLE SCRIPT
+   -------------------------------------------------------
+   1. Open the Unreal Editor project
+   2. Press ~ (tilde) to open the console
+   3. Copy the entire script from "B030_ConsoleScript.txt" above
+   4. Paste it into the console and press Enter
+   
+   The script will:
+   - Find the B030 preview actor in the viewport
+   - Generate a procedural box mesh from the dimensions you set
+   - Replace the default Cube with the new mesh
+   - Log results to the message log
+
+2. ADJUST MESH DIMENSIONS (if needed)
+   -------------------------------------------------------
+   The script has three dimensions at the top (modify these):
+   
+   float BoxWidth = 60.0f;   // Width in Unreal Units (X direction)
+   float BoxDepth = 60.0f;   // Depth in Unreal Units (Y direction)  
+   float BoxHeight = 200.0f; // Height in Unreal Units (Z direction)
+   
+   These should match your B030 building's geometry from the FCBGBuildingRecord:
+   - Width (W): typically 52-88 units in mock data
+   - Depth (D): typically 52-88 units in mock data  
+   - Height: Floors * typical floor height (e.g., 3 floors × ~65 units = ~195 units)
+   
+   Edit the script in the console to change these values, then re-run.
+
+3. VERIFY THE RESULT
+   -------------------------------------------------------
+   After running the script, check the viewport:
+   - The B030 actor should now show a rectangular box instead of a Cube
+   - The box dimensions should reflect your specified Width/Depth/Height
+   - The material should be preserved from the original Cube
+   
+   Check the message log (Ctrl+Shift+F1 or Window → Message Log) for:
+   - "B030 Procedural mesh applied:" with vertex/triangle counts
+   - "B030 mesh application complete - check viewport"
+
+4. IF B030 ACTOR NOT FOUND
+   -------------------------------------------------------
+   If the script reports "No B030 preview actor found", check:
+   - The viewport must have building preview actors spawned
+   - Ensure the actor has tag "CBG_PreviewBuilding" and label containing "B030"
+   - Use the debug listing in the script to see available actors
+   
+   To spawn preview actors: In the BuildingFacade panel, click "Spawn Preview"
+   (or the panel may auto-spawn when loading the level).
+
+5. AFTER MESH APPLICATION - CONTINUE PHASE 3
+   -------------------------------------------------------
+   Once B030 mesh is applied, you can:
+   - Run "CBG.Phase3.Build" console command to build the registry
+   - Verify AllBuildings contains B030 record via the panel
+   - Proceed with Phase 3 validation, or
+   - When feature data becomes available, re-run Phase 2 scan
+
+================================================================================
+PHASE 2/3 STATUS SUMMARY
+================================================================================
+
+Phase 2 Validation (Hefei tileset):
+- EXT_mesh_features: NOT DETECTED (0/1349 primitives have feature IDs)
+- EXT_structural_metadata: NOT DETECTED (0 property tables)
+- Feature ID mapping: 0 matches, 0 mismatches
+- Phase 2 status: ScannedEmptyFeatures (confirmed negative conclusion)
+- All 8 checklist items: FAIL (due to missing feature metadata)
+
+Phase 3 Registry:
+- CBG.Phase3.Build command: COMPILED AND LINKED (after log-category fix)
+- Uses independent log category: LogCesiumBuildingGeneratorPhase3
+- Headless editor timeout: ~15 min (console-script alternative preferred)
+- Registry built from scan entries, registered per-building
+
+NEGATIVE FINDINGS DOCUMENTED:
+- Hefei tileset (E:/GBA/hefei_tiles/) confirmed devoid of EXT_mesh_features,
+  feature tables, or metadata
+- Phase 2 status=ScannedEmptyFeatures is expected for this GlobalBuildingAtlas dataset
+- No API available for material masking/offline splitting for this dataset
+- Fallback strategies: primitive-level hiding, material masking (experimental),
+  offline mesh splitting (recommended when data becomes available)
+
+================================================================================
+KNOWN LIMITATIONS & WORKAROUNDS
+================================================================================
+
+1. Mesh dimensions are user-specified (not auto-derived from record)
+   - Reason: The script doesn't auto-lookup FCBGBuildingRecord dimensions
+   - Workaround: Manually set BoxWidth/BoxDepth/BoxHeight to match your building
+
+2. Material preservation is supported (original Cube material kept)
+   - If you need different materials, modify the script's material assignment
+
+3. Only processes FIRST matching B030 actor (if multiple exist)
+   - To process all, modify the script loop
+
+4. Procedural mesh is generated per-run (not saved as .uasset)
+   - For permanent asset, would need editor-time code or asset save
+
+5. Headless editor timeout (~15 min) - console script preferred over
+   CBG.Phase3.Build with "quit" argument for automated runs
+
+================================================================================
+HELP: If you encounter issues, please provide:
+- The exact error message from the console
+- Whether the B030 actor was found (check the debug listing)
+- Your intended BoxWidth/BoxDepth/BoxHeight values
+- Screenshots of the viewport before/after
+
+The script file is saved at: D:\UrealEngie\gameBaseFatapro\B030_ConsoleScript.txt
+You can re-open or modify it anytime.
+
+================================================================================

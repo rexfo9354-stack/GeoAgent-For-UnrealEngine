@@ -1,0 +1,22 @@
+# Cursor AI项目规则
+
+生成代码前：
+
+1.  阅读ARCHITECTURE.md
+2.  搜索已有实现
+3.  优先复用Example
+4.  禁止创造新架构
+
+禁止：
+
+-   Singleton
+-   Manager泛滥
+-   新第三方框架
+-   UI直接访问业务对象
+
+必须：
+
+-   使用Subsystem
+-   使用Component组合
+-   遵守命名规范
+-   检查内存生命周期

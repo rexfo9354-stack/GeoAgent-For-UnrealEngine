@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>国家超级计算西安中心</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Orbitron:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/main.css" />
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+</head>
+<body>
+  <div class="dashboard">
+    <header class="header">
+      <div class="header-left">
+        <div class="weather-item">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="#ff9a2e"/><g stroke="#ff9a2e" stroke-width="1.5" fill="none"><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/><line x1="4.2" y1="4.2" x2="6.3" y2="6.3"/><line x1="17.7" y1="17.7" x2="19.8" y2="19.8"/><line x1="4.2" y1="19.8" x2="6.3" y2="17.7"/><line x1="17.7" y1="6.3" x2="19.8" y2="4.2"/></g></svg>
+          <span class="weather-val">35℃</span>
+        </div>
+        <div class="weather-item">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="#00d4ff" d="M12 3c-2.5 3.5-6 6.8-6 11a6 6 0 0012 0c0-4.2-3.5-7.5-6-11z"/><path fill="#020b18" d="M12 14.5a2.5 2.5 0 100 5 2.5 2.5 0 000-5z" opacity=".35"/></svg>
+          <span class="weather-label">PM2.5</span>
+          <span class="weather-val">18</span>
+        </div>
+      </div>
+
+      <div class="header-center">
+        <div class="header-frame">
+          <svg class="skyline" viewBox="0 0 720 48" preserveAspectRatio="none" aria-hidden="true">
+            <path fill="rgba(0,212,255,0.18)" d="M0 48 L20 48 L20 28 L35 28 L35 18 L50 18 L50 32 L70 32 L70 10 L90 10 L90 26 L110 26 L110 14 L130 14 L130 34 L150 34 L150 8 L175 8 L175 22 L200 22 L200 30 L230 30 L230 12 L255 12 L255 28 L280 28 L280 6 L310 6 L310 24 L340 24 L340 16 L370 16 L370 32 L400 32 L400 10 L430 10 L430 26 L460 26 L460 14 L490 14 L490 34 L520 34 L520 8 L555 8 L555 22 L585 22 L585 30 L620 30 L620 12 L650 12 L650 28 L680 28 L680 18 L700 18 L700 36 L720 36 L720 48 Z"/>
+            <path fill="none" stroke="rgba(0,212,255,0.55)" stroke-width="1" d="M0 48 L20 28 L35 18 L50 32 L70 10 L90 26 L110 14 L130 34 L150 8 L175 22 L200 30 L230 12 L255 28 L280 6 L310 24 L340 16 L370 32 L400 10 L430 26 L460 14 L490 34 L520 8 L555 22 L585 30 L620 12 L650 28 L680 18 L700 36 L720 48"/>
+          </svg>
+          <h1 class="main-title">国家超级计算西安中心</h1>
+          <div class="header-deco">
+            <span class="deco-line"></span>
+            <span class="deco-diamond"></span>
+            <span class="deco-line"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <div id="liveClock" class="live-clock">----.--.-- ------ --:--</div>
+      </div>
+    </header>
+
+    <main class="main">
+      <aside class="col col-left">
+        <section class="panel panel-energy">
+          <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+          <h2 class="panel-title"><span class="title-ticks"></span>园区能耗</h2>
+          <div class="energy-readouts">
+            <div class="readout">
+              <div class="readout-label">实时用电量</div>
+              <div class="readout-box"><span class="digits">00380</span><span class="unit">Mwh</span></div>
+            </div>
+            <div class="energy-icon">
+              <svg viewBox="0 0 48 48" width="36" height="36"><path fill="#00d4ff" d="M26 4L10 28h12l-2 16 18-28H26z"/><path fill="none" stroke="#5ad4ff" stroke-width="1.5" d="M30 30c0 6-6 10-10 12"/></svg>
+            </div>
+            <div class="readout">
+              <div class="readout-label">实时冷负荷</div>
+              <div class="readout-box cyan"><span class="digits">00380</span><span class="unit">kW</span></div>
+            </div>
+          </div>
+          <div class="mini-charts">
+            <div class="mini-chart-block">
+              <div class="mini-chart-title">历史用电趋势</div>
+              <div id="chartElecHist" class="chart chart-sm"></div>
+            </div>
+            <div class="mini-chart-block">
+              <div class="mini-chart-title">历史冷负荷趋势</div>
+              <div id="chartWaterHist" class="chart chart-sm"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel panel-gauges">
+          <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+          <h2 class="panel-title"><span class="title-ticks"></span>PUE / CUE</h2>
+          <div class="gauge-row">
+            <div id="chartPUE" class="chart chart-gauge"></div>
+            <div id="chartCUE" class="chart chart-gauge"></div>
+          </div>
+        </section>
+
+        <section class="panel panel-rank">
+          <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+          <h2 class="panel-title"><span class="title-ticks"></span>机房PUE排行</h2>
+          <div class="rank-wrap">
+            <div class="rack-icon" aria-hidden="true">
+              <svg viewBox="0 0 40 56" width="40" height="56">
+                <rect x="4" y="2" width="32" height="52" rx="2" fill="none" stroke="#00d4ff" stroke-width="1.5"/>
+                <rect x="8" y="6" width="24" height="6" fill="rgba(0,212,255,0.25)" stroke="#00d4ff"/>
+                <rect x="8" y="16" width="24" height="6" fill="rgba(0,212,255,0.2)" stroke="#00d4ff"/>
+                <rect x="8" y="26" width="24" height="6" fill="rgba(255,154,46,0.25)" stroke="#ff9a2e"/>
+                <rect x="8" y="36" width="24" height="6" fill="rgba(0,212,255,0.2)" stroke="#00d4ff"/>
+                <rect x="8" y="46" width="24" height="4" fill="rgba(0,212,255,0.15)" stroke="#00d4ff"/>
+                <circle cx="28" cy="9" r="1.2" fill="#ff4d4f"/><circle cx="28" cy="19" r="1.2" fill="#3dff9a"/><circle cx="28" cy="29" r="1.2" fill="#ff9a2e"/>
+              </svg>
+            </div>
+<div id="chartPueRank" class="chart chart-rank"></div>
+          </div>
+        </section>
+      </aside>
+
+      <section class="col col-center">
+        <div class="scene-stage">
+          <div class="scene-vignette"></div>
+          <div class="scene-scanlines"></div>
+          <div class="scene-label">国家超级计算西安中心</div>
+          <div class="scene-hint">Center stage · Pixel Streaming ready</div>
+        </div>
+      </section>
+
+      <aside class="col col-right">
+        <section class="panel panel-temp">
+          <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+          <h2 class="panel-title"><span class="title-ticks"></span>机房温湿度状态</h2>
+          <div class="temp-circles">
+            <div id="chartTemp1" class="chart chart-temp"></div>
+            <div id="chartTemp2" class="chart chart-temp"></div>
+            <div id="chartTemp3" class="chart chart-temp"></div>
+          </div>
+        </section>
+
+        <section class="panel panel-temphum">
+          <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+          <h2 class="panel-title"><span class="title-ticks"></span>机房模块2-3温湿度趋势</h2>
+          <div id="chartTempHum" class="chart chart-mid"></div>
+        </section>
+
+        <section class="panel panel-power">
+          <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+          <h2 class="panel-title"><span class="title-ticks"></span>功率分布</h2>
+          <div class="power-layout">
+            <ul class="power-legend">
+              <li><i class="dot it"></i>IT <b>637.4</b>KW <em>38.5%</em></li>
+              <li><i class="dot ac"></i>空调 <b>153.5</b>KW</li>
+              <li><i class="dot light"></i>照明 <b>26.7</b>KW</li>
+              <li><i class="dot elec"></i>电气 <b>11.8</b>KW</li>
+            </ul>
+            <div id="chartPowerDonut" class="chart chart-donut"></div>
+          </div>
+        </section>
+
+        <section class="panel panel-security">
+          <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+          <h2 class="panel-title"><span class="title-ticks"></span>园区安防设备统计</h2>
+          <div class="sec-cards">
+            <div class="sec-card">
+              <div class="sec-icon">
+                <svg viewBox="0 0 40 40" width="28" height="28"><rect x="4" y="10" width="22" height="16" rx="2" fill="none" stroke="#00d4ff" stroke-width="1.6"/><circle cx="15" cy="18" r="4" fill="none" stroke="#00d4ff"/><path d="M26 16l10-6v20l-10-6z" fill="none" stroke="#00d4ff" stroke-width="1.6"/></svg>
+              </div>
+              <div class="sec-body">
+                <div class="sec-name">监控</div>
+                <div id="chartSecCam" class="chart chart-sec"></div>
+                <div class="sec-meta"><span>Total 600</span><span class="on">在线 480</span><span class="off">离线 120</span></div>
+              </div>
+            </div>
+            <div class="sec-card">
+              <div class="sec-icon">
+                <svg viewBox="0 0 40 40" width="28" height="28"><rect x="10" y="16" width="20" height="18" rx="2" fill="none" stroke="#00d4ff" stroke-width="1.6"/><path d="M14 16v-4a6 6 0 0112 0v4" fill="none" stroke="#00d4ff" stroke-width="1.6"/><circle cx="20" cy="25" r="2.5" fill="#ff9a2e"/></svg>
+              </div>
+              <div class="sec-body">
+                <div class="sec-name">门禁</div>
+                <div id="chartSecDoor" class="chart chart-sec"></div>
+                <div class="sec-meta"><span>Total 600</span><span class="on">在线 480</span><span class="off">离线 120</span></div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </aside>
+    </main>
+
+    <footer class="bottom">
+      <section class="panel panel-bottom">
+        <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+        <h2 class="panel-title"><span class="title-ticks"></span>本年告警统计</h2>
+        <div id="chartAlarmYear" class="chart chart-bottom"></div>
+      </section>
+      <section class="panel panel-bottom">
+        <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+        <h2 class="panel-title"><span class="title-ticks"></span>机房动环设备报警统计</h2>
+        <div class="ring-gauges">
+          <div id="chartFatal" class="chart chart-ring"></div>
+          <div id="chartSerious" class="chart chart-ring"></div>
+          <div id="chartGeneral" class="chart chart-ring"></div>
+          <div id="chartNotice" class="chart chart-ring"></div>
+        </div>
+      </section>
+      <section class="panel panel-bottom">
+        <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+        <h2 class="panel-title"><span class="title-ticks"></span>本年故障处理时长统计</h2>
+        <div id="chartRepairHours" class="chart chart-bottom"></div>
+      </section>
+    </footer>
+  </div>
+  <script src="js/main.js"></script>
+</body>
+</html>

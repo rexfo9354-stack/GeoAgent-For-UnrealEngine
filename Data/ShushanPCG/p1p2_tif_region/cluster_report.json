@@ -1,0 +1,270 @@
+{
+  "phase": "P2",
+  "scope": "TIF-region buildings from P1 features",
+  "n_buildings": 170,
+  "suggested_k": 4,
+  "silhouette": 0.3563,
+  "inertia": 760.709,
+  "search": [
+    {
+      "k": 4,
+      "inertia": 760.709,
+      "silhouette": 0.3563,
+      "score": 0.3504,
+      "sizes": {
+        "0": 88,
+        "1": 56,
+        "2": 16,
+        "3": 10
+      },
+      "min_size": 10
+    },
+    {
+      "k": 5,
+      "inertia": 682.2931,
+      "silhouette": 0.3026,
+      "score": 0.2985,
+      "sizes": {
+        "0": 74,
+        "1": 30,
+        "2": 42,
+        "3": 10,
+        "4": 14
+      },
+      "min_size": 10
+    },
+    {
+      "k": 6,
+      "inertia": 608.9506,
+      "silhouette": 0.241,
+      "score": 0.2385,
+      "sizes": {
+        "0": 20,
+        "1": 16,
+        "2": 38,
+        "3": 34,
+        "4": 10,
+        "5": 52
+      },
+      "min_size": 10
+    },
+    {
+      "k": 7,
+      "inertia": 517.9823,
+      "silhouette": 0.292,
+      "score": 0.2708,
+      "sizes": {
+        "0": 14,
+        "1": 54,
+        "2": 22,
+        "3": 36,
+        "4": 8,
+        "5": 34,
+        "6": 2
+      },
+      "min_size": 2
+    },
+    {
+      "k": 8,
+      "inertia": 474.1853,
+      "silhouette": 0.3191,
+      "score": 0.2991,
+      "sizes": {
+        "0": 6,
+        "1": 42,
+        "2": 34,
+        "3": 2,
+        "4": 2,
+        "5": 50,
+        "6": 14,
+        "7": 20
+      },
+      "min_size": 2
+    },
+    {
+      "k": 9,
+      "inertia": 432.9963,
+      "silhouette": 0.2975,
+      "score": 0.2765,
+      "sizes": {
+        "0": 30,
+        "1": 38,
+        "2": 14,
+        "3": 14,
+        "4": 2,
+        "5": 32,
+        "6": 6,
+        "7": 2,
+        "8": 32
+      },
+      "min_size": 2
+    },
+    {
+      "k": 10,
+      "inertia": 407.358,
+      "silhouette": 0.2944,
+      "score": 0.2724,
+      "sizes": {
+        "0": 14,
+        "1": 32,
+        "2": 6,
+        "3": 34,
+        "4": 32,
+        "5": 6,
+        "6": 32,
+        "7": 2,
+        "8": 2,
+        "9": 10
+      },
+      "min_size": 2
+    },
+    {
+      "k": 11,
+      "inertia": 347.4158,
+      "silhouette": 0.3372,
+      "score": 0.3144,
+      "sizes": {
+        "0": 16,
+        "1": 18,
+        "2": 38,
+        "3": 6,
+        "4": 12,
+        "5": 2,
+        "6": 2,
+        "7": 28,
+        "8": 14,
+        "9": 14,
+        "10": 20
+      },
+      "min_size": 2
+    },
+    {
+      "k": 12,
+      "inertia": 321.3019,
+      "silhouette": 0.3404,
+      "score": 0.3168,
+      "sizes": {
+        "0": 40,
+        "1": 10,
+        "2": 26,
+        "3": 2,
+        "4": 2,
+        "5": 6,
+        "6": 16,
+        "7": 6,
+        "8": 20,
+        "9": 24,
+        "10": 14,
+        "11": 4
+      },
+      "min_size": 2
+    },
+    {
+      "k": 13,
+      "inertia": 299.3158,
+      "silhouette": 0.3332,
+      "score": 0.3088,
+      "sizes": {
+        "0": 18,
+        "1": 2,
+        "2": 12,
+        "3": 22,
+        "4": 12,
+        "5": 10,
+        "6": 6,
+        "7": 12,
+        "8": 12,
+        "9": 20,
+        "10": 2,
+        "11": 20,
+        "12": 22
+      },
+      "min_size": 2
+    },
+    {
+      "k": 14,
+      "inertia": 287.2076,
+      "silhouette": 0.3481,
+      "score": 0.323,
+      "sizes": {
+        "0": 14,
+        "1": 24,
+        "2": 28,
+        "3": 2,
+        "4": 18,
+        "5": 8,
+        "6": 2,
+        "7": 4,
+        "8": 10,
+        "9": 8,
+        "10": 22,
+        "11": 16,
+        "12": 4,
+        "13": 10
+      },
+      "min_size": 2
+    },
+    {
+      "k": 15,
+      "inertia": 266.19,
+      "silhouette": 0.373,
+      "score": 0.3473,
+      "sizes": {
+        "0": 8,
+        "1": 10,
+        "2": 4,
+        "3": 42,
+        "4": 2,
+        "5": 12,
+        "6": 14,
+        "7": 12,
+        "8": 2,
+        "9": 6,
+        "10": 2,
+        "11": 18,
+        "12": 8,
+        "13": 6,
+        "14": 24
+      },
+      "min_size": 2
+    },
+    {
+      "k": 16,
+      "inertia": 239.5715,
+      "silhouette": 0.3747,
+      "score": 0.3484,
+      "sizes": {
+        "0": 12,
+        "1": 10,
+        "2": 4,
+        "3": 12,
+        "4": 16,
+        "5": 14,
+        "6": 6,
+        "7": 2,
+        "8": 24,
+        "9": 8,
+        "10": 2,
+        "11": 24,
+        "12": 2,
+        "13": 4,
+        "14": 6,
+        "15": 24
+      },
+      "min_size": 2
+    }
+  ],
+  "template_sizes": {
+    "T00": 88,
+    "T01": 56,
+    "T02": 16,
+    "T03": 10
+  },
+  "note": "suggested_k is a starting point for 'how many effective geometric templates'. Inspect templates.json prototypes + cluster_overview.svg before freezing a library.",
+  "outputs": {
+    "templates": "D:\\UrealEngie\\gameBaseFatapro\\Data\\ShushanPCG\\p1p2_tif_region\\templates.json",
+    "assignments": "D:\\UrealEngie\\gameBaseFatapro\\Data\\ShushanPCG\\p1p2_tif_region\\buildings_with_template.csv",
+    "report": "D:\\UrealEngie\\gameBaseFatapro\\Data\\ShushanPCG\\p1p2_tif_region\\cluster_report.json",
+    "svg": "D:\\UrealEngie\\gameBaseFatapro\\Data\\ShushanPCG\\p1p2_tif_region\\cluster_overview.svg"
+  }
+}

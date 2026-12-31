@@ -1,0 +1,196 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#060A12"/><stop offset="0.52" stop-color="#0A1322"/><stop offset="1" stop-color="#0B1C2E"/></linearGradient>
+<linearGradient id="flow" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8B5CF6"/><stop offset="0.5" stop-color="#5B8DEF"/><stop offset="1" stop-color="#22D3EE"/></linearGradient>
+<linearGradient id="title" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#B9E9FF"/></linearGradient>
+<radialGradient id="glowP" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#8B5CF6" stop-opacity="0.34"/><stop offset="0.6" stop-color="#8B5CF6" stop-opacity="0.10"/><stop offset="1" stop-color="#8B5CF6" stop-opacity="0"/></radialGradient>
+<radialGradient id="glowC" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#22D3EE" stop-opacity="0.30"/><stop offset="0.6" stop-color="#22D3EE" stop-opacity="0.09"/><stop offset="1" stop-color="#22D3EE" stop-opacity="0"/></radialGradient>
+<radialGradient id="vignette" cx="0.5" cy="0.45" r="0.78"><stop offset="0.55" stop-color="#000000" stop-opacity="0"/><stop offset="1" stop-color="#000000" stop-opacity="0.55"/></radialGradient>
+<pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#FFFFFF" stroke-opacity="0.035" stroke-width="1"/></pattern>
+<filter id="soft" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="16"/></filter>
+<filter id="glow" x="-120%" y="-120%" width="340%" height="340%"><feGaussianBlur stdDeviation="3.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="1200" height="630" fill="url(#bg)"/>
+<rect width="1200" height="630" fill="url(#grid)"/>
+<circle cx="200" cy="358" r="215" fill="url(#glowP)"/>
+<circle cx="1000" cy="358" r="215" fill="url(#glowC)"/>
+<ellipse cx="600" cy="430" rx="400" ry="105" fill="url(#glowP)" opacity="0.20"/>
+<circle cx="131" cy="269" r="0.7" fill="#8B5CF6" opacity="0.08"/>
+<circle cx="304" cy="366" r="1.0" fill="#8B5CF6" opacity="0.25"/>
+<circle cx="477" cy="463" r="1.3" fill="#8FB6E8" opacity="0.18"/>
+<circle cx="650" cy="280" r="1.6" fill="#8FB6E8" opacity="0.10"/>
+<circle cx="823" cy="377" r="0.9" fill="#22D3EE" opacity="0.27"/>
+<circle cx="996" cy="474" r="1.2" fill="#22D3EE" opacity="0.20"/>
+<circle cx="49" cy="291" r="1.5" fill="#8B5CF6" opacity="0.13"/>
+<circle cx="222" cy="388" r="0.8" fill="#8B5CF6" opacity="0.29"/>
+<circle cx="395" cy="485" r="1.1" fill="#8B5CF6" opacity="0.22"/>
+<circle cx="568" cy="302" r="1.4" fill="#8FB6E8" opacity="0.15"/>
+<circle cx="741" cy="399" r="0.7" fill="#8FB6E8" opacity="0.08"/>
+<circle cx="914" cy="496" r="1.0" fill="#22D3EE" opacity="0.25"/>
+<circle cx="1087" cy="313" r="1.3" fill="#22D3EE" opacity="0.18"/>
+<circle cx="140" cy="410" r="1.6" fill="#8B5CF6" opacity="0.10"/>
+<circle cx="313" cy="507" r="0.9" fill="#8B5CF6" opacity="0.27"/>
+<circle cx="486" cy="324" r="1.2" fill="#8FB6E8" opacity="0.20"/>
+<circle cx="659" cy="421" r="1.5" fill="#8FB6E8" opacity="0.13"/>
+<circle cx="832" cy="238" r="0.8" fill="#22D3EE" opacity="0.29"/>
+<circle cx="1005" cy="335" r="1.1" fill="#22D3EE" opacity="0.22"/>
+<circle cx="58" cy="432" r="1.4" fill="#8B5CF6" opacity="0.15"/>
+<circle cx="231" cy="249" r="0.7" fill="#8B5CF6" opacity="0.08"/>
+<circle cx="404" cy="346" r="1.0" fill="#8FB6E8" opacity="0.25"/>
+<circle cx="577" cy="443" r="1.3" fill="#8FB6E8" opacity="0.18"/>
+<circle cx="750" cy="260" r="1.6" fill="#8FB6E8" opacity="0.10"/>
+<circle cx="923" cy="357" r="0.9" fill="#22D3EE" opacity="0.27"/>
+<circle cx="1096" cy="454" r="1.2" fill="#22D3EE" opacity="0.20"/>
+<circle cx="149" cy="271" r="1.5" fill="#8B5CF6" opacity="0.13"/>
+<circle cx="322" cy="368" r="0.8" fill="#8B5CF6" opacity="0.29"/>
+<circle cx="495" cy="465" r="1.1" fill="#8FB6E8" opacity="0.22"/>
+<circle cx="668" cy="282" r="1.4" fill="#8FB6E8" opacity="0.15"/>
+<circle cx="841" cy="379" r="0.7" fill="#22D3EE" opacity="0.08"/>
+<circle cx="1014" cy="476" r="1.0" fill="#22D3EE" opacity="0.25"/>
+<circle cx="67" cy="293" r="1.3" fill="#8B5CF6" opacity="0.18"/>
+<circle cx="240" cy="390" r="1.6" fill="#8B5CF6" opacity="0.10"/>
+<circle cx="413" cy="487" r="0.9" fill="#8FB6E8" opacity="0.27"/>
+<circle cx="586" cy="304" r="1.2" fill="#8FB6E8" opacity="0.20"/>
+<circle cx="759" cy="401" r="1.5" fill="#8FB6E8" opacity="0.13"/>
+<circle cx="932" cy="498" r="0.8" fill="#22D3EE" opacity="0.29"/>
+<circle cx="1105" cy="315" r="1.1" fill="#22D3EE" opacity="0.22"/>
+<circle cx="158" cy="412" r="1.4" fill="#8B5CF6" opacity="0.15"/>
+<circle cx="331" cy="509" r="0.7" fill="#8B5CF6" opacity="0.08"/>
+<circle cx="504" cy="326" r="1.0" fill="#8FB6E8" opacity="0.25"/>
+<circle cx="677" cy="423" r="1.3" fill="#8FB6E8" opacity="0.18"/>
+<circle cx="850" cy="240" r="1.6" fill="#22D3EE" opacity="0.10"/>
+<circle cx="1023" cy="337" r="0.9" fill="#22D3EE" opacity="0.27"/>
+<circle cx="76" cy="434" r="1.2" fill="#8B5CF6" opacity="0.20"/>
+<path d="M28 28 h16 M28 28 v16" fill="none" stroke="#22D3EE" stroke-opacity="0.35" stroke-width="1.2"/>
+<path d="M1172 28 h-16 M1172 28 v16" fill="none" stroke="#22D3EE" stroke-opacity="0.35" stroke-width="1.2"/>
+<path d="M28 602 h16 M28 602 v-16" fill="none" stroke="#22D3EE" stroke-opacity="0.35" stroke-width="1.2"/>
+<path d="M1172 602 h-16 M1172 602 v-16" fill="none" stroke="#22D3EE" stroke-opacity="0.35" stroke-width="1.2"/>
+<rect x="72" y="46" width="3" height="14" fill="#22D3EE"/>
+<text x="86" y="58" font-family="Consolas, 'Courier New', monospace" font-size="11.5" letter-spacing="2.8" fill="#6E8CAF">UNREAL ENGINE 5.3  /  EDITOR AI MIDDLEWARE</text>
+<text x="70" y="140" font-family="'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="76" font-weight="700" letter-spacing="-1.5"><tspan fill="#A78BFA">AI</tspan><tspan fill="url(#title)">UE</tspan><tspan fill="#4DE1FF">Bridge</tspan></text>
+<rect x="548" y="98" width="76" height="30" rx="15" fill="#22D3EE" fill-opacity="0.10" stroke="#22D3EE" stroke-opacity="0.55" stroke-width="1"/>
+<text x="586" y="118" text-anchor="middle" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="700" letter-spacing="1" fill="#7BE7FF">V1.0</text>
+<text x="72" y="180" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="23" fill="#C9D8F0" letter-spacing="0.5">虚幻编辑器 AI 协同开发中间件</text>
+<text x="72" y="207" font-family="Consolas, 'Courier New', monospace" font-size="12" letter-spacing="1.6" fill="#5C7091">SELF-DEVELOPED UE PLUGIN  ×  MCP SERVER  ×  28 EDITOR TOOLS</text>
+<text x="200" y="250" text-anchor="middle" font-family="Consolas, 'Courier New', monospace" font-size="11" letter-spacing="2.2" fill="#5C7091">01 / AI PLAN</text>
+<text x="600" y="250" text-anchor="middle" font-family="Consolas, 'Courier New', monospace" font-size="11" letter-spacing="2.2" fill="#5C7091">02 / MCP &amp; HTTP</text>
+<text x="1000" y="250" text-anchor="middle" font-family="Consolas, 'Courier New', monospace" font-size="11" letter-spacing="2.2" fill="#5C7091">03 / UE EXECUTE</text>
+<circle cx="200" cy="358" r="122" fill="none" stroke="#8B5CF6" stroke-opacity="0.28" stroke-width="1.2" stroke-dasharray="3 7"/>
+<line x1="138" y1="302" x2="196" y2="320" stroke="#A78BFA" stroke-opacity="0.42" stroke-width="1.2"/>
+<line x1="138" y1="302" x2="196" y2="356" stroke="#A78BFA" stroke-opacity="0.42" stroke-width="1.2"/>
+<line x1="138" y1="302" x2="196" y2="392" stroke="#A78BFA" stroke-opacity="0.42" stroke-width="1.2"/>
+<line x1="138" y1="336" x2="196" y2="320" stroke="#A78BFA" stroke-opacity="0.42" stroke-width="1.2"/>
+<line x1="138" y1="336" x2="196" y2="356" stroke="#A78BFA" stroke-opacity="0.42" stroke-width="1.2"/>
+<line x1="138" y1="336" x2="196" y2="392" stroke="#A78BFA" stroke-opacity="0.42" stroke-width="1.2"/>
+<line x1="138" y1="370" x2="196" y2="320" stroke="#A78BFA" stroke-opacity="0.42" stroke-width="1.2"/>
+<line x1="138" y1="370" x2="196" y2="356" stroke="#A78BFA" stroke-opacity="0.42" stroke-width="1.2"/>
+<line x1="138" y1="370" x2="196" y2="392" stroke="#A78BFA" stroke-opacity="0.42" stroke-width="1.2"/>
+<line x1="138" y1="404" x2="196" y2="320" stroke="#A78BFA" stroke-opacity="0.42" stroke-width="1.2"/>
+<line x1="138" y1="404" x2="196" y2="356" stroke="#A78BFA" stroke-opacity="0.42" stroke-width="1.2"/>
+<line x1="138" y1="404" x2="196" y2="392" stroke="#A78BFA" stroke-opacity="0.42" stroke-width="1.2"/>
+<line x1="196" y1="320" x2="252" y2="338" stroke="#C4B5FD" stroke-opacity="0.48" stroke-width="1.2"/>
+<line x1="196" y1="320" x2="252" y2="374" stroke="#C4B5FD" stroke-opacity="0.48" stroke-width="1.2"/>
+<line x1="196" y1="356" x2="252" y2="338" stroke="#C4B5FD" stroke-opacity="0.48" stroke-width="1.2"/>
+<line x1="196" y1="356" x2="252" y2="374" stroke="#C4B5FD" stroke-opacity="0.48" stroke-width="1.2"/>
+<line x1="196" y1="392" x2="252" y2="338" stroke="#C4B5FD" stroke-opacity="0.48" stroke-width="1.2"/>
+<line x1="196" y1="392" x2="252" y2="374" stroke="#C4B5FD" stroke-opacity="0.48" stroke-width="1.2"/>
+<circle cx="138" cy="302" r="11" fill="#C4B5FD" opacity="0.14"/>
+<circle cx="138" cy="302" r="5" fill="#C4B5FD" filter="url(#glow)"/>
+<circle cx="138" cy="336" r="11" fill="#C4B5FD" opacity="0.14"/>
+<circle cx="138" cy="336" r="5" fill="#C4B5FD" filter="url(#glow)"/>
+<circle cx="138" cy="370" r="11" fill="#C4B5FD" opacity="0.14"/>
+<circle cx="138" cy="370" r="5" fill="#C4B5FD" filter="url(#glow)"/>
+<circle cx="138" cy="404" r="11" fill="#C4B5FD" opacity="0.14"/>
+<circle cx="138" cy="404" r="5" fill="#C4B5FD" filter="url(#glow)"/>
+<circle cx="196" cy="320" r="11" fill="#D6C9FF" opacity="0.14"/>
+<circle cx="196" cy="320" r="5" fill="#D6C9FF" filter="url(#glow)"/>
+<circle cx="196" cy="356" r="11" fill="#D6C9FF" opacity="0.14"/>
+<circle cx="196" cy="356" r="5" fill="#D6C9FF" filter="url(#glow)"/>
+<circle cx="196" cy="392" r="11" fill="#D6C9FF" opacity="0.14"/>
+<circle cx="196" cy="392" r="5" fill="#D6C9FF" filter="url(#glow)"/>
+<circle cx="252" cy="338" r="11" fill="#A78BFA" opacity="0.14"/>
+<circle cx="252" cy="338" r="5" fill="#A78BFA" filter="url(#glow)"/>
+<circle cx="252" cy="374" r="11" fill="#A78BFA" opacity="0.14"/>
+<circle cx="252" cy="374" r="5" fill="#A78BFA" filter="url(#glow)"/>
+<path d="M310 405 Q600 272 890 405" fill="none" stroke="url(#flow)" stroke-width="26" opacity="0.20" filter="url(#soft)"/>
+<path d="M310 405 Q600 272 890 405" fill="none" stroke="url(#flow)" stroke-width="2.6" opacity="0.92"/>
+<path d="M310 428 Q600 295 890 428" fill="none" stroke="#8FB6E8" stroke-opacity="0.24" stroke-width="1" stroke-dasharray="2 9"/>
+<rect x="306.5" y="401.5" width="7.0" height="7.0" rx="1" fill="#8B5CF6" transform="rotate(45 310.0 405.0)" filter="url(#glow)" opacity="0.96"/>
+<rect x="327.8" y="391.9" width="7.3" height="7.3" rx="1" fill="#8760F6" transform="rotate(45 331.5 395.5)" filter="url(#glow)" opacity="0.96"/>
+<rect x="349.2" y="383.0" width="7.6" height="7.6" rx="1" fill="#8365F5" transform="rotate(45 353.0 386.8)" filter="url(#glow)" opacity="0.96"/>
+<rect x="370.5" y="374.8" width="7.9" height="7.9" rx="1" fill="#7F69F5" transform="rotate(45 374.4 378.7)" filter="url(#glow)" opacity="0.96"/>
+<rect x="391.8" y="367.3" width="8.2" height="8.2" rx="1" fill="#7B6EF5" transform="rotate(45 395.9 371.4)" filter="url(#glow)" opacity="0.96"/>
+<rect x="413.2" y="360.6" width="8.4" height="8.4" rx="1" fill="#7872F5" transform="rotate(45 417.4 364.9)" filter="url(#glow)" opacity="0.96"/>
+<rect x="434.6" y="354.7" width="8.7" height="8.7" rx="1" fill="#7476F4" transform="rotate(45 438.9 359.0)" filter="url(#glow)" opacity="0.96"/>
+<rect x="455.9" y="349.5" width="8.9" height="8.9" rx="1" fill="#707BF4" transform="rotate(45 460.4 353.9)" filter="url(#glow)" opacity="0.96"/>
+<rect x="477.3" y="345.0" width="9.1" height="9.1" rx="1" fill="#6C7FF4" transform="rotate(45 481.9 349.5)" filter="url(#glow)" opacity="0.96"/>
+<rect x="498.7" y="341.3" width="9.3" height="9.3" rx="1" fill="#6884F3" transform="rotate(45 503.3 345.9)" filter="url(#glow)" opacity="0.96"/>
+<rect x="520.1" y="338.3" width="9.4" height="9.4" rx="1" fill="#6488F3" transform="rotate(45 524.8 343.0)" filter="url(#glow)" opacity="0.96"/>
+<rect x="541.6" y="336.0" width="9.5" height="9.5" rx="1" fill="#608CF3" transform="rotate(45 546.3 340.8)" filter="url(#glow)" opacity="0.96"/>
+<rect x="563.0" y="334.5" width="9.6" height="9.6" rx="1" fill="#5C91F2" transform="rotate(45 567.8 339.3)" filter="url(#glow)" opacity="0.96"/>
+<rect x="584.5" y="333.8" width="9.6" height="9.6" rx="1" fill="#5895F2" transform="rotate(45 589.3 338.6)" filter="url(#glow)" opacity="0.96"/>
+<rect x="605.9" y="333.8" width="9.6" height="9.6" rx="1" fill="#559AF2" transform="rotate(45 610.7 338.6)" filter="url(#glow)" opacity="0.96"/>
+<rect x="627.4" y="334.5" width="9.6" height="9.6" rx="1" fill="#519EF2" transform="rotate(45 632.2 339.3)" filter="url(#glow)" opacity="0.96"/>
+<rect x="649.0" y="336.0" width="9.5" height="9.5" rx="1" fill="#4DA3F1" transform="rotate(45 653.7 340.8)" filter="url(#glow)" opacity="0.96"/>
+<rect x="670.5" y="338.3" width="9.4" height="9.4" rx="1" fill="#49A7F1" transform="rotate(45 675.2 343.0)" filter="url(#glow)" opacity="0.96"/>
+<rect x="692.0" y="341.3" width="9.3" height="9.3" rx="1" fill="#45ABF1" transform="rotate(45 696.7 345.9)" filter="url(#glow)" opacity="0.96"/>
+<rect x="713.6" y="345.0" width="9.1" height="9.1" rx="1" fill="#41B0F0" transform="rotate(45 718.1 349.5)" filter="url(#glow)" opacity="0.96"/>
+<rect x="735.2" y="349.5" width="8.9" height="8.9" rx="1" fill="#3DB4F0" transform="rotate(45 739.6 353.9)" filter="url(#glow)" opacity="0.96"/>
+<rect x="756.8" y="354.7" width="8.7" height="8.7" rx="1" fill="#39B9F0" transform="rotate(45 761.1 359.0)" filter="url(#glow)" opacity="0.96"/>
+<rect x="778.4" y="360.6" width="8.4" height="8.4" rx="1" fill="#35BDEF" transform="rotate(45 782.6 364.9)" filter="url(#glow)" opacity="0.96"/>
+<rect x="800.0" y="367.3" width="8.2" height="8.2" rx="1" fill="#32C1EF" transform="rotate(45 804.1 371.4)" filter="url(#glow)" opacity="0.96"/>
+<rect x="821.6" y="374.8" width="7.9" height="7.9" rx="1" fill="#2EC6EF" transform="rotate(45 825.6 378.7)" filter="url(#glow)" opacity="0.96"/>
+<rect x="843.2" y="383.0" width="7.6" height="7.6" rx="1" fill="#2ACAEF" transform="rotate(45 847.0 386.8)" filter="url(#glow)" opacity="0.96"/>
+<rect x="864.9" y="391.9" width="7.3" height="7.3" rx="1" fill="#26CFEE" transform="rotate(45 868.5 395.5)" filter="url(#glow)" opacity="0.96"/>
+<rect x="886.5" y="401.5" width="7.0" height="7.0" rx="1" fill="#22D3EE" transform="rotate(45 890.0 405.0)" filter="url(#glow)" opacity="0.96"/>
+<path d="M306 397 l10 8 -10 8" fill="none" stroke="#A78BFA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+<path d="M894 397 l-10 8 10 8" fill="none" stroke="#4DE1FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+<text x="600" y="300" text-anchor="middle" font-family="Consolas, 'Courier New', monospace" font-size="13" letter-spacing="2.4" fill="#A9BBD6">MCP  /  HTTP  :18765</text>
+<text x="600" y="452" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="30" font-weight="700" letter-spacing="1" fill="#F5A524">28 <tspan font-size="21" letter-spacing="4" fill="#FFD98A">TOOLS</tspan></text>
+<text x="600" y="476" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11.5" fill="#C9D8F0">AI 可调用的编辑器工具集</text>
+<circle cx="1000" cy="358" r="122" fill="none" stroke="#22D3EE" stroke-opacity="0.16" stroke-width="1" stroke-dasharray="3 7"/>
+<g opacity="0.50">
+<rect x="892" y="288" width="62" height="26" rx="4" fill="#0E2A3A" stroke="#22D3EE" stroke-width="1"/>
+<rect x="893" y="289" width="60" height="8" rx="3" fill="#22D3EE" fill-opacity="0.30"/>
+<circle cx="892" cy="304" r="1.8" fill="#7BE7FF"/>
+<circle cx="954" cy="304" r="1.8" fill="#7BE7FF"/>
+<circle cx="892" cy="310" r="1.8" fill="#7BE7FF"/>
+<circle cx="954" cy="310" r="1.8" fill="#7BE7FF"/>
+</g>
+<g opacity="0.42">
+<rect x="1042" y="402" width="58" height="26" rx="4" fill="#0E2A3A" stroke="#22D3EE" stroke-width="1"/>
+<rect x="1043" y="403" width="56" height="8" rx="3" fill="#22D3EE" fill-opacity="0.30"/>
+<circle cx="1042" cy="418" r="1.8" fill="#7BE7FF"/>
+<circle cx="1100" cy="418" r="1.8" fill="#7BE7FF"/>
+<circle cx="1042" cy="424" r="1.8" fill="#7BE7FF"/>
+<circle cx="1100" cy="424" r="1.8" fill="#7BE7FF"/>
+</g>
+<polygon points="946.3,319.0 1000.0,350.0 1000.0,426.0 946.3,395.0" fill="#22D3EE" fill-opacity="0.055" stroke="#4DE1FF" stroke-opacity="0.55" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="1000.0,350.0 1053.7,319.0 1053.7,395.0 1000.0,426.0" fill="#22D3EE" fill-opacity="0.115" stroke="#4DE1FF" stroke-opacity="0.65" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="1000.0,288.0 1053.7,319.0 1000.0,350.0 946.3,319.0" fill="#22D3EE" fill-opacity="0.160" stroke="#4DE1FF" stroke-opacity="0.95" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="1000.0" y1="350.0" x2="1000.0" y2="288.0" stroke="#4DE1FF" stroke-opacity="0.28" stroke-width="1" stroke-dasharray="3 5"/>
+<circle cx="1000.0" cy="288.0" r="3" fill="#9FF0FF" filter="url(#glow)"/>
+<circle cx="1053.7" cy="319.0" r="2.4" fill="#9FF0FF"/>
+<circle cx="946.3" cy="319.0" r="2.4" fill="#9FF0FF"/>
+<text x="200" y="452" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="17" font-weight="600" fill="#EEF4FF">AI 规划层</text>
+<text x="200" y="476" text-anchor="middle" font-family="Consolas, 'Courier New', monospace" font-size="10.5" letter-spacing="1.1" fill="#9C86D8">CURSOR  ·  OLLAMA  ·  LLM</text>
+<text x="1000" y="452" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="17" font-weight="600" fill="#EEF4FF">UE 执行层</text>
+<text x="1000" y="476" text-anchor="middle" font-family="Consolas, 'Courier New', monospace" font-size="10.5" letter-spacing="1.1" fill="#6FC3DC">C++  ·  BLUEPRINT  ·  EDITOR API</text>
+<line x1="72" y1="524" x2="1128" y2="524" stroke="#FFFFFF" stroke-opacity="0.09" stroke-width="1"/>
+<rect x="72" y="548" width="68" height="25" rx="12.5" fill="#FFFFFF" fill-opacity="0.045" stroke="#FFFFFF" stroke-opacity="0.11" stroke-width="1"/>
+<text x="106" y="565" text-anchor="middle" font-family="Consolas, 'Courier New', monospace" font-size="11" fill="#9DB2D0">UE 5.3</text>
+<rect x="149" y="548" width="47" height="25" rx="12.5" fill="#FFFFFF" fill-opacity="0.045" stroke="#FFFFFF" stroke-opacity="0.11" stroke-width="1"/>
+<text x="172" y="565" text-anchor="middle" font-family="Consolas, 'Courier New', monospace" font-size="11" fill="#9DB2D0">C++</text>
+<rect x="205" y="548" width="47" height="25" rx="12.5" fill="#FFFFFF" fill-opacity="0.045" stroke="#FFFFFF" stroke-opacity="0.11" stroke-width="1"/>
+<text x="228" y="565" text-anchor="middle" font-family="Consolas, 'Courier New', monospace" font-size="11" fill="#9DB2D0">MCP</text>
+<rect x="261" y="548" width="75" height="25" rx="12.5" fill="#FFFFFF" fill-opacity="0.045" stroke="#FFFFFF" stroke-opacity="0.11" stroke-width="1"/>
+<text x="298" y="565" text-anchor="middle" font-family="Consolas, 'Courier New', monospace" font-size="11" fill="#9DB2D0">FastAPI</text>
+<rect x="345" y="548" width="68" height="25" rx="12.5" fill="#FFFFFF" fill-opacity="0.045" stroke="#FFFFFF" stroke-opacity="0.11" stroke-width="1"/>
+<text x="379" y="565" text-anchor="middle" font-family="Consolas, 'Courier New', monospace" font-size="11" fill="#9DB2D0">Cursor</text>
+<rect x="422" y="548" width="68" height="25" rx="12.5" fill="#FFFFFF" fill-opacity="0.045" stroke="#FFFFFF" stroke-opacity="0.11" stroke-width="1"/>
+<text x="456" y="565" text-anchor="middle" font-family="Consolas, 'Courier New', monospace" font-size="11" fill="#9DB2D0">Ollama</text>
+<rect x="499" y="548" width="89" height="25" rx="12.5" fill="#FFFFFF" fill-opacity="0.045" stroke="#FFFFFF" stroke-opacity="0.11" stroke-width="1"/>
+<text x="543" y="565" text-anchor="middle" font-family="Consolas, 'Courier New', monospace" font-size="11" fill="#9DB2D0">Blueprint</text>
+<text x="1128" y="565" text-anchor="end" font-family="Consolas, 'Courier New', monospace" font-size="11.5" letter-spacing="1.6" fill="#6E8CAF">AI PLAN  &#8594;  MCP  &#8594;  UE EXECUTE</text>
+<rect width="1200" height="630" fill="url(#vignette)"/>
+</svg>

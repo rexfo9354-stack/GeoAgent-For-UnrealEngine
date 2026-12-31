@@ -1,0 +1,101 @@
+{
+  "id": "DSS-MAG-2026",
+  "name": "大蜀山地磁采集作业区",
+  "region": "合肥大蜀山",
+  "crs": "EPSG:4326",
+  "bbox": [
+    117.18,
+    31.85,
+    117.2,
+    31.86
+  ],
+  "corners": [
+    [
+      117.18,
+      31.86
+    ],
+    [
+      117.18,
+      31.85
+    ],
+    [
+      117.2,
+      31.85
+    ],
+    [
+      117.2,
+      31.86
+    ]
+  ],
+  "center": [
+    117.19,
+    31.855
+  ],
+  "height_base_m": 45.0,
+  "layers": [
+    {
+      "key": "project_area",
+      "name": "项目区",
+      "feature_count": 1,
+      "file": "project_area.geojson"
+    },
+    {
+      "key": "takeoff_landing",
+      "name": "起降点",
+      "feature_count": 4,
+      "file": "takeoff_landing.geojson"
+    },
+    {
+      "key": "corridor",
+      "name": "管廊",
+      "feature_count": 2,
+      "file": "corridor.geojson"
+    },
+    {
+      "key": "control_zone",
+      "name": "管制区",
+      "feature_count": 3,
+      "file": "control_zone.geojson"
+    },
+    {
+      "key": "altitude_layers",
+      "name": "高度层",
+      "feature_count": 3,
+      "file": "altitude_layers.geojson"
+    },
+    {
+      "key": "flight_routes",
+      "name": "作业航线",
+      "feature_count": 46,
+      "file": "flight_routes.geojson"
+    },
+    {
+      "key": "safety_boundary",
+      "name": "安全边界",
+      "feature_count": 2,
+      "file": "safety_boundary.geojson"
+    },
+    {
+      "key": "annotations",
+      "name": "标注",
+      "feature_count": 8,
+      "file": "annotations.geojson"
+    }
+  ],
+  "survey": {
+    "pattern": "lawnmower-NS",
+    "line_spacing_m": 80,
+    "primary_agl_m": 50,
+    "altitude_bands_m": [
+      50,
+      80,
+      120
+    ],
+    "safety_buffer_m": 80,
+    "corridor_width_m": 40
+  },
+  "ue": {
+    "tileset": "Content/CesiumData/mag_survey_dashushan/tileset.json",
+    "place_script": "Scripts/place_mag_survey_dashushan.py"
+  }
+}

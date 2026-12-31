@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AIUEBridge — UE AI 控制台</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- 左侧栏：连接 / 配置 -->
+    <aside class="sidebar sidebar-left">
+      <div class="brand">
+        <div class="brand-icon">UE</div>
+        <div class="brand-text">
+          <h1>AIUEBridge</h1>
+          <p>UE AI 控制台</p>
+        </div>
+        <button class="btn-icon btn-refresh" id="btn-refresh-status" type="button" title="刷新状态">↻</button>
+      </div>
+
+      <div class="status-bar">
+        <div class="status-chip" id="status-ue">
+          <span class="dot"></span>
+          <span class="label">UE</span>
+          <span class="value">…</span>
+        </div>
+        <div class="status-chip" id="status-ollama">
+          <span class="dot"></span>
+          <span class="label">Ollama</span>
+          <span class="value">…</span>
+        </div>
+      </div>
+      <div class="endpoint-bar">
+        <span id="cfg-ue" title="UE Bridge">UE —</span>
+        <span id="cfg-ollama" title="Ollama">AI —</span>
+      </div>
+
+      <details class="fold-panel" open>
+        <summary>UE 快捷指令</summary>
+        <div class="quick-actions">
+          <button class="chip chip-prompt" data-prompt="扫描 /Game 目录下全部项目资产（蓝图、Input、Widget 等），按类别完整列出">列出蓝图</button>
+          <button class="chip chip-prompt" data-prompt="在 /Game/Test 下创建一个名为 BP_Demo 的 Actor 蓝图">创建蓝图</button>
+          <button class="chip chip-prompt" data-prompt="搜索名称包含 Player 的资产">搜索 Player</button>
+        </div>
+      </details>
+
+      <details class="fold-panel fold-panel-bottom" open>
+        <summary>服务配置</summary>
+        <div class="config-actions">
+          <button class="btn secondary btn-sm" id="btn-reload-config" type="button">重新加载 .env</button>
+          <button class="btn ghost btn-sm config-restart" id="btn-restart-web" type="button">重启 Web</button>
+        </div>
+      </details>
+    </aside>
+
+    <!-- 中间：聊天主区 -->
+    <main class="chat-area">
+      <header class="chat-header">
+        <h2>自然语言控制台</h2>
+        <div class="chat-header-meta">
+          <span class="session-id" id="session-label"></span>
+          <button class="btn ghost btn-sm" id="btn-clear" type="button">清空对话</button>
+        </div>
+      </header>
+
+      <div class="messages" id="messages">
+        <div class="message assistant">
+          <div class="avatar">AI</div>
+          <div class="bubble">
+            <div class="md-body">
+              <p>你好！我是 AIUEBridge 助手。你可以用自然语言操作 Unreal Engine，例如：</p>
+              <ul>
+                <li>在 <code>/Game/Characters</code> 创建 <strong>BP_Enemy</strong> 蓝图</li>
+                <li>给蓝图添加 <code>StaticMeshComponent</code></li>
+                <li>列出 <code>/Game</code> 下所有资产</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tool-log" id="tool-log" hidden>
+        <div class="tool-log-header">
+          <span>工具执行日志</span>
+          <button class="btn-icon" id="btn-close-log" type="button" title="关闭">×</button>
+        </div>
+        <pre id="tool-log-content"></pre>
+      </div>
+
+      <div class="asset-viewer" id="asset-viewer" hidden>
+        <div class="asset-viewer-backdrop"></div>
+        <div class="asset-viewer-panel">
+          <div class="asset-viewer-header">
+            <span id="asset-viewer-title">资产详情</span>
+            <div class="asset-viewer-actions">
+              <button class="btn secondary btn-sm" id="btn-copy-asset-code" type="button" title="复制全部内容">复制代码</button>
+              <button class="btn primary btn-sm" id="btn-export-blueprint-code" type="button" title="将已选卡片保存到项目 Content\BP_Code 目录" disabled>生成蓝图代码</button>
+              <button class="btn-icon" id="btn-close-asset-viewer" type="button" title="关闭">×</button>
+            </div>
+          </div>
+          <div class="asset-viewer-picker" id="asset-viewer-picker" role="tablist" aria-label="选择资产"></div>
+          <pre class="asset-viewer-code" id="asset-viewer-code"></pre>
+        </div>
+      </div>
+
+      <form class="input-bar" id="chat-form">
+        <textarea id="chat-input" rows="1" placeholder="输入 UE 指令…" autofocus></textarea>
+        <button type="submit" class="btn primary" id="btn-send">
+          <span class="send-text">发送</span>
+          <span class="spinner" hidden></span>
+        </button>
+      </form>
+    </main>
+
+    <!-- 右侧栏：项目 / AI 模型 / 命令行 -->
+    <aside class="sidebar sidebar-right">
+      <div class="right-workspace">
+        <div class="tab-bar tab-bar-main" role="tablist" data-tab-scope="main">
+          <button class="tab active" type="button" data-tab="project" role="tab">项目</button>
+          <button class="tab" type="button" data-tab="models" role="tab">AI 模型</button>
+          <button class="tab" type="button" data-tab="shell" role="tab">命令行</button>
+        </div>
+
+        <!-- 项目浏览器 -->
+        <div class="right-section active" id="right-panel-project" role="tabpanel">
+          <div class="project-panel">
+            <div class="project-open-bar">
+              <input
+                id="project-path-input"
+                class="project-path-input"
+                type="text"
+                spellcheck="false"
+                placeholder="D:\UrealEngie\CPPtest"
+                title="UE 项目根目录（含 .uproject）"
+              />
+              <button class="btn secondary btn-sm" id="btn-project-open" type="button">打开</button>
+            </div>
+            <p class="project-browser-status" id="project-browser-status">输入路径后点击打开</p>
+            <div class="project-workspace">
+              <div class="project-tree" id="project-tree"></div>
+              <div class="project-code-pane" id="project-code-pane">
+                <div class="project-code-header">
+                  <span class="project-code-title" id="project-code-title">选择文件查看内容</span>
+                  <button class="btn secondary btn-sm" id="btn-project-copy-code" type="button" disabled>复制</button>
+                </div>
+                <pre class="project-code-content" id="project-code-content">// 点击左侧文件树中的 .cpp / .h / .ini 或 .uasset</pre>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- AI 模型中心 -->
+        <div class="right-section" id="right-panel-models" role="tabpanel" hidden>
+          <div class="section-head">
+            <a class="btn-link external" href="https://ollama.com/library" target="_blank" rel="noopener noreferrer">Ollama Library ↗</a>
+            <a class="btn-link external" href="https://ollama.com/download" target="_blank" rel="noopener noreferrer">Ollama下载 ↗</a>
+          </div>
+          <div class="tab-bar tab-bar-sub" role="tablist" data-tab-scope="model">
+            <button class="tab active" type="button" data-tab="current" role="tab">当前</button>
+            <button class="tab" type="button" data-tab="installed" role="tab">已安装</button>
+            <button class="tab" type="button" data-tab="browse" role="tab">浏览</button>
+          </div>
+
+          <div class="tab-panel active" id="tab-current" role="tabpanel">
+            <label class="field-label">对话模型</label>
+            <ul class="model-cards model-cards-current" id="current-model-list">
+              <li class="empty-hint">检测中…</li>
+            </ul>
+            <p class="hint model-hint" id="model-hint">—</p>
+          </div>
+
+          <div class="tab-panel" id="tab-installed" role="tabpanel" hidden>
+            <ul class="model-cards model-cards-tall" id="installed-model-links">
+              <li class="empty-hint">检测中…</li>
+            </ul>
+          </div>
+
+          <div class="tab-panel" id="tab-browse" role="tabpanel" hidden>
+            <p class="hint browse-hint">点击 pull 下载；卡片显示进度/结果（刷新后保留），详情同步至「命令行」</p>
+            <div class="model-grid model-grid-tall" id="popular-model-links"></div>
+          </div>
+        </div>
+
+        <!-- 命令行 -->
+        <div class="right-section" id="right-panel-shell" role="tabpanel" hidden>
+          <section class="terminal-panel" id="shell-panel">
+            <div class="terminal-toolbar">
+              <span class="badge">cmd</span>
+              <p class="hint shell-hint" id="shell-hint">mcp_server 目录</p>
+              <button class="btn-icon" id="btn-clear-shell" type="button" title="清屏">⌫</button>
+            </div>
+            <pre class="shell-output shell-output-tall" id="shell-output"># 输出区域 — 快捷命令见下方</pre>
+            <form class="shell-form" id="shell-form">
+              <span class="shell-prompt">&gt;</span>
+              <input id="shell-input" class="shell-input" type="text" placeholder="ollama list" autocomplete="off" spellcheck="false" />
+              <button type="submit" class="btn primary shell-run" id="btn-shell-run">运行</button>
+            </form>
+            <div class="shell-groups">
+              <div class="shell-group">
+                <span class="group-label">Ollama</span>
+                <div class="group-chips">
+                  <button type="button" class="chip chip-sm chip-shell" data-shell="ollama list">list</button>
+                  <button type="button" class="chip chip-sm chip-shell" data-shell="ollama ps">ps</button>
+                  <button type="button" class="chip chip-sm chip-shell" data-shell="ollama --version">ver</button>
+                </div>
+              </div>
+              <div class="shell-group">
+                <span class="group-label">UE</span>
+                <div class="group-chips" id="ue-shell-chips">
+                  <button type="button" class="chip chip-sm chip-shell" data-shell="curl.exe http://127.0.0.1:18765/api/health">health</button>
+                  <button type="button" class="chip chip-sm chip-shell" data-shell="curl.exe http://127.0.0.1:18765/api/tools">tools</button>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </aside>
+  </div>
+  <script src="/static/markdown.js"></script>
+  <script src="/static/app.js"></script>
+  <script src="/static/assets-ui.js"></script>
+  <script src="/static/project-browser.js"></script>
+  <script>
+    ProjectBrowser.init();
+  </script>
+</body>
+</html>

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AIUEBridge — GUI Demo（预览）</title>
+  <link rel="stylesheet" href="demo.css" />
+</head>
+<body>
+  <div class="demo-banner">
+    <span class="demo-badge">DEMO</span>
+    界面预览模式 — 使用模拟数据，无需启动 UE / Ollama / Web 服务。双击本文件即可在浏览器中查看效果。
+    <button class="demo-banner-btn" id="btn-replay">重播演示</button>
+  </div>
+
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">UE</div>
+        <div>
+          <h1>AIUEBridge</h1>
+          <p>Unreal Engine AI 控制台</p>
+        </div>
+      </div>
+
+      <section class="panel">
+        <h2>连接状态</h2>
+        <div class="status-list">
+          <div class="status-item ok" id="status-ue">
+            <span class="dot"></span>
+            <span class="label">UE 插件</span>
+            <span class="value">已连接 :8765</span>
+          </div>
+          <div class="status-item ok" id="status-ollama">
+            <span class="dot"></span>
+            <span class="label">Ollama</span>
+            <span class="value">已连接 qwen2.5:7b</span>
+          </div>
+        </div>
+        <button class="btn secondary" id="btn-refresh-status">刷新状态</button>
+      </section>
+
+      <section class="panel panel-ollama">
+        <h2>Ollama 连接</h2>
+        <form class="config-form" id="ollama-form">
+          <label class="field">
+            <span class="field-label">API 地址</span>
+            <input type="url" id="cfg-ollama-url" value="http://127.0.0.1:11434" placeholder="http://127.0.0.1:11434" />
+          </label>
+          <label class="field">
+            <span class="field-label">模型</span>
+            <div class="field-row">
+              <select id="cfg-ollama-model-preset">
+                <option value="qwen2.5:7b">qwen2.5:7b</option>
+                <option value="qwen2.5:14b">qwen2.5:14b</option>
+                <option value="llama3.1:8b">llama3.1:8b</option>
+                <option value="mistral">mistral</option>
+                <option value="__custom__">自定义...</option>
+              </select>
+              <input type="text" id="cfg-ollama-model" value="qwen2.5:7b" placeholder="模型名称" />
+            </div>
+          </label>
+          <label class="field">
+            <span class="field-label">超时（秒）</span>
+            <input type="number" id="cfg-ollama-timeout" value="120" min="30" max="600" />
+          </label>
+          <div class="form-actions">
+            <button type="button" class="btn secondary compact" id="btn-test-ollama">测试连接</button>
+            <button type="submit" class="btn primary compact">保存</button>
+          </div>
+        </form>
+        <p class="hint">Demo 保存到浏览器 localStorage；正式环境在 <code>mcp_server/.env</code> 配置 <code>OLLAMA_URL</code> / <code>OLLAMA_MODEL</code></p>
+      </section>
+
+      <section class="panel">
+        <h2>UE 插件</h2>
+        <dl class="config-list">
+          <div><dt>UE 地址</dt><dd id="cfg-ue-display">http://127.0.0.1:8765</dd></div>
+          <div><dt>Tools</dt><dd>21 个已注册</dd></div>
+        </dl>
+      </section>
+
+      <section class="panel">
+        <h2>快捷指令</h2>
+        <div class="quick-actions">
+          <button class="chip" data-prompt="列出 /Game 目录下所有蓝图资产">列出蓝图</button>
+          <button class="chip" data-prompt="在 /Game/Test 下创建一个名为 BP_Demo 的 Actor 蓝图">创建蓝图</button>
+          <button class="chip" data-prompt="搜索名称包含 Player 的资产">搜索 Player</button>
+          <button class="chip accent" data-prompt="导出 /Game 下蓝图给 Cursor，写入 cursor_blueprint_context.md">导出 Cursor</button>
+        </div>
+      </section>
+
+      <section class="panel stats-panel">
+        <h2>本次会话统计</h2>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span class="stat-num" id="stat-tools">3</span>
+            <span class="stat-label">Tool 调用</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-num" id="stat-msgs">4</span>
+            <span class="stat-label">对话轮次</span>
+          </div>
+        </div>
+      </section>
+
+      <button class="btn ghost" id="btn-clear">清空对话</button>
+    </aside>
+
+    <main class="chat-area">
+      <header class="chat-header">
+        <div class="header-left">
+          <h2>自然语言控制台</h2>
+          <span class="header-sub">Blueprint · Widget · Input · Cursor Export</span>
+        </div>
+        <span class="session-id" id="session-label">Session: a3f8c2e1...</span>
+      </header>
+
+      <div class="messages" id="messages"></div>
+
+      <div class="tool-log" id="tool-log">
+        <div class="tool-log-header">
+          <span>⚙ 工具执行日志</span>
+          <div class="tool-log-actions">
+            <button class="btn-icon small" id="btn-copy-log" title="复制">⎘</button>
+            <button class="btn-icon" id="btn-close-log" title="关闭">×</button>
+          </div>
+        </div>
+        <pre id="tool-log-content"></pre>
+      </div>
+
+      <form class="input-bar" id="chat-form">
+        <textarea
+          id="chat-input"
+          rows="1"
+          placeholder="输入指令，例如：在 /Game/Test 创建 Actor 蓝图 BP_Hero..."
+        ></textarea>
+        <button type="submit" class="btn primary" id="btn-send">
+          <span class="send-text">发送</span>
+          <span class="spinner" hidden></span>
+        </button>
+      </form>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+  <script src="demo.js"></script>
+</body>
+</html>
