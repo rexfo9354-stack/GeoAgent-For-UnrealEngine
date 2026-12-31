@@ -2,7 +2,7 @@
 
 > 基于 **Unreal Engine 5.3.2** 的地理空间数字孪生与 AI 协同开发工程（项目名 `gameBase` / GeoAgent）。
 
-GeoAgent 把 **Cesium 真实地理场景、三维城市建筑、电力业务 POI、植被/道路程序化工具、Pixel Streaming Web 业务大屏、AI 编辑器执行层** 集成在同一个 UE 工程中，用于构建城市级 / 园区级数字孪生应用，并支持通过 AI / MCP 在编辑器内自动完成资产与场景操作。
+GeoAgent 把 **Cesium 真实地理场景、三维城市建筑、植被/道路程序化工具、Pixel Streaming Web 业务大屏、AI 编辑器执行层** 集成在同一个 UE 工程中，用于构建城市级 / 园区级数字孪生应用，并支持通过 AI / MCP 在编辑器内自动完成资产与场景操作。
 
 ---
 
