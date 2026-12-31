@@ -14,6 +14,7 @@ GeoAgent 把 **Cesium 真实地理场景、三维城市建筑、植被/道路程
 - [界面预览](#界面预览)
 - [技术架构](#技术架构)
 - [仓库结构](#仓库结构)
+- [提交范围说明](#提交范围说明)
 - [如何使用](#如何使用)
 - [适用版本](#适用版本)
 - [依赖与外部插件](#依赖与外部插件)
@@ -242,6 +243,47 @@ gameBaseFatapro/
 ```
 
 > **重要**：`/Content/` 约 9GB 的二进制资产（地图、蓝图、第三方美术资源）**不在 Git 仓库中**，`.gitignore` 已明确排除。克隆后需要从本地备份或发布包恢复 `Content/`，否则工程可以编译，但关卡、蓝图、材质和大部分示例资产不可用。
+
+---
+
+## 提交范围说明
+
+当前仓库跟踪约 1250 个文件，遵循"**只提交源码、配置、文档与可复现的数据/脚本，不提交本机生成物和大体积二进制资产**"的原则。以下为已提交与未提交内容的明细及原因。
+
+### 已提交到 GitHub 的内容
+
+| 类别 | 路径 / 示例 | 说明 |
+| --- | --- | --- |
+| UE 工程与配置 | `gameBase.uproject`、`Config/`、`.gitmodules`、`.gitignore`、`.vsconfig` | 工程入口、输入/渲染/Pixel Streaming/POI 等配置 |
+| C++ 源码 | `Source/gameBase/`、`Source/gameBaseEditor/` | 运行时模块（相机、UDT、POI、测量、路径、推流）与编辑器模块 |
+| 插件源码 | `Plugins/AIUEBridge/`、`CesiumBuildingGenerator/`、`RoadBuilder-master/`、`WebSocketServer/`、`BlueprintWebSocket_5.3/`、`MegascansUE53Compatibility/` | 插件 C++/Python/资源与说明文档（部分编译产物已被忽略） |
+| 子模块指针 | `Plugins/CesiumVegetation` | 主仓库只记录指向 FoliageBrush 仓库的提交指针（当前 `2e23c1b`），源码在独立仓库 |
+| Web 前端 | `Web/pixelstreaming/` 的 TS 源码、业务大屏 HTML/JS、`serve_dist.py`、`start_panel.bat`、打包后的 `dist/` | 含 `vendor/` 下已解压的 Pixel Streaming 前端/信令源码，未提交的只是 `node_modules`、日志和压缩包 |
+| 数据与工具 | `Data/`、`Tools/`、`Scripts/`、根目录 OSM/JSON/HTML 数据 | 蜀山 PCG 数据、POI86/OSM 转换管线、物探工具、UE Python 自动化脚本 |
+| 文档与设计资源 | `README.md`、`Design/`（含 `screenshots/` 预览图）、根目录说明文档 | 项目说明、界面预览截图、变更记录、设计资源 |
+| 参考资料 | `UE5_DigitalTwin_AI_Engineering_Framework_Reference/` | 框架参考文档 |
+| 构建/修复脚本 | `RebuildEditor.bat`、`FixModules.bat` 等 | 用于重建 Editor 目标、修复 modules 文件 |
+
+### 未提交到 GitHub 的内容（已被 `.gitignore` 排除）
+
+| 类别 | 路径 / 文件 | 未提交原因 |
+| --- | --- | --- |
+| 二进制内容资产 | `Content/`（约 9GB） | 地图、关卡、蓝图、材质、第三方美术资源体积远超 GitHub 仓库建议上限（单文件 100MB / 仓库容量限制）；且部分资源有独立授权，克隆后需本地恢复 |
+| UE 编译与运行产物 | `Binaries/`、`Intermediate/`、`DerivedDataCache/`、`Saved/`（约 1.4GB） | 可由 UE 编译/运行时自动重新生成；含本机日志、缓存、自动保存与平台相关文件，不应入库 |
+| IDE / VS 产物 | `.vs/`、`*.sln`、`*.suo`、`*.user`、`*.pdb`、`*.VC.db` 等 | Visual Studio 会按本机环境重新生成，不适合跨机器共享 |
+| 前端依赖与构建缓存 | `Web/pixelstreaming/node_modules/`（约 110MB）、信令服务器 `node_modules/`、`__pycache__/`、`*.pyc`、`.workbuddy/` | 可通过 `npm install` / Python 运行自动重建，体积大且与平台相关 |
+| 运行日志与临时文件 | `*.log`、`Saved/Logs/`、`.vs/` 等 | 运行期产物，随环境变化；仅用于本机排障 |
+| 本地数据缓存 | `cesium-request-cache.sqlite*`（约 1GB） | Cesium 请求缓存，可重新下载生成，且体积大 |
+| 压缩包 | `*.zip`（`UE5_DigitalTwin_AI_Engineering_Framework_Reference.zip`、`Plugins/BlueprintWebSocket_5.3.zip`、`Web/pixelstreaming/vendor/UE5.3-1.0.7.zip` 等） | 解压后内容或可由网络重新获取；避免重复入库 |
+| 密钥与本地环境 | `.env`、`.env.*`、`*.pem`、`*.key`、`*.pfx`、`*.p12` | 含本机账号/密钥/端口配置，禁止提交；注意 `.env.example` 当前也被 `.env.*` 规则忽略，如需提供模板可调整 `.gitignore` 或 `git add -f` |
+| 子模块本地改动 | `Plugins/CesiumVegetation` 工作区修改 | 该目录是独立 Git 仓库（FoliageBrush），主仓库只跟踪提交指针；插件改动应先在子模块仓库提交推送，再更新主仓库指针 |
+| 外部依赖 | Cesium for Unreal 2.16.x、VaRest、JsonBlueprintUtilities、DTSubsystem、第三方美术资源等 | 来自市场/外部安装或仅存在于本地 `Content/`，受授权与体积限制未纳入仓库，需按"依赖与外部插件"章节自行安装 |
+
+### 补充说明
+
+- 在本地执行 `git status` 时，除 `Plugins/CesiumVegetation` 的子模块改动外，其余未显示的文件均已被 `.gitignore` 排除；如新增了应提交的文件但被忽略，可使用 `git check-ignore -v <file>` 查看触发的规则。
+- 根目录下 `build_log.txt`、`build_out.txt`、`ue_build_log.txt` 等少量历史构建文本是在初始提交时一并提交的（当时尚未加入 `*.log` 忽略规则），目前仍处于跟踪状态；后续新增的 `*.log` 不会再被提交，如需清理可执行 `git rm --cached <file>`。
+- 仓库体积控制目标：克隆后仅包含代码、配置、文档与轻量数据；完整运行需要额外恢复 `Content/`、安装 UE 5.3.2 与外部插件，并执行 `npm install` / 编译工程。
 
 ---
 
