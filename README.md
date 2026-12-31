@@ -11,6 +11,7 @@ GeoAgent 把 **Cesium 真实地理场景、三维城市建筑、植被/道路程
 - [项目背景](#项目背景)
 - [解决什么问题](#解决什么问题)
 - [达到什么效果](#达到什么效果)
+- [界面预览](#界面预览)
 - [技术架构](#技术架构)
 - [仓库结构](#仓库结构)
 - [如何使用](#如何使用)
@@ -79,6 +80,40 @@ GeoAgent 以 `gameBase` 为核心工程，围绕 **合肥 / 蜀山 / 大蜀山**
 - 提供大蜀山物探/地磁数据构建脚本与面板桥接。
 - 提供蜀山 PCG 建筑数据（行数据、点云 bin、航拍参考图、PCG 节点名称表）。
 - 工程内已有可运行的 `GameMap` 关卡、Pixel Streaming 编码参数（H264 / 4K 高码率 / 低延迟）和 UDT 业务蓝图示例。
+
+---
+
+## 界面预览
+
+以下为 Web 数字孪生业务大屏（地磁导航孪生）运行截图，均通过 Pixel Streaming 播放 UE 实时场景并与业务面板联动。
+
+### 1. 首页 · 地磁导航态势
+
+![首页 · 地磁导航态势](Design/screenshots/01-dashboard-overview.png)
+
+### 2. GIS 磁图 · 磁图产品台账
+
+![GIS 磁图 · 磁图产品台账](Design/screenshots/02-gis-magnetic-catalog.png)
+
+### 3. 任务作业 · 航线作业俯视
+
+![任务作业 · 航线作业俯视](Design/screenshots/03-route-overview.png)
+
+### 4. 立体巡检 · 飞行任务方案
+
+![立体巡检 · 飞行任务方案](Design/screenshots/04-inspection-mission-plan.png)
+
+### 5. 磁场演练 · 演练科目
+
+![磁场演练 · 演练科目](Design/screenshots/05-drill-subjects.png)
+
+### 6. 资料产品 · 地磁资料与产品库
+
+![资料产品 · 地磁资料与产品库](Design/screenshots/06-archive-library.png)
+
+### 7. 智能决策 · 磁测健康
+
+![智能决策 · 磁测健康](Design/screenshots/07-intelligent-decision-health.png)
 
 ---
 
@@ -188,7 +223,7 @@ gameBaseFatapro/
 ├── Data/                          # 蜀山 PCG 行数据、点云、航拍参考等
 ├── Tools/                         # POI86/OSM → SHP/GeoJSON/3D Tiles、CBG 提取、物探脚本
 ├── Scripts/                       # UE Python 自动化脚本（场景布置、建筑生成、材质、验证）
-├── Design/                        # 截图与设计资源
+├── Design/                        # 截图与设计资源（screenshots/ 为 README 界面预览图）
 └── Docs / 根目录说明文档           # 功能实现记录、POI 变更、B030 指南等
 ```
 
